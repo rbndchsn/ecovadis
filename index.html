@@ -1194,7 +1194,7 @@ ANIM['slide-2']=mkAnim(async(id,sleep)=>{const fl=document.getElementById('r-flo
  const ps=[...fl.querySelectorAll('path')];pts.forEach(p=>p.classList.remove('on'));['r-s0','r-s1','r-s2'].forEach(i=>{const e=document.getElementById(i);e.classList.remove('lit');e.querySelector('.risk').classList.remove('on')});sc.style.opacity=0;sc.style.left='900px';sc.style.top='290px';
  await sleep(500);for(let i=0;i<3;i++){ps[i].classList.add('on');document.getElementById('r-s'+i).classList.add('lit');await sleep(450)}pts[0].classList.add('on');await sleep(900);
  for(let i=0;i<3;i++){document.querySelector(`#r-s${i} .risk`).classList.add('on');await sleep(300)}pts[2].classList.add('on');await sleep(900);
- ps[3].classList.add('on');await sleep(1000);sc.style.opacity=1;await sleep(700);ps[4].classList.add('on');sc.style.left='240px';sc.style.top='360px';await sleep(1000);sc.style.left='220px';sc.style.top='470px';pts[1].classList.add('on');await sleep(7000);ps.forEach(p=>p.classList.remove('on'))});
+ ps[3].classList.add('on');await sleep(1000);sc.style.opacity=1;await sleep(700);ps[4].classList.add('on');sc.style.left='240px';sc.style.top='360px';await sleep(1000);sc.style.left='220px';sc.style.top='470px';pts[1].classList.add('on')});
 
 (function(){const cols=document.getElementById('th-cols');const W={ENV:"9 criteria",LAB:"7 criteria",ETH:"3 criteria",SUP:"2 criteria"};
  cols.innerHTML=Object.entries(TH).map(([k,v])=>`<div class="tcol"><h3 style="background:${v[1]}">${v[0]}<small>${W[k]}</small></h3><ul>${CRITERIA.filter(c=>c[0]===k).map(c=>`<li>${c[1]}</li>`).join('')}</ul></div>`).join('')})();
