@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An EcoVadis consulting workflow</title>
+<meta name="claude:search" content="An animated slide deck explaining an EcoVadis consulting workflow from first request to yearly renewal. Stick-figure client and consultant act out each step; appendices include a working checklist tool, gap analysis, policy pack, timeline and a crystal-ball view of the workflow around 2030.">
+<style>
+  :root{
+    --ink:#1d2a26; --muted:#5d6b66; --paper:#fbfaf6; --line:#e3e0d6;
+    --green:#1f6b52; --green-soft:#e3f1ea; --teal:#2a8c9a;
+    --env:#3d9a5f; --lab:#3a78c2; --eth:#8b5cc4; --sup:#d08a2a;
+    --red:#d64545; --amber:#e8a33a; --stage:#14201c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--stage);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);overflow:hidden}
+  #viewport{position:fixed;inset:0 0 56px 0;display:flex;align-items:center;justify-content:center}
+  .slide{position:absolute;width:1280px;height:720px;background:var(--paper);border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden;transform-origin:center center;display:none}
+  .slide.active{display:block}
+  /* chrome */
+  .s-title{position:absolute;left:64px;top:44px;font-size:40px;font-weight:700;letter-spacing:-.5px}
+  .s-sub{position:absolute;left:64px;top:100px;font-size:19px;color:var(--muted);max-width:1000px;line-height:1.4}
+  .tag{position:absolute;right:56px;top:50px;font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;padding:6px 12px;border-radius:20px;border:1.5px solid currentColor}
+  .tag.workflow{color:var(--green)} .tag.addition{color:var(--sup)} .tag.ecovadis{color:var(--lab)}
+  .rule{position:absolute;left:64px;right:56px;top:148px;height:2px;background:linear-gradient(90deg,var(--green),transparent)}
+  .foot{position:absolute;left:64px;right:110px;bottom:20px;font-size:12px;color:#7f8a85;border-top:1px solid var(--line);padding-top:8px}
+  .foot b{color:var(--ink)}
+  .pgno{position:absolute;right:56px;bottom:22px;font-size:12px;color:#9aa49f}
+
+  /* stage with figures */
+  .stage{position:absolute;left:40px;top:190px;width:500px;height:470px}
+  .floor{position:absolute;left:20px;right:20px;bottom:40px;height:2px;background:var(--line)}
+  .fig{position:absolute;bottom:42px;width:120px;height:230px}
+  .fig svg{overflow:visible}
+  #client{left:60px} #consultant{left:290px}
+  .fig .label{position:absolute;bottom:-34px;left:0;right:0;text-align:center;font-size:14px;font-weight:600;color:var(--muted)}
+  .bob{animation:bob 3.2s ease-in-out infinite}
+  #consultant .bob{animation-delay:-1.4s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  .arm{transition:transform .45s cubic-bezier(.3,1.6,.5,1);transform-origin:60px 92px}
+  .head-bubble{position:absolute;left:50%;top:-58px;transform:translate(-50%,10px) scale(.2);opacity:0;width:54px;height:54px;border-radius:50%;
+     display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;transition:all .35s cubic-bezier(.3,1.7,.5,1)}
+  .head-bubble.show{opacity:1;transform:translate(-50%,0) scale(1)}
+  .q{background:#fff;color:var(--red);border:3px solid var(--red);box-shadow:0 6px 16px rgba(214,69,69,.25)}
+  .ok{background:#fff;color:var(--env);border:3px solid var(--env);box-shadow:0 6px 16px rgba(61,154,95,.25)}
+  .speech{position:absolute;left:150px;top:30px;width:300px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.35;
+     box-shadow:0 8px 24px rgba(0,0,0,.06);opacity:0;transform:translateY(8px);transition:all .35s}
+  .speech.show{opacity:1;transform:none}
+  .speech b{color:#c85a14}
+  .spark{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--amber);pointer-events:none;opacity:0}
+  .beam{position:absolute;height:3px;background:linear-gradient(90deg,var(--green),rgba(31,107,82,0));transform-origin:left center;opacity:0;transition:opacity .3s}
+
+  /* app window */
+  .win{position:absolute;left:560px;top:172px;width:660px;height:452px;background:#fff;border-radius:12px;border:1px solid #d9d6cc;box-shadow:0 18px 50px rgba(20,32,28,.18);overflow:hidden}
+  .win-bar{height:38px;background:#f2f0ea;border-bottom:1px solid #e3e0d6;display:flex;align-items:center;padding:0 14px;gap:7px}
+  .dot{width:11px;height:11px;border-radius:50%} .d1{background:#ec6a5e}.d2{background:#f4bf4f}.d3{background:#61c554}
+  .win-title{margin-left:12px;font-size:13px;color:#7b8580;font-weight:600}
+  .draft{margin-left:auto;font-size:11px;font-weight:700;color:var(--sup);border:1.5px solid var(--sup);border-radius:10px;padding:2px 8px}
+  .profile{display:flex;gap:10px;padding:12px 16px 8px;font-size:12.5px;color:var(--muted);align-items:center}
+  .chip{background:#f4f2ec;border-radius:12px;padding:4px 10px}
+  .stats{display:flex;gap:18px;padding:2px 16px 10px;font-size:13px}
+  .stat b{font-size:18px;display:inline-block;min-width:26px;text-align:right}
+  .stat.gap b{color:var(--red)} .stat.chk b{color:var(--green)}
+  .rows{position:relative;margin:0 12px;border-top:1px solid #eeebe3}
+  .row{position:relative;display:grid;grid-template-columns:52px 1fr 150px;align-items:center;height:27px;padding:0 10px;border-bottom:1px solid #f1efe8;font-size:13.5px;transition:background .3s}
+  .th{font-size:10.5px;font-weight:800;letter-spacing:.5px;color:#fff;border-radius:4px;padding:2px 0;text-align:center;width:40px}
+  .th.ENV{background:var(--env)} .th.LAB{background:var(--lab)} .th.ETH{background:var(--eth)} .th.SUP{background:var(--sup)}
+  .status{justify-self:end;font-size:12px;font-weight:700;border-radius:10px;padding:3px 10px;color:#9aa49f;background:#f4f2ec;transition:all .3s;white-space:nowrap}
+  .status.have{color:var(--green);background:var(--green-soft)}
+  .status.missing{color:#fff;background:var(--red)}
+  .status.roadmap{color:#7a4b06;background:#fbe7c4}
+  .row.scan{background:rgba(31,107,82,.07)}
+  .row.flash{animation:flash .9s ease-out 1}
+  @keyframes flash{0%{background:rgba(214,69,69,.55)}35%{background:rgba(214,69,69,.15)}60%{background:rgba(214,69,69,.4)}100%{background:rgba(214,69,69,.08)}}
+  .scanner{position:absolute;left:0;right:0;height:27px;border:2px solid var(--green);border-radius:6px;pointer-events:none;transition:top .45s cubic-bezier(.5,0,.3,1),opacity .3s;opacity:0}
+  .cursor{position:absolute;width:22px;height:22px;pointer-events:none;transition:left .5s cubic-bezier(.5,0,.3,1),top .5s cubic-bezier(.5,0,.3,1);opacity:0;z-index:5}
+  .cursor.click::after{content:"";position:absolute;left:-10px;top:-10px;width:22px;height:22px;border-radius:50%;border:2px solid var(--green);animation:ring .5s ease-out}
+  @keyframes ring{from{transform:scale(.4);opacity:1}to{transform:scale(1.8);opacity:0}}
+  .open-link{position:absolute;left:560px;top:632px;font-size:16px;font-weight:600;color:var(--green);text-decoration:none;display:flex;align-items:center;gap:8px;padding:6px 2px;border-bottom:2px solid transparent}
+  .open-link:hover{border-bottom-color:var(--green)}
+  .open-link .arrow{display:inline-block;animation:nudge 1.6s ease-in-out infinite}
+  @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+
+
+  /* shared mini figures */
+  .mini-fig{position:absolute;width:100px;height:200px}
+  .mini-fig .label{position:absolute;bottom:-28px;left:0;right:0;text-align:center;font-size:13px;font-weight:600;color:var(--muted)}
+  .jump{animation:jump .55s ease-out 3}
+  @keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-26px)}}
+  /* portal slide */
+  .portal{position:absolute;left:400px;top:172px;width:820px;height:452px;background:#fff;border-radius:12px;border:1px solid #d9d6cc;box-shadow:0 18px 50px rgba(20,32,28,.18);overflow:hidden}
+  .p-head{display:flex;align-items:center;gap:14px;padding:12px 18px 6px}
+  .p-tabs{display:flex;gap:6px;padding:0 18px 10px}
+  .p-tab{font-size:12px;font-weight:700;padding:5px 10px;border-radius:6px;background:#f4f2ec;color:#7b8580;transition:all .3s}
+  .p-tab.on{background:var(--green);color:#fff}
+  .q-row{display:grid;grid-template-columns:28px 1fr 210px 120px;align-items:center;gap:8px;padding:0 18px;height:36px;border-top:1px solid #f1efe8;font-size:13.5px}
+  .q-ico{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;background:#f0a23a;transition:all .3s}
+  .q-ico.done{background:var(--env)}
+  .q-ans{font-size:12.5px;color:#9aa49f;transition:color .3s}
+  .q-ans.filled{color:var(--ink)}
+  .q-doc{font-size:12px;color:var(--teal);opacity:0;transition:opacity .3s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .q-doc.on{opacity:1}
+  .q-row.typing{background:rgba(31,107,82,.06)}
+  .p-foot{position:absolute;left:0;right:0;bottom:0;height:64px;border-top:1px solid #eeebe3;display:flex;align-items:center;padding:0 18px;gap:14px;background:#fbfaf6}
+  .p-prog{flex:1;height:10px;background:#eeebe3;border-radius:6px;overflow:hidden}
+  .p-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--teal));transition:width .4s}
+  .submit{background:#c9cfcc;color:#fff;border:0;border-radius:8px;padding:10px 22px;font-weight:800;font-size:14px;transition:all .3s}
+  .submit.ready{background:var(--green);box-shadow:0 0 0 0 rgba(31,107,82,.5);animation:pulse 1.2s infinite}
+  .submit.sent{background:#3d4a45;animation:none}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,107,82,.5)}100%{box-shadow:0 0 0 14px rgba(31,107,82,0)}}
+  .lock{position:absolute;inset:0;background:rgba(251,250,246,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;opacity:0;pointer-events:none;transition:opacity .5s;font-size:16px;color:var(--ink);text-align:center}
+  .lock.on{opacity:1}
+  .lock .big{font-size:46px}
+  .note{position:absolute;left:64px;top:560px;width:300px;font-size:13.5px;color:var(--muted);line-height:1.45;border-left:3px solid var(--green);padding-left:12px}
+  /* celebration slide */
+  .tl{position:absolute;left:64px;right:56px;top:176px;height:70px}
+  .tl-line{position:absolute;left:20px;right:20px;top:20px;height:4px;background:#e6e3da;border-radius:2px}
+  .tl-fill{position:absolute;left:20px;top:20px;height:4px;width:0;background:var(--green);border-radius:2px;transition:width .8s ease}
+  .tl-step{position:absolute;top:10px;width:150px;margin-left:-75px;text-align:center;font-size:12.5px;color:#9aa49f;transition:color .3s}
+  .tl-step .dotc{width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid #e6e3da;margin:0 auto 6px;transition:all .3s}
+  .tl-step.on{color:var(--ink);font-weight:600}
+  .tl-step.on .dotc{border-color:var(--green);background:var(--green)}
+  .envelope{position:absolute;left:250px;top:300px;width:250px;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13.5px;box-shadow:0 10px 30px rgba(0,0,0,.1);opacity:0;transform:translateY(14px) scale(.9);transition:all .45s cubic-bezier(.3,1.5,.5,1)}
+  .envelope.on{opacity:1;transform:none}
+  .envelope b{display:block;margin-bottom:4px}
+  .scorecard{position:absolute;left:548px;top:262px;width:392px;height:368px;background:#fff;border-radius:12px;border:1px solid #d9d6cc;box-shadow:0 18px 50px rgba(20,32,28,.16);padding:18px 20px;opacity:0;transform:translateY(16px);transition:all .5s}
+  .scorecard.on{opacity:1;transform:none}
+  .sc-score{font-size:64px;font-weight:800;color:var(--green);line-height:1}
+  .sc-score small{font-size:20px;color:#9aa49f;font-weight:600}
+  .sc-band{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;color:#fff;background:var(--green);padding:3px 10px;border-radius:10px;opacity:0;transition:opacity .4s}
+  .sc-bar{display:grid;grid-template-columns:150px 44px 1fr 30px;align-items:center;gap:8px;font-size:13px;margin-top:9px}
+  .sc-head{display:grid;grid-template-columns:150px 44px 1fr 30px;gap:8px;font-size:10.5px;font-weight:700;color:#9aa49f;letter-spacing:.5px;text-transform:uppercase;margin-top:12px;border-top:1px solid #eeebe3;padding-top:8px}
+  .w{letter-spacing:1px;color:var(--green);font-size:11px}
+  .sc-pct{font-size:12px;color:var(--muted);margin-top:4px;opacity:0;transition:opacity .4s}
+  .sc-notes{margin-top:12px;border-top:1px solid #eeebe3;padding-top:8px;font-size:12px;line-height:1.4;display:flex;flex-direction:column;gap:5px;opacity:0;transition:opacity .5s}
+  .sc-notes b{font-size:11px;letter-spacing:.3px;margin-right:4px}
+  .sc-bar .b{height:10px;background:#eeebe3;border-radius:6px;overflow:hidden}
+  .sc-bar .b i{display:block;height:100%;width:0;border-radius:6px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+  .medal{position:absolute;left:955px;top:262px;width:240px;height:330px;opacity:0;transform:translateY(-260px) rotate(-12deg);transition:transform .9s cubic-bezier(.3,1.45,.5,1),opacity .2s}
+  .medal.on{opacity:1;transform:none}
+  .medal .shine{animation:shine 3s ease-in-out infinite}
+  @keyframes shine{0%,100%{opacity:.15}50%{opacity:.5}}
+  .medal-cap{position:absolute;left:0;right:0;bottom:-6px;text-align:center;font-size:13px;color:var(--muted);line-height:1.35}
+  .after{position:absolute;left:64px;top:532px;width:470px;display:flex;flex-direction:column;gap:6px}
+  .after div{white-space:nowrap;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 10px;opacity:0;transform:translateX(-12px);transition:all .4s}
+  .after div.on{opacity:1;transform:none}
+  #confetti{position:absolute;inset:0;pointer-events:none}
+
+
+  /* kickoff */
+  .buyer{position:absolute;left:70px;top:190px;width:120px;text-align:center;font-size:12px;font-weight:700;color:var(--muted)}
+  .mail{position:absolute;left:150px;top:215px;font-size:30px;opacity:0;transition:left 1.1s cubic-bezier(.5,0,.3,1),top 1.1s cubic-bezier(.5,0,.3,1),opacity .3s}
+  .kwin{position:absolute;left:560px;top:172px;width:660px;height:452px;background:#fff;border-radius:12px;border:1px solid #d9d6cc;box-shadow:0 18px 50px rgba(20,32,28,.18);overflow:hidden}
+  .k-row{display:grid;grid-template-columns:190px 1fr;align-items:center;padding:0 16px;height:38px;border-top:1px solid #f1efe8;font-size:13.5px}
+  .k-row .qq{font-weight:600;color:var(--muted)}
+  .k-row .aa{opacity:0;transform:translateX(-8px);transition:all .35s}
+  .k-row.on .aa{opacity:1;transform:none}
+  .k-row.on{background:linear-gradient(90deg,rgba(31,107,82,.05),transparent)}
+  .grid21{display:grid;grid-template-columns:repeat(21,1fr);gap:4px;padding:10px 16px 4px}
+  .cell{height:26px;border-radius:4px;background:#eeebe3;transition:all .35s;position:relative}
+  .cell.on{transform:scale(1.06)}
+  .g-cap{font-size:12px;color:var(--muted);padding:2px 16px 8px}
+  .files{display:flex;flex-wrap:wrap;gap:5px;padding:4px 16px;min-height:40px}
+  .file{font-size:11px;background:#f4f2ec;border-radius:5px;padding:3px 7px;opacity:0;transform:translateY(-10px);transition:all .3s}
+  .file.on{opacity:1;transform:none}
+  .k-done{margin:8px 16px;padding:8px 12px;border-radius:8px;background:var(--green-soft);color:var(--green);font-weight:700;font-size:13.5px;opacity:0;transition:opacity .4s}
+  .k-done.on{opacity:1}
+  .links2{position:absolute;left:560px;top:632px;display:flex;gap:28px}
+  .links2 .open-link{position:static}
+  /* closing the gaps */
+  .board{position:absolute;left:520px;top:172px;width:700px;height:200px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .col{background:#f4f2ec;border-radius:10px;padding:8px}
+  .col h4{margin:0 0 6px;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+  .card{position:absolute;width:214px;height:34px;background:#fff;border:1px solid #e3e0d6;border-left:5px solid var(--amber);border-radius:7px;font-size:12.5px;display:flex;align-items:center;padding:0 8px;box-shadow:0 3px 8px rgba(0,0,0,.05);transition:left .7s cubic-bezier(.5,0,.3,1),top .7s cubic-bezier(.5,0,.3,1),border-color .3s}
+  .card.done{border-left-color:var(--env)}
+  .card.active{box-shadow:0 0 0 2px var(--green),0 6px 16px rgba(31,107,82,.2)}
+  .panel{position:absolute;left:520px;top:386px;width:700px;height:238px;background:#fff;border-radius:12px;border:1px solid #d9d6cc;box-shadow:0 18px 50px rgba(20,32,28,.15);overflow:hidden}
+  .doc{position:absolute;left:18px;top:46px;width:250px;height:176px;background:#fcfcfa;border:1px solid #e3e0d6;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.06);padding:12px}
+  .doc .ln{height:6px;background:#e9e6dd;border-radius:3px;margin:7px 0;width:0;transition:width .5s}
+  .doc .logo{width:56px;height:14px;border-radius:3px;background:var(--green);opacity:0;transition:opacity .3s}
+  .doc .dt{position:absolute;right:10px;top:12px;font-size:10px;color:var(--muted);opacity:0;transition:opacity .3s}
+  .doc .sig{position:absolute;left:14px;bottom:10px;width:120px;height:30px}
+  .doc .sig path{stroke:#3a78c2;stroke-width:2.5;fill:none;stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset 1s}
+  .doc .sig.on path{stroke-dashoffset:0}
+  .reqs{position:absolute;left:290px;top:46px;right:18px;font-size:13px;display:flex;flex-direction:column;gap:6px}
+  .req{opacity:.35;transition:opacity .3s}
+  .req.on{opacity:1}
+  .req.on::before{content:"✓ ";color:var(--env);font-weight:900}
+  .req:not(.on)::before{content:"○ ";color:#bbb}
+  .ghg{position:absolute;left:18px;top:46px;right:18px;display:none}
+  .ghg .gb{display:grid;grid-template-columns:240px 1fr 70px;gap:10px;align-items:center;font-size:13px;margin:12px 0}
+  .ghg .gb .b{height:14px;background:#eeebe3;border-radius:7px;overflow:hidden}
+  .ghg .gb .b i{display:block;height:100%;width:0;background:var(--env);transition:width 1s}
+  .stamps{position:absolute;left:18px;top:50px;right:18px;display:none;gap:12px;flex-wrap:wrap}
+  .mini-doc{width:118px;height:150px;background:#fcfcfa;border:1px solid #e3e0d6;border-radius:4px;position:relative;font-size:10.5px;padding:8px;color:var(--muted)}
+  .mini-doc .st{position:absolute;left:10px;right:10px;bottom:12px;border:2px solid var(--env);color:var(--env);font-weight:800;font-size:10px;text-align:center;border-radius:4px;padding:3px;transform:scale(2) rotate(-8deg);opacity:0;transition:all .35s cubic-bezier(.3,1.6,.5,1)}
+  .mini-doc .st.on{transform:rotate(-8deg);opacity:1}
+
+
+  /* evidence slide */
+  .ev-win{position:absolute;left:520px;top:172px;width:700px;height:452px;background:#fff;border-radius:12px;border:1px solid #d9d6cc;box-shadow:0 18px 50px rgba(20,32,28,.18);overflow:hidden}
+  .drop{margin:10px 16px;height:54px;border:2px dashed #c9d6cf;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:13.5px;color:var(--muted);transition:all .3s}
+  .drop.hot{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+  .ev-themes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 16px 8px}
+  .ev-th{font-size:11.5px;font-weight:700;color:var(--muted)}
+  .ev-th .b{height:8px;background:#eeebe3;border-radius:4px;overflow:hidden;margin-top:4px}
+  .ev-th .b i{display:block;height:100%;width:0;transition:width .5s}
+  .ev-row{display:grid;grid-template-columns:44px 1fr 210px 90px;align-items:center;gap:8px;padding:0 16px;height:31px;border-top:1px solid #f1efe8;font-size:13px;transition:background .3s}
+  .ev-row .f{font-size:12px;color:var(--teal);opacity:0;transition:opacity .3s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ev-row.got{background:rgba(61,154,95,.06)}
+  .ev-row.got .f{opacity:1}
+  .flyfile{position:absolute;font-size:12px;background:#fff;border:1px solid #d9d6cc;border-radius:6px;padding:4px 8px;box-shadow:0 6px 16px rgba(0,0,0,.12);transition:left .8s cubic-bezier(.5,0,.3,1),top .8s cubic-bezier(.5,0,.3,1),opacity .3s;z-index:6;white-space:nowrap}
+  /* QA slide */
+  .qa-row{display:grid;grid-template-columns:1fr 34px 34px 34px 34px 34px 120px;align-items:center;gap:4px;padding:0 16px;height:40px;border-top:1px solid #f1efe8;font-size:13px;transition:background .3s}
+  .qa-head{font-size:10.5px;font-weight:700;color:#9aa49f;text-transform:uppercase;letter-spacing:.3px;height:46px;line-height:1.15}
+  .qa-head span{text-align:center}
+  .qa-c{width:22px;height:22px;border-radius:50%;margin:0 auto;background:#f1efe8;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;transition:all .25s}
+  .qa-c.y{background:var(--env)} .qa-c.n{background:var(--red)}
+  .qa-v{font-size:11.5px;font-weight:800;text-align:center;border-radius:6px;padding:4px 2px;opacity:0;transform:scale(1.8) rotate(-6deg);transition:all .35s cubic-bezier(.3,1.6,.5,1)}
+  .qa-v.on{opacity:1;transform:rotate(-3deg)}
+  .qa-v.ok{color:var(--env);border:2px solid var(--env)} .qa-v.bad{color:var(--red);border:2px solid var(--red)}
+  .qa-row.scan{background:rgba(31,107,82,.07)}
+  .hitl{display:inline-block;font-size:10px;font-weight:800;color:#fff;background:#6d7a75;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+  /* checklist tool (appendix A) */
+  .ck-top{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin:0 0 14px}
+  .ck-top label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+  .ck-top select,.ck-top input{font:inherit;font-size:14px;padding:6px 8px;border:1px solid #d9d6cc;border-radius:7px;background:#fff}
+  .ck-note{margin:-6px 0 16px;color:#c0392b;font-weight:600;font-size:14.5px;line-height:1.45;max-width:900px;border-left:4px solid #c0392b;padding:4px 0 4px 12px}
+  .ck-prog{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:0 0 16px}
+  table.ck tr.crit td{background:#faf9f5;font-weight:700;font-size:12.5px;border-top:2px solid #eeebe3}
+  table.ck .gri{font-size:10.5px;font-weight:800;color:#3a5a6d;background:#eef3f6;border-radius:6px;padding:1px 5px;margin-left:4px}
+  .ck-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+  .ck-card:hover{border-color:var(--green)}
+  .ck-card .t{font-size:13px;font-weight:700;display:flex;justify-content:space-between}
+  .ck-card .w{font-size:11px;color:var(--muted);margin-top:2px}
+  .ck-card .bb{height:8px;border-radius:4px;background:#eeebe3;margin-top:8px;overflow:hidden;display:flex}
+  .ck-card .bb i{display:block;height:100%}
+  .ck-card .lg{font-size:11px;color:var(--muted);margin-top:5px}
+  table.ck{font-size:12.5px}
+  table.ck td{padding:6px 6px;vertical-align:middle}
+  table.ck th{padding:7px 6px;font-size:10.5px}
+  table.ck select,table.ck input{font:inherit;font-size:12px;padding:4px 5px;border:1px solid #b9b4a6;border-radius:6px;background:#fff;width:100%;color:#1d2a26}
+  table.ck input::placeholder{color:#6d7a75}
+  table.ck tr.off td{opacity:.38}
+  table.ck tr.theme td{background:#f2f0ea;font-weight:800;font-size:12px;letter-spacing:.4px;text-transform:uppercase}
+  table.ck tr.flash td{animation:rowflash 1.6s ease-out}
+  @keyframes rowflash{0%{background:#fbe7c4}100%{background:transparent}}
+  .vtag{font-size:11px;font-weight:800;border-radius:8px;padding:2px 7px;white-space:nowrap}
+  .vtag.indGeneral{background:#e9ecef;color:#1d2a26}.vtag.indPolicy{background:#e3f1ea;color:#1f6b52}.vtag.indEndorsement{background:#e6f4f6;color:#1d6f7a}.vtag.indMeasure{background:#e7eefa;color:#2f5f9e}.vtag.indCertification{background:#f1eafb;color:#6b44a8}.vtag.indReporting{background:#fdf0dc;color:#9a5d0e}.vtag.indWatch{background:#fbe5e3;color:#a63a32}
+  .vtag.nd{color:#5d6b66;background:#fff;border:1px dashed #b9b4a6}
+  .vtag.ok{color:var(--green);background:var(--green-soft)} .vtag.ex{color:#fff;background:var(--red)} .vtag.na{color:#9aa49f;background:#f4f2ec}
+  .ck-btns{display:flex;gap:10px;margin:14px 0 0}
+  .ck-btns button{background:#fff;border:1.5px solid var(--green);color:var(--green);border-radius:20px;padding:7px 14px;font-weight:700;font-size:13px;cursor:pointer}
+
+
+  /* title */
+  .title-hero{position:absolute;left:96px;top:170px;width:760px}
+  .title-hero .k{font-size:15px;font-weight:800;letter-spacing:2px;color:var(--green);text-transform:uppercase}
+  .title-hero h1{font-size:62px;line-height:1.05;margin:14px 0 18px;letter-spacing:-1.2px}
+  .title-hero p{font-size:21px;color:var(--muted);line-height:1.45;margin:0}
+  .t-walk{position:absolute;top:350px;transition:left 1.6s cubic-bezier(.4,0,.2,1)}
+  .t-hint{position:absolute;left:96px;bottom:110px;font-size:14px;color:#9aa49f;opacity:0;transition:opacity .6s}
+  .t-bg{position:absolute;right:-120px;top:-120px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#e3f1ea,rgba(227,241,234,0) 70%)}
+  /* request flow */
+  .node{position:absolute;text-align:center;font-size:13px;font-weight:700;color:var(--muted)}
+  .sup{position:absolute;width:150px;height:62px;background:#fff;border:1.5px solid #d9d6cc;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:700;transition:all .4s}
+  .sup small{font-weight:600;color:#9aa49f;font-size:11px}
+  .sup.lit{border-color:var(--green);box-shadow:0 0 0 3px rgba(31,107,82,.15)}
+  .risk{position:absolute;right:-10px;top:-12px;background:var(--red);color:#fff;font-size:10.5px;font-weight:800;border-radius:8px;padding:2px 6px;opacity:0;transform:scale(.4);transition:all .35s cubic-bezier(.3,1.6,.5,1)}
+  .risk.on{opacity:1;transform:none}
+  svg.flow{position:absolute;left:0;top:0;width:1280px;height:720px;pointer-events:none}
+  svg.flow path{fill:none;stroke:var(--green);stroke-width:2.5;stroke-dasharray:6 7;opacity:0;transition:opacity .4s}
+  svg.flow path.on{opacity:1;animation:dash 1s linear infinite}
+  @keyframes dash{to{stroke-dashoffset:-26}}
+  .sc-mini{position:absolute;width:120px;height:74px;background:#fff;border:2px solid var(--green);border-radius:8px;font-size:11px;font-weight:800;color:var(--green);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:all .8s cubic-bezier(.5,0,.3,1)}
+  .sc-mini b{font-size:24px}
+  .pts{position:absolute;left:64px;top:560px;width:560px;display:flex;flex-direction:column;gap:7px}
+  .pts div{font-size:15px;opacity:0;transform:translateY(8px);transition:all .4s}
+  .pts div.on{opacity:1;transform:none}
+  .pts b{color:var(--green)}
+  /* themes */
+  .tcols{position:absolute;left:64px;right:56px;top:180px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .tcol{border-radius:12px;background:#fff;border:1px solid var(--line);overflow:hidden;opacity:0;transform:translateY(20px);transition:all .5s}
+  .tcol.on{opacity:1;transform:none}
+  .tcol h3{margin:0;color:#fff;padding:12px 14px;font-size:17px}
+  .tcol h3 small{display:block;font-size:12px;font-weight:600;opacity:.85}
+  .tcol ul{list-style:none;margin:0;padding:8px 12px}
+  .tcol li{font-size:13.5px;padding:6px 4px;border-bottom:1px solid #f1efe8;opacity:0;transform:translateY(-10px);transition:all .3s}
+  .tcol li.on{opacity:1;transform:none}
+  .t-note{position:absolute;left:64px;right:56px;top:612px;font-size:15px;color:var(--muted);opacity:0;transition:opacity .5s}
+  .t-note.on{opacity:1}
+  /* score build */
+  .ind{position:absolute;left:64px;top:182px;width:600px}
+  .ind-row{display:grid;grid-template-columns:200px 1fr 50px;gap:10px;align-items:center;margin:0 0 12px;font-size:15px}
+  .ind-row .b{height:22px;background:#eeebe3;border-radius:6px;overflow:hidden}
+  .ind-row .b i{display:block;height:100%;width:0;border-radius:6px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+  .ind-row small{display:block;font-size:11.5px;color:var(--muted)}
+  .stamp{position:absolute;left:740px;top:190px;width:250px;height:250px;border:6px solid var(--red);border-radius:50%;color:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:26px;line-height:1.1;transform:scale(2.4) rotate(-14deg);opacity:0;transition:all .45s cubic-bezier(.3,1.5,.5,1)}
+  .stamp.on{transform:rotate(-14deg);opacity:.9}
+  .stamp small{font-size:13px;font-weight:700;margin-top:8px;max-width:180px}
+  .roll{position:absolute;left:700px;top:470px;width:520px;font-size:14.5px;line-height:1.5;opacity:0;transition:opacity .5s}
+  .roll.on{opacity:1}
+  .roll b{color:var(--green)}
+  /* medals */
+  .tiers{position:absolute;left:64px;top:186px;display:flex;gap:18px}
+  .tier{width:132px;text-align:center;opacity:0;transform:translateY(-30px);transition:all .5s cubic-bezier(.3,1.4,.5,1)}
+  .tier.on{opacity:1;transform:none}
+  .tier .disc{width:96px;height:96px;margin:0 auto 8px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#1d2a26;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
+  .tier b{display:block;font-size:15px}
+  .tier span{font-size:13px;color:var(--muted)}
+  .dist{position:absolute;left:640px;top:180px;width:580px;height:300px}
+  .rules{position:absolute;left:64px;top:470px;width:560px;display:flex;flex-direction:column;gap:8px;font-size:14.5px}
+  .rules div{opacity:0;transition:opacity .4s}
+  .rules div.on{opacity:1}
+  .sizes{position:absolute;left:640px;top:500px;width:580px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;opacity:0;transition:opacity .5s}
+  .sizes.on{opacity:1}
+  .sizes button{background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:8px;text-align:center;font:inherit;font-size:12.5px;cursor:pointer;transition:all .2s}
+  .sizes button:hover{border-color:var(--lab)}
+  .sizes button.on{background:var(--lab);border-color:var(--lab);color:#fff}
+  .sizes b{display:block;font-size:14px}
+  .sz-cap{position:absolute;left:640px;top:562px;width:580px;font-size:12.5px;color:var(--muted);text-align:center}
+  /* journey */
+  .jpath{position:absolute;left:0;top:0;width:1280px;height:720px}
+  .st{position:absolute;width:150px;margin-left:-75px;text-align:center;font-size:13.5px;font-weight:700;cursor:pointer;text-decoration:none;color:var(--ink)}
+  .st .c{width:44px;height:44px;border-radius:50%;margin:0 auto 6px;background:#fff;border:4px solid #e3e0d6;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .35s}
+  .st.on .c{border-color:var(--green);background:var(--green-soft);transform:scale(1.12)}
+  .st small{display:block;font-weight:600;color:var(--muted);font-size:12px}
+  .st:hover .c{border-color:var(--green)}
+  .walker{position:absolute;transition:left 1s ease,top 1s ease}
+
+
+  /* loop slide */
+  .loopwrap{position:absolute;left:90px;top:190px;width:420px;height:420px}
+  .loop-ring{position:absolute;inset:40px;border-radius:50%;border:5px dashed #c9d6cf;animation:spin 14s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .lnode{position:absolute;width:150px;margin-left:-75px;margin-top:-34px;background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:13px;font-weight:700;transition:all .35s}
+  .lnode small{display:block;font-weight:600;color:var(--muted);font-size:11px}
+  .lnode.on{border-color:var(--green);box-shadow:0 0 0 4px rgba(31,107,82,.15);transform:scale(1.06)}
+  .cap{position:absolute;left:580px;top:186px;width:640px;background:#fff;border:1px solid #d9d6cc;border-radius:12px;box-shadow:0 18px 50px rgba(20,32,28,.14);overflow:hidden}
+  .cap-row{display:grid;grid-template-columns:1.1fr 1.3fr 110px;gap:10px;padding:10px 16px;border-top:1px solid #f1efe8;font-size:13px;align-items:center;opacity:0;transition:opacity .4s}
+  .cap-row.on{opacity:1}
+  .cap-row.h{opacity:1;font-size:10.5px;font-weight:700;color:#9aa49f;text-transform:uppercase;letter-spacing:.4px}
+  .facts{position:absolute;left:580px;top:470px;width:640px;display:flex;flex-direction:column;gap:7px;font-size:14px}
+  .facts div{opacity:0;transition:opacity .4s}.facts div.on{opacity:1}
+  .facts b{color:var(--green)}
+  /* dataset slide */
+  .hub{position:absolute;left:470px;top:300px;width:300px;height:150px;border-radius:14px;background:var(--green);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:19px;box-shadow:0 18px 40px rgba(31,107,82,.35);transform:scale(.6);opacity:0;transition:all .6s cubic-bezier(.3,1.5,.5,1)}
+  .hub.on{transform:none;opacity:1}
+  .hub small{font-weight:600;font-size:12.5px;opacity:.9;margin-top:6px;line-height:1.4}
+  .sat{position:absolute;width:240px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;opacity:0;transform:scale(.8);transition:all .45s cubic-bezier(.3,1.5,.5,1)}
+  .sat.on{opacity:1;transform:none}
+  .sat b{display:block;font-size:14.5px;margin-bottom:3px}
+  .sat .tg{display:inline-block;margin-top:5px;font-size:10px;font-weight:800;letter-spacing:.4px;border-radius:6px;padding:2px 6px;border:1.5px solid currentColor}
+  /* toolkit */
+  .tiles{position:absolute;left:64px;right:56px;top:190px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .tile{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;min-height:170px;opacity:0;transform:rotateY(80deg);transition:all .5s;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+  .tile.on{opacity:1;transform:none}
+  .tile:hover{border-color:var(--green);box-shadow:0 10px 26px rgba(31,107,82,.18)}
+  .tile .L{font-size:30px;font-weight:900;color:var(--green)}
+  .tile b{display:block;font-size:16px;margin:6px 0 6px}
+  .tile span{font-size:13px;color:var(--muted);line-height:1.4}
+  .tile.cb{background:radial-gradient(circle at 70% 20%,#efe6ff,#fff 60%);border-color:#d8c8f5}
+  .tile.cb .L{color:#8b5cc4}
+  /* timeline appendix */
+  .gantt{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .g-row{display:grid;grid-template-columns:240px 1fr;align-items:center;height:34px;font-size:13.5px}
+  .g-track{position:relative;height:100%;border-left:1px solid #eeebe3}
+  .g-bar{position:absolute;top:8px;height:18px;border-radius:5px;font-size:10.5px;font-weight:700;color:#fff;padding:2px 6px;white-space:nowrap;overflow:hidden;width:0;transition:width .8s}
+  .g-gate{position:absolute;top:6px;width:20px;height:20px;transform:rotate(45deg);background:#6d7a75;border-radius:3px}
+  .g-head{display:grid;grid-template-columns:240px 1fr;font-size:11px;color:#9aa49f;font-weight:700}
+  .g-weeks{display:grid;grid-template-columns:repeat(18,1fr)}
+  .g-weeks span{border-left:1px solid #eeebe3;padding-left:3px}
+  .legend{display:flex;gap:16px;font-size:12.5px;margin:10px 0 0;color:var(--muted)}
+  .legend i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+  /* crystal ball */
+  #appendix-g{background:#0f1a24}
+  .cb-scene{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#1d2b3a,#0b131b 70%)}
+  .cb-table{position:absolute;left:470px;top:520px;width:340px;height:16px;background:#3b2c22;border-radius:6px}
+  .cb-ball{position:absolute;left:560px;top:330px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff 0%,#cbb8ff 18%,#6d4fd8 55%,#241a52 100%);box-shadow:0 0 60px 20px rgba(160,130,255,.45);overflow:hidden}
+  .cb-ball::after{content:"";position:absolute;inset:0;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.35),transparent 40%,rgba(255,255,255,.25),transparent 70%);animation:spin 3s linear infinite;mix-blend-mode:screen}
+  .cb-stand{position:absolute;left:610px;top:500px;width:80px;height:24px;background:#8a6a3a;border-radius:6px 6px 2px 2px}
+  .cb-tiny{position:absolute;inset:30px;opacity:0;transition:opacity 1s}
+  .cb-man{position:absolute;left:330px;top:300px;transition:all 1.2s ease}
+  .cb-cap{position:absolute;left:0;right:0;top:120px;text-align:center;color:#d9ccff;font-size:30px;font-weight:800;letter-spacing:.5px;opacity:0;transition:opacity .8s}
+  .cb-future{position:absolute;inset:0;background:var(--paper);clip-path:circle(0px at 650px 420px);transition:clip-path 1.6s cubic-bezier(.6,0,.2,1)}
+  .cb-future.open{clip-path:circle(1600px at 650px 420px)}
+  .fx{position:absolute;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12.5px;opacity:0;transform:scale(.85);transition:all .45s cubic-bezier(.3,1.5,.5,1)}
+  .fx.on{opacity:1;transform:none}
+  .fx b{display:block;font-size:13.5px}
+  .fx .ag{display:inline-block;margin-top:4px;font-size:10px;font-weight:800;color:#fff;background:#6d4fd8;border-radius:6px;padding:2px 6px}
+  .seal{position:absolute;right:-12px;top:-14px;width:34px;height:34px;border-radius:50%;background:#e8a33a;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.2);transform:scale(0);transition:transform .35s cubic-bezier(.3,1.7,.5,1)}
+  .seal.on{transform:scale(1)}
+  .plat{position:absolute;left:330px;top:262px;width:340px;height:226px;background:#fff;border:2px solid var(--green);border-radius:14px;padding:8px 10px;opacity:0;transform:scale(.85);transition:all .5s}
+  .plat.on{opacity:1;transform:none}
+  .layer{border-radius:8px;padding:5px 8px;margin:5px 0;font-size:11.5px;font-weight:700;transition:box-shadow .3s,background .3s}
+  .layer.hot{box-shadow:0 0 0 3px #6d4fd8}
+  .l-dash{background:#f4f2ec}
+  .l-back{background:#eef3f6;color:#3a5a6d}
+  .l-agent{background:#efe9ff;color:#5b3fc4}
+  .l-mcp{display:flex;gap:5px;flex-wrap:wrap}
+  .plug{font-size:10.5px;font-weight:800;border:1.5px solid #6d4fd8;color:#6d4fd8;border-radius:12px;padding:2px 7px;background:#fff;transition:all .3s}
+  .plug.hot{background:#6d4fd8;color:#fff}
+  .chat{display:flex;gap:6px;margin-top:4px;align-items:center}
+  .chat .in{flex:1;background:#fff;border:1px solid #d9d6cc;border-radius:6px;padding:4px 6px;font-weight:500;font-size:11.5px;min-height:22px;color:var(--ink)}
+  .donebtn{background:var(--green);color:#fff;border-radius:6px;padding:4px 8px;font-size:11px;transition:transform .15s}
+  .donebtn.press{transform:scale(.9);box-shadow:0 0 0 4px rgba(31,107,82,.3)}
+  .prompt{position:absolute;left:20px;right:20px;font-size:10.5px;background:#5b3fc4;color:#fff;border-radius:6px;padding:4px 6px;opacity:0;transition:top .7s ease,opacity .3s}
+  svg.cbl{position:absolute;inset:0;width:1280px;height:720px;pointer-events:none}
+  svg.cbl path{fill:none;stroke:#b9b4a6;stroke-width:2;stroke-dasharray:5 6;opacity:0;transition:opacity .5s}
+  svg.cbl path.on{opacity:1}
+  svg.cbl text{font-size:10.5px;font-weight:800;fill:#6d4fd8;opacity:0;transition:opacity .5s}
+  svg.cbl text.on{opacity:1}
+  .pkt{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#fff;border:2px solid #6d4fd8;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.15);opacity:0;z-index:5}
+  .hitlf{position:absolute;width:44px;text-align:center;opacity:0;transition:opacity .4s}
+  .hitlf.on{opacity:1}
+  .hitlf .hitl{margin:0}
+  .hitlf .hand{position:absolute;left:30px;top:-6px;font-size:14px;opacity:0;transition:opacity .2s}
+  .hitlf.wave .hand{opacity:1}
+  .assur{position:absolute;left:150px;right:120px;top:150px;height:70px;background:linear-gradient(90deg,#2b2140,#3b2a66);color:#fff;border-radius:12px;padding:8px 14px;display:flex;align-items:center;gap:14px;opacity:0;transform:translateY(-14px);transition:all .5s}
+  .assur.on{opacity:1;transform:none}
+  .assur b{font-size:14px}
+  .assur .chk{font-size:11.5px;font-weight:700;background:rgba(255,255,255,.12);border-radius:8px;padding:4px 8px;opacity:.35;transition:opacity .3s}
+  .assur .chk.on{opacity:1;background:rgba(232,163,58,.85)}
+  .beam{position:absolute;top:220px;width:90px;height:330px;background:linear-gradient(180deg,rgba(232,163,58,.45),rgba(232,163,58,0));pointer-events:none;opacity:0;transition:left 2.4s linear,opacity .3s}
+  .live{position:absolute;left:1030px;top:500px;width:190px;text-align:center;font-weight:900;font-size:42px;color:var(--green);opacity:0;transition:opacity .4s}
+  .live small{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.4px}
+  .live .delta{font-size:14px;color:var(--env)}
+  .cb-q{position:absolute;left:64px;right:200px;top:600px;font-size:15.5px;line-height:1.4;font-weight:700;color:#3b2a66;opacity:0;transition:opacity .8s}
+  .cb-q.on{opacity:1}
+  .dollar{position:absolute;left:50%;bottom:-40px;transform:translate(-50%,10px) scale(.4);opacity:0;background:#2f8f4e;color:#fff;font-weight:900;font-size:14px;border-radius:16px;padding:5px 12px;white-space:nowrap;box-shadow:0 6px 16px rgba(47,143,78,.4);transition:all .4s cubic-bezier(.3,1.7,.5,1)}
+  .dollar.on{opacity:1;transform:translate(-50%,0) scale(1)}
+  .lane{font-size:10px;font-weight:800;color:#fff;background:#6d4fd8;border-radius:6px;padding:1px 6px;margin-left:6px;opacity:0;transition:opacity .3s}
+  .lane.on{opacity:1}
+  .kb{padding:6px 10px}
+  .tiers2{display:flex;gap:6px;margin-top:5px}
+  .t2{font-size:10.5px;font-weight:800;border-radius:8px;padding:2px 7px;background:#eef3f6;color:#3a5a6d}
+  .t2.paid{background:#2f8f4e;color:#fff}
+  .t2.paid b{display:inline;font-size:12px}
+  .cb-mini{position:absolute;left:1180px;top:110px;opacity:0;transition:opacity .6s}
+  .cb-mini.on{opacity:1}
+
+  .replay{position:absolute;right:56px;top:96px;z-index:20;background:#fff;color:var(--ink);border:1.5px solid #b9b4a6;border-radius:16px;padding:5px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+  .replay:hover{border-color:var(--green);color:var(--green)}
+  .app .replay{position:fixed}
+  .pp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 18px}
+  .pp-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:14px;line-height:1.5}
+  .pp-card h3{margin:0 0 8px;font-size:16px;color:var(--green)}
+  .pp-card.bad h3{color:#c0392b}
+  .pp-card ol,.pp-card ul{margin:0;padding-left:20px}
+  .pp-card li{margin:3px 0}
+  /* appendix page */
+  .app{overflow:auto;background:var(--paper)}
+  .app-inner{padding:44px 64px 90px}
+  .app h1{font-size:34px;margin:0 0 6px}
+  .app .lead{color:var(--muted);font-size:17px;margin:0 0 22px;max-width:820px;line-height:1.45}
+  .app table{border-collapse:collapse;width:100%;font-size:14.5px;background:#fff;border:1px solid var(--line)}
+  .app th{background:#f2f0ea;text-align:left;padding:9px 10px;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+  .app td{padding:9px 10px;border-top:1px solid #efece4;vertical-align:top;line-height:1.35}
+  .app td input[type=checkbox]{width:17px;height:17px;accent-color:var(--green)}
+  .builton{margin-top:18px;font-size:13px;color:var(--muted);line-height:1.5;max-width:1000px;border-top:1px solid var(--line);padding-top:10px}
+  .builton b{color:var(--ink)}
+  .backbtn{position:sticky;bottom:0;display:inline-flex;align-items:center;gap:8px;margin-top:26px;background:var(--green);color:#fff;border:0;border-radius:24px;padding:11px 20px;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 8px 20px rgba(31,107,82,.3)}
+
+  /* presenter bar */
+  #bar{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;justify-content:center;gap:14px;color:#cfd8d3;font-size:14px}
+  #bar button{background:#22322d;color:#e8efeb;border:1px solid #33463f;border-radius:8px;height:36px;min-width:44px;padding:0 14px;font-size:15px;cursor:pointer}
+  #bar button:hover{background:#2c403a}
+  #bar button:disabled{opacity:.35;cursor:default}
+  #count{min-width:90px;text-align:center;font-variant-numeric:tabular-nums}
+  #toc{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);background:#fff;border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.4);padding:10px;display:none;min-width:360px;max-height:60vh;overflow:auto}
+  #toc.open{display:block}
+  #toc a{display:block;padding:8px 12px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px}
+  #toc a:hover{background:#f2f0ea}
+  #toc .sep{border-top:1px solid var(--line);margin:6px 0}
+  #toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:#fff;color:var(--ink);padding:9px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+  #toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div id="viewport">
+
+
+
+  <!-- SLIDE 1 -->
+  <section class="slide" id="slide-1" data-kind="slide" data-n="1">
+    <div class="t-bg"></div>
+    <div class="title-hero"><div class="k">EcoVadis · consulting workflow</div><h1>An EcoVadis consulting workflow: from first request to yearly renewal</h1><p>My understanding, based on EcoVadis's published methodology.</p><p style="margin-top:26px;font-size:18px;color:var(--ink);font-weight:700">Robin Duchesneau <span style="font-weight:500;color:var(--muted)">· December 2026</span></p></div>
+    <div class="t-walk" id="t-a" style="left:-140px"><div class="bob" id="t-a-b"><svg width="100" height="200" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#3a78c2" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#3a78c2"/><circle cx="68" cy="38" r="2.6" fill="#3a78c2"/><path d="M50 49 Q60 58 70 49" stroke="#3a78c2" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="30" y2="128" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="90" y2="128" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="36" y2="214" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/></svg></div><div class="label" style="text-align:center;font-size:13px;font-weight:600;color:var(--muted)">Client</div></div>
+    <div class="t-walk" id="t-b" style="left:1300px"><div class="bob" id="t-b-b"><svg width="100" height="200" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#e8742a" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#e8742a"/><circle cx="68" cy="38" r="2.6" fill="#e8742a"/><path d="M50 49 Q60 58 70 49" stroke="#e8742a" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="30" y2="128" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="90" y2="128" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="36" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/></svg></div><div class="label" style="text-align:center;font-size:13px;font-weight:600;color:var(--muted)">Consultant</div></div>
+    <div class="t-hint" id="t-hint">Press → or click ▶ to begin</div>
+    <div class="foot"><b>Built on:</b> EcoVadis Sustainability Rating Methodology V10.0, in force since 1 January 2026 (being replaced by V10.1 on 27 January 2027) · EcoVadis Medals Methodology V2.1 (replaces V2 on 1 January 2027) · EcoVadis Carbon Rating Methodology v2.0 (January 2026) · EcoVadis Document Guide, 2024 V4 (2026 rule updates take precedence). Independent reading; not affiliated with EcoVadis.</div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide" id="slide-2" data-kind="slide" data-n="2">
+    <div class="s-title">Why the request arrives</div>
+    <div class="s-sub">A buyer asks its suppliers for a rating. Each supplier is rated once and shares one scorecard.</div>
+    <div class="tag ecovadis">EcoVadis · My workflow</div>
+    <div class="rule"></div>
+    <svg class="flow" id="r-flow"></svg>
+    <div class="node" style="left:90px;top:300px;width:140px"><svg width="90" height="80" viewBox="0 0 70 64"><rect x="8" y="14" width="54" height="48" rx="3" fill="#e9e6dd" stroke="#b9b4a6" stroke-width="2"/><rect x="16" y="22" width="9" height="9" fill="#fff"/><rect x="30" y="22" width="9" height="9" fill="#fff"/><rect x="44" y="22" width="9" height="9" fill="#fff"/><rect x="16" y="37" width="9" height="9" fill="#fff"/><rect x="30" y="37" width="9" height="9" fill="#fff"/><rect x="44" y="37" width="9" height="9" fill="#fff"/><rect x="29" y="50" width="12" height="12" fill="#b9b4a6"/><path d="M4 16 L35 2 L66 16" fill="none" stroke="#b9b4a6" stroke-width="3"/></svg><br>Buyer A</div>
+    <div class="node" style="left:90px;top:440px;width:140px;opacity:.75"><svg width="70" height="62" viewBox="0 0 70 64"><rect x="8" y="14" width="54" height="48" rx="3" fill="#e9e6dd" stroke="#b9b4a6" stroke-width="2"/><rect x="29" y="50" width="12" height="12" fill="#b9b4a6"/><path d="M4 16 L35 2 L66 16" fill="none" stroke="#b9b4a6" stroke-width="3"/></svg><br>Buyer B</div>
+    <div class="sup" id="r-s0" style="left:520px;top:200px">Box Stickers Inc.<small>supplier</small><span class="risk">$$$ at risk</span></div>
+    <div class="sup" id="r-s1" style="left:520px;top:290px">Supplier 2<small>supplier</small><span class="risk">$ at risk</span></div>
+    <div class="sup" id="r-s2" style="left:520px;top:380px">Supplier 3<small>supplier</small><span class="risk">$$ at risk</span></div>
+    <div class="sup" id="r-ev" style="left:880px;top:290px;width:160px;border-color:var(--lab)">EcoVadis<small>analysts rate the evidence</small></div>
+    <div class="sc-mini" id="r-sc" style="left:900px;top:290px"><span>SCORECARD</span><b>73</b></div>
+    <div class="pts" id="r-pts" style="top:540px;width:1100px">
+      <div>• Ratings are <b>requested by buyers</b>. The rated company consents and can refuse.</div>
+      <div>• The supplier pays, is rated once, and <b>shares one scorecard</b> with every buyer who asks.</div>
+      <div>• The consultant first maps each request against <b>the revenue it puts at risk</b>.</div>
+    </div>
+    <div class="foot"><b>Built on:</b> EcoVadis Sustainability Rating Methodology V10.0, in force since 1 January 2026 (being replaced by V10.1 on 27 January 2027): "always solicited and never performed without knowledge, consent and involvement of a rated company"; designed for procurement and investment decisions. Revenue-at-risk mapping: my workflow.</div>
+    <div class="pgno">2</div>
+  </section>
+
+  <!-- SLIDE 3 -->
+  <section class="slide" id="slide-3" data-kind="slide" data-n="3">
+    <div class="s-title">What EcoVadis rates</div>
+    <div class="s-sub">The management system, not the product: four themes, 21 criteria.</div>
+    <div class="tag ecovadis">EcoVadis</div>
+    <div class="rule"></div>
+    <div class="tcols" id="th-cols"></div>
+    <div class="t-note" id="th-note">Not every criterion applies to every company. Industry, size and country decide which ones count, and each theme gets a weight from 1 to 4.</div>
+    <div class="foot"><b>Built on:</b> EcoVadis Sustainability Rating Methodology V10.0, in force since 1 January 2026 (being replaced by V10.1 on 27 January 2027): four themes, 21 sustainability criteria, theme weights 1 to 4 by materiality.</div>
+    <div class="pgno">3</div>
+  </section>
+
+  <!-- SLIDE 4 -->
+  <section class="slide" id="slide-4" data-kind="slide" data-n="4">
+    <div class="s-title">How the score is built</div>
+    <div class="s-sub">Seven indicators per theme. Policies, actions, results. Only what is documented counts.</div>
+    <div class="tag ecovadis">EcoVadis</div>
+    <div class="rule"></div>
+    <div class="ind" id="sb-ind"></div>
+    <div class="stamp" id="sb-stamp">NO DOCUMENT,<br>NO CREDIT<small>Only declarations supported by document evidence are credited</small></div>
+    <div class="roll" id="sb-roll"><b>Theme score</b> = indicators combined, then adjusted for company size and country risk.<br><b>Overall score</b> = weighted average of the four themes (weights 1 to 4).<br><b>Coverage</b> counts only for companies with 1,000+ employees.<br><span style="color:var(--muted)">From 27 January 2027 (V10.1): updates to materiality, country risk and reporting rules.</span></div>
+    <div class="foot"><b>Built on:</b> EcoVadis Sustainability Rating Methodology V10.0, in force since 1 January 2026 (being replaced by V10.1 on 27 January 2027): indicator weights Policies 20%, Endorsements 5%, Actions 40% ((Measures 60% + Certificates 40%) × Coverage), Reporting 14%, 360° Watch 21%; size and country adjustments.</div>
+    <div class="pgno">4</div>
+  </section>
+
+  <!-- SLIDE 5 -->
+  <section class="slide" id="slide-5" data-kind="slide" data-n="5">
+    <div class="s-title">Medals, and the bar that keeps rising</div>
+    <div class="s-sub">Medals rank you against everyone rated in the last 12 months. As the field improves, the bar moves up.</div>
+    <div class="tag ecovadis">EcoVadis</div>
+    <div class="rule"></div>
+    <div class="tiers" id="m-tiers"></div>
+    <svg class="dist" id="m-dist" viewBox="0 0 580 300"></svg>
+    <div class="rules" id="m-rules">
+      <div>• <b>Relative, not absolute:</b> the same score can win a medal one year and miss it the next.</div>
+      <div>• <b>Minimum 30/100 in every theme</b> to be eligible.</div>
+      <div>• A 360° Watch score of 0 in one theme, or 25 in two, makes a company <b>ineligible</b>.</div>
+      <div>• Medals are published on the EcoVadis platform and <b>valid 12 months</b>.</div>
+    </div>
+    <div class="sizes" id="m-sizes"><button data-sz="XS"><b>Extra small</b>1 to 25</button><button data-sz="S"><b>Small</b>26 to 99</button><button data-sz="M"><b>Medium</b>100 to 999</button><button data-sz="L"><b>Large</b>1,000+</button></div><div class="sz-cap" id="m-cap">From January 2027, each size group is ranked on its own. Click a size.</div>
+    <div class="foot"><b>Built on:</b> EcoVadis Medals Methodology V2.1 (replaces V2 on 1 January 2027): percentiles within size segments; Platinum top 1%, Gold top 5%, Silver top 15%, Bronze top 35%; minimum 30 per theme · EcoVadis Sustainability Rating Methodology V10.0, in force since 1 January 2026 (being replaced by V10.1 on 27 January 2027): 360° Watch ineligibility thresholds.</div>
+    <div class="pgno">5</div>
+  </section>
+
+  <!-- SLIDE 6 -->
+  <section class="slide" id="slide-6" data-kind="slide" data-n="6">
+    <div class="s-title">The journey at a glance</div>
+    <div class="s-sub">Six steps with the consultant, then EcoVadis takes over. Click any step to jump to it.</div>
+    <div class="tag workflow">My workflow</div>
+    <div class="rule"></div>
+    <svg class="jpath" viewBox="0 0 1280 720"><path id="j-line" d="M150 272 L1050 272 C 1190 272, 1190 492, 1050 492 L690 492" fill="none" stroke="#e3e0d6" stroke-width="6" stroke-linecap="round"/><path id="j-fill" d="M150 272 L1050 272 C 1190 272, 1190 492, 1050 492 L690 492" fill="none" stroke="#1f6b52" stroke-width="6" stroke-linecap="round" stroke-dasharray="2000" stroke-dashoffset="2000" style="transition:stroke-dashoffset 7s linear"/><path d="M666 492 C 215 492, 215 272, 304 272" fill="none" stroke="#2a8c9a" stroke-width="3" stroke-dasharray="8 8" id="j-loop" style="opacity:0;transition:opacity .6s"/></svg>
+    <a class="st" href="#slide-7" style="left:150px;top:250px"><div class="c">🚀</div>Kickoff<small>week 1</small></a><a class="st" href="#slide-8" style="left:330px;top:250px"><div class="c">🔍</div>Gap assessment<small>weeks 1–2</small></a><a class="st" href="#slide-9" style="left:510px;top:250px"><div class="c">🛠️</div>Closing the gaps<small>weeks 3–6</small></a><a class="st" href="#slide-10" style="left:690px;top:250px"><div class="c">📎</div>Evidence and checklist<small>weeks 3–7</small></a><a class="st" href="#slide-11" style="left:870px;top:250px"><div class="c">✅</div>QA/QC<small>week 8</small></a><a class="st" href="#slide-12" style="left:1050px;top:250px"><div class="c">📤</div>Portal and submit<small>weeks 8–9</small></a><a class="st" href="#slide-13" style="left:1050px;top:470px"><div class="c">🏅</div>Score<small>+ 6 to 8 weeks</small></a><a class="st" href="#slide-14" style="left:690px;top:470px"><div class="c">🔁</div>The loop<small>12 months</small></a>
+    <div class="walker" id="j-w1" style="left:110px;top:400px;transform:scale(.6);transform-origin:top left"><div class="bob"><svg width="100" height="200" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#3a78c2" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#3a78c2"/><circle cx="68" cy="38" r="2.6" fill="#3a78c2"/><path d="M50 49 Q60 58 70 49" stroke="#3a78c2" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="30" y2="128" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="90" y2="128" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="36" y2="214" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/></svg></div></div>
+    <div class="walker" id="j-w2" style="left:150px;top:400px;transform:scale(.6);transform-origin:top left"><div class="bob"><svg width="100" height="200" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#e8742a" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#e8742a"/><circle cx="68" cy="38" r="2.6" fill="#e8742a"/><path d="M50 49 Q60 58 70 49" stroke="#e8742a" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="30" y2="128" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="90" y2="128" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="36" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/></svg></div></div>
+    <div class="pts" style="top:600px;left:64px;width:560px"><div class="on" style="font-size:14px;color:var(--muted)">About 7 to 10 weeks of consultant work, then 6 to 8 weeks of EcoVadis analyst review. Each step has its own slide.</div></div>
+    <a class="open-link" href="#appendix-f" data-from="6" style="left:840px;top:620px">Open the week-by-week timeline <span class="arrow">→</span></a>
+    <div class="foot"><b>Built on:</b> My workflow · EcoVadis Sustainability Rating Methodology V10.0, in force since 1 January 2026 (being replaced by V10.1 on 27 January 2027): scorecard valid 12 months; 2-day preview before buyers see it.</div>
+    <div class="pgno">6</div>
+  </section>
+
+  <!-- SLIDE 7: KICKOFF -->
+  <section class="slide" id="slide-7" data-kind="slide" data-n="7">
+    <div class="s-title">Kickoff</div>
+    <div class="s-sub">The request lands. Before touching the portal, we learn who asked, by when, and what the client already has.</div>
+    <div class="tag workflow">My workflow · EcoVadis rules</div>
+    <div class="rule"></div>
+    <div class="buyer"><svg width="70" height="64" viewBox="0 0 70 64"><rect x="8" y="14" width="54" height="48" rx="3" fill="#e9e6dd" stroke="#b9b4a6" stroke-width="2"/><rect x="16" y="22" width="9" height="9" fill="#fff"/><rect x="30" y="22" width="9" height="9" fill="#fff"/><rect x="44" y="22" width="9" height="9" fill="#fff"/><rect x="16" y="37" width="9" height="9" fill="#fff"/><rect x="30" y="37" width="9" height="9" fill="#fff"/><rect x="44" y="37" width="9" height="9" fill="#fff"/><rect x="29" y="50" width="12" height="12" fill="#b9b4a6"/><path d="M4 16 L35 2 L66 16" fill="none" stroke="#b9b4a6" stroke-width="3"/></svg><br>Their biggest customer</div>
+    <div class="mail" id="k-mail">✉️</div>
+    <div class="mini-fig" id="k-cli" style="left:120px;top:330px"><div class="head-bubble q" id="k-q" style="top:-50px;width:46px;height:46px;font-size:28px">?</div><div class="bob"><svg width="100" height="200" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#3a78c2" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#3a78c2"/><circle cx="68" cy="38" r="2.6" fill="#3a78c2"/><path d="M50 49 Q60 58 70 49" stroke="#3a78c2" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="30" y2="128" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="90" y2="128" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="36" y2="214" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/></svg></div><div class="label">Client</div></div>
+    <div class="mini-fig" id="k-cons" style="left:330px;top:330px"><div class="head-bubble ok" id="k-ok" style="top:-50px;width:46px;height:46px;font-size:28px">✓</div><div class="bob"><svg width="100" height="200" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#e8742a" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#e8742a"/><circle cx="68" cy="38" r="2.6" fill="#e8742a"/><path d="M50 49 Q60 58 70 49" stroke="#e8742a" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="30" y2="128" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="90" y2="128" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="36" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/></svg></div><div class="label">Consultant</div></div>
+    <div class="speech" id="k-speech" style="left:200px;top:196px;width:330px"></div>
+    <div class="kwin">
+      <div class="win-bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="win-title">Kickoff · Box Stickers Incorporated</span><span class="draft">MOCK-UP</span></div>
+      <div id="k-rows"></div>
+      <div class="grid21" id="k-grid"></div>
+      <div class="g-cap" id="k-gcap">The 21 EcoVadis criteria. The company profile decides which ones apply.</div>
+      <div class="files" id="k-files"></div>
+      <div class="k-done" id="k-done">✓ Document request list sent · Training booked for the client team</div>
+    </div>
+    <div class="links2"><a class="open-link" href="#appendix-d" data-from="7">Appendix D: document request list <span class="arrow">→</span></a><a class="open-link" href="#appendix-c" data-from="7">Appendix C: training <span class="arrow">→</span></a></div>
+    <div class="foot"><b>Built on:</b> EcoVadis Sustainability Rating Methodology V10.0, in force since 1 January 2026 (being replaced by V10.1 on 27 January 2027): the questionnaire is tailored to industry, size and country; each theme weighted 1 to 4 by materiality · EcoVadis Document Guide, 2024 V4 (2026 rule updates take precedence). Which criteria apply here is illustrative.</div>
+    <div class="pgno">7</div>
+  </section>
+
+  <!-- SLIDE 9: CLOSING THE GAPS -->
+  <section class="slide" id="slide-9" data-kind="slide" data-n="9">
+    <div class="s-title">Closing the gaps</div>
+    <div class="s-sub">Each gap becomes a card. Real policies, adopted and signed. Nothing written just for EcoVadis.</div>
+    <div class="tag workflow">My workflow · EcoVadis rules</div>
+    <div class="rule"></div>
+    <div class="mini-fig" id="g-cons" style="left:300px;top:330px"><div class="head-bubble ok" id="g-ok" style="top:-50px;width:46px;height:46px;font-size:28px">✓</div><div class="bob"><svg width="100" height="200" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#e8742a" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#e8742a"/><circle cx="68" cy="38" r="2.6" fill="#e8742a"/><path d="M50 49 Q60 58 70 49" stroke="#e8742a" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="30" y2="128" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="90" y2="128" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="36" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/></svg></div><div class="label">Consultant</div></div>
+    <div class="mini-fig" id="g-cli" style="left:110px;top:330px"><div class="head-bubble ok" id="g-ok2" style="top:-50px;width:46px;height:46px;font-size:28px">✍️</div><div class="bob"><svg width="100" height="200" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#3a78c2" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#3a78c2"/><circle cx="68" cy="38" r="2.6" fill="#3a78c2"/><path d="M50 49 Q60 58 70 49" stroke="#3a78c2" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="30" y2="128" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="90" y2="128" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="36" y2="214" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/></svg></div><div class="label">Client</div></div>
+    <div class="speech" id="g-speech" style="left:64px;top:190px;width:420px"></div>
+    <div class="board" id="g-board"><div class="col"><h4>Roadmap</h4></div><div class="col"><h4>In progress</h4></div><div class="col"><h4>Done</h4></div></div>
+    <div class="panel">
+      <div class="win-bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="win-title" id="g-ptitle">Drafting</span><span class="draft">MOCK-UP</span></div>
+      <div class="doc" id="g-doc"><div class="logo"></div><div class="dt">Issued 12 Jan 2027</div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><svg class="sig" viewBox="0 0 120 30"><path d="M4 22 C14 2, 22 30, 32 14 S 48 4, 54 20 S 72 26, 80 10 S 100 8, 116 18"/></svg></div>
+      <div class="reqs" id="g-reqs"></div>
+      <div class="ghg" id="g-ghg"></div>
+      <div class="stamps" id="g-stamps"></div>
+    </div>
+    <a class="open-link" href="#appendix-e" data-from="9" style="left:520px;top:634px">Open the policy pack <span class="arrow">→</span></a>
+    <div class="foot"><b>Built on:</b> EcoVadis Sustainability Rating Methodology V10.0, in force since 1 January 2026 (being replaced by V10.1 on 27 January 2027): targets need baseline, value and year · EcoVadis Document Guide, 2024 V4 (2026 rule updates take precedence): name, logo, date; no questionnaire-only documents · Q1 2026 update: Scope 2 split.</div>
+    <div class="pgno">9</div>
+  </section>
+
+  <!-- SLIDE 8: GAP ASSESSMENT -->
+  <section class="slide" id="slide-8" data-kind="slide" data-n="8">
+    <div class="s-title">Gap assessment</div>
+    <div class="s-sub">Every criterion checked against what the client already has. Each gap found becomes a line on the roadmap.</div>
+    <div class="tag workflow">My workflow</div>
+    <div class="rule"></div>
+
+    <div class="stage">
+      <div class="speech" id="speech"></div>
+      <div class="floor"></div>
+      <div class="fig" id="client">
+        <div class="head-bubble q" id="qmark">?</div>
+        <div class="head-bubble ok" id="okmark">✓</div>
+        <svg class="bob" width="120" height="230" viewBox="0 0 120 230">
+          <circle cx="60" cy="40" r="24" fill="#fff" stroke="#3a78c2" stroke-width="5"/>
+          <circle cx="52" cy="38" r="2.6" fill="#3a78c2"/><circle cx="68" cy="38" r="2.6" fill="#3a78c2"/>
+          <path id="cmouth" d="M51 50 Q60 56 69 50" stroke="#3a78c2" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <line x1="60" y1="64" x2="60" y2="150" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/>
+          <line x1="60" y1="88" x2="30" y2="128" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/>
+          <line x1="60" y1="88" x2="90" y2="128" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/>
+          <line x1="60" y1="150" x2="36" y2="214" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/>
+          <line x1="60" y1="150" x2="84" y2="214" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+        <div class="label">Client</div>
+      </div>
+      <div class="fig" id="consultant">
+        <svg class="bob" width="120" height="230" viewBox="0 0 120 230">
+          <circle cx="60" cy="40" r="24" fill="#fff" stroke="#e8742a" stroke-width="5"/>
+          <circle cx="52" cy="38" r="2.6" fill="#e8742a"/><circle cx="68" cy="38" r="2.6" fill="#e8742a"/>
+          <path d="M51 50 Q60 56 69 50" stroke="#e8742a" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <line x1="60" y1="64" x2="60" y2="150" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/>
+          <line x1="60" y1="88" x2="30" y2="128" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/>
+          <g class="arm" id="parm"><line x1="60" y1="92" x2="102" y2="122" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><circle cx="104" cy="123" r="4" fill="#e8742a"/></g>
+          <line x1="60" y1="150" x2="36" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/>
+          <line x1="60" y1="150" x2="84" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+        <div class="label">Consultant</div>
+      </div>
+    </div>
+
+    <div class="win" id="win">
+      <div class="win-bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+        <span class="win-title">Gap assessment · Box Stickers Incorporated</span><span class="draft">MOCK-UP · DRAFT</span></div>
+      <div class="profile"><span class="chip" style="font-weight:700;color:var(--ink)">Box Stickers Incorporated</span></div>
+      <div class="stats"><span class="stat chk">Checked <b id="nChk">0</b> / <span id="nTot">0</span></span><span class="stat gap">Gaps found <b id="nGap">0</b></span></div>
+      <div class="rows" id="rows"><div class="scanner" id="scanner"></div></div>
+    </div>
+    <svg class="cursor" id="cursor" viewBox="0 0 22 22"><path d="M2 2 L2 18 L7 13 L11 21 L14 20 L10 12 L17 12 Z" fill="#1d2a26" stroke="#fff" stroke-width="1.5"/></svg>
+
+    <a class="open-link" href="#appendix-b" data-from="8">Open the gap analysis checklist <span class="arrow">→</span></a>
+    <div class="foot"><b>Built on:</b> EcoVadis Sustainability Rating Methodology V10.0, in force since 1 January 2026 (being replaced by V10.1 on 27 January 2027) · EcoVadis Document Guide, 2024 V4 (2026 rule updates take precedence) · Box Stickers Incorporated is fictitious.</div>
+    <div class="pgno">8</div>
+  </section>
+
+
+
+  <!-- SLIDE 10: EVIDENCE -->
+  <section class="slide" id="slide-10" data-kind="slide" data-n="10">
+    <div class="s-title">Collecting evidence and filling the checklist</div>
+    <div class="s-sub">Every document lands on the checklist, tied to the criterion it proves. Progress is visible by theme.</div>
+    <div class="tag addition">My workflow · My addition (the tool)</div>
+    <div class="rule"></div>
+    <div class="mini-fig" style="left:110px;top:330px"><div class="bob"><svg width="100" height="200" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#3a78c2" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#3a78c2"/><circle cx="68" cy="38" r="2.6" fill="#3a78c2"/><path d="M50 49 Q60 58 70 49" stroke="#3a78c2" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="30" y2="128" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="90" y2="128" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="36" y2="214" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/></svg></div><div class="label">Client</div></div>
+    <div class="mini-fig" style="left:310px;top:330px"><div class="head-bubble ok" id="e-ok" style="top:-50px;width:46px;height:46px;font-size:28px">✓</div><div class="bob"><svg width="100" height="200" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#e8742a" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#e8742a"/><circle cx="68" cy="38" r="2.6" fill="#e8742a"/><path d="M50 49 Q60 58 70 49" stroke="#e8742a" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="30" y2="128" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><g class="arm" id="e-arm" style="transform-origin:60px 92px"><line x1="60" y1="92" x2="102" y2="122" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><circle cx="104" cy="123" r="4" fill="#e8742a"/></g><line x1="60" y1="150" x2="36" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/></svg></div><div class="label">Consultant</div></div>
+    <div class="speech" id="e-speech" style="left:64px;top:190px;width:420px"></div>
+    <div class="ev-win">
+      <div class="win-bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="win-title">EcoVadis checklist · Box Stickers Incorporated</span><span class="draft">MOCK-UP · DRAFT</span></div>
+      <div class="drop" id="e-drop">⬆ Upload evidence</div>
+      <div class="ev-themes" id="e-themes"></div>
+      <div id="e-rows"></div>
+    </div>
+    <a class="open-link" href="#appendix-a" data-from="10" style="left:520px;top:634px">Open the checklist tool <span class="arrow">→</span></a>
+    <div class="foot"><b>Built on:</b> EcoVadis Sustainability Rating Methodology V10.0, in force since 1 January 2026 (being replaced by V10.1 on 27 January 2027): only declarations backed by documents are credited; 21 criteria in four themes · EcoVadis Document Guide, 2024 V4 (2026 rule updates take precedence): up to 55 documents; each linked to at least one answer.</div>
+    <div class="pgno">10</div>
+  </section>
+
+  <!-- SLIDE 11: QA -->
+  <section class="slide" id="slide-11" data-kind="slide" data-n="11">
+    <div class="s-title">QA/QC before anything is submitted</div>
+    <div class="s-sub">A second pair of eyes checks every document against the EcoVadis rules. Failures go back first.</div>
+    <div class="tag addition">My addition</div>
+    <div class="rule"></div>
+    <div class="mini-fig" id="q-cli" style="left:90px;top:330px"><div class="bob"><svg width="100" height="200" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#3a78c2" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#3a78c2"/><circle cx="68" cy="38" r="2.6" fill="#3a78c2"/><path d="M50 49 Q60 58 70 49" stroke="#3a78c2" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="30" y2="128" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="90" y2="128" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="36" y2="214" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/></svg></div><div class="label">Client</div></div>
+    <div class="mini-fig" style="left:230px;top:330px"><div class="bob"><svg width="100" height="200" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#e8742a" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#e8742a"/><circle cx="68" cy="38" r="2.6" fill="#e8742a"/><path d="M50 49 Q60 58 70 49" stroke="#e8742a" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="30" y2="128" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="90" y2="128" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="36" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/></svg></div><div class="label">Consultant</div></div>
+    <div class="mini-fig" style="left:370px;top:330px"><div class="head-bubble q" id="q-q" style="top:-50px;width:46px;height:46px;font-size:28px">!</div><div class="head-bubble ok" id="q-ok" style="top:-50px;width:46px;height:46px;font-size:28px">✓</div><div class="bob"><svg width="100" height="200" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#6d7a75" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#6d7a75"/><circle cx="68" cy="38" r="2.6" fill="#6d7a75"/><path d="M50 49 Q60 58 70 49" stroke="#6d7a75" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#6d7a75" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="30" y2="128" stroke="#6d7a75" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="90" y2="128" stroke="#6d7a75" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="36" y2="214" stroke="#6d7a75" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#6d7a75" stroke-width="6" stroke-linecap="round"/></svg></div><div class="label">QA reviewer <span class="hitl">HITL</span></div></div>
+    <div class="speech" id="q-speech" style="left:64px;top:190px;width:430px"></div>
+    <div class="ev-win" style="left:520px">
+      <div class="win-bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="win-title">QA/QC · Box Stickers Incorporated</span><span class="draft">MOCK-UP · DRAFT</span></div>
+      <div class="qa-row qa-head"><span style="text-align:left">Document</span><span>Name / logo</span><span>Issue date</span><span>Still valid</span><span>In scope</span><span>Linked + page</span><span>QA · reviewed by</span></div>
+      <div id="q-rows"></div>
+    </div>
+    <a class="open-link" href="#appendix-a" data-from="11" style="left:520px;top:634px">Open the QA columns in the checklist tool <span class="arrow">→</span></a>
+    <div class="foot"><b>Built on:</b> EcoVadis Document Guide, 2024 V4 (2026 rule updates take precedence): name or logo, issue date more than 1 month before submission, validity (policies and actions 8 years, KPIs 2 years), linked to an answer with page reference · EcoVadis Sustainability Rating Methodology V10.0, in force since 1 January 2026 (being replaced by V10.1 on 27 January 2027).</div>
+    <div class="pgno">11</div>
+  </section>
+
+  <!-- SLIDE 12: PORTAL -->
+  <section class="slide" id="slide-12" data-kind="slide" data-n="12">
+    <div class="s-title">Filling the portal and submitting</div>
+    <div class="s-sub">The consultant prepares every answer and links every document. The client reviews, approves and submits.</div>
+    <div class="tag workflow">My workflow · EcoVadis rules</div>
+    <div class="rule"></div>
+    <div class="mini-fig" id="p-cons" style="left:250px;top:285px"><div class="head-bubble ok" id="p-ok1" style="top:-50px;width:46px;height:46px;font-size:28px">✓</div><div class="bob"><svg width="100" height="200" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#e8742a" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#e8742a"/><circle cx="68" cy="38" r="2.6" fill="#e8742a"/><path d="M50 49 Q60 58 70 49" stroke="#e8742a" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="30" y2="128" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="90" y2="128" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="36" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/></svg></div><div class="label">Consultant</div></div>
+    <div class="mini-fig" id="p-cli" style="left:90px;top:285px"><div class="head-bubble ok" id="p-ok2" style="top:-50px;width:46px;height:46px;font-size:28px">✓</div><div class="bob" id="p-cli-body"><svg width="100" height="200" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#3a78c2" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#3a78c2"/><circle cx="68" cy="38" r="2.6" fill="#3a78c2"/><path d="M50 49 Q60 58 70 49" stroke="#3a78c2" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="30" y2="128" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="90" y2="128" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="36" y2="214" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/></svg></div><div class="label">Client</div></div>
+    <div class="speech" id="p-speech" style="left:64px;top:178px;width:310px"></div>
+    <div class="note" id="p-note">The client owns the EcoVadis account and presses Submit. EcoVadis asks consultants not to register on a client's behalf.</div>
+    <div class="portal">
+      <div class="win-bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="win-title">Questionnaire · Check and Submit · Box Stickers Incorporated</span><span class="draft">MOCK-UP</span></div>
+      <div class="p-tabs" id="p-tabs"><span class="p-tab">General</span><span class="p-tab">Environment</span><span class="p-tab">Labor &amp; Human Rights</span><span class="p-tab">Ethics</span><span class="p-tab">Sustainable Procurement</span></div>
+      <div id="p-rows"></div>
+      <div class="p-foot"><span style="font-size:13px;color:var(--muted)">Complete</span><div class="p-prog"><i id="p-bar"></i></div><span id="p-pct" style="font-size:13px;font-weight:700;width:40px">0%</span><button class="submit" id="p-submit">Submit</button></div>
+      <div class="lock" id="p-lock"><div class="big">🔒</div><b>Submitted. Questionnaire closed.</b><span style="color:var(--muted);font-size:14px">No new documents are accepted after submission.<br>Next: EcoVadis analyst review.</span></div>
+    </div>
+    <div class="foot"><b>Built on:</b> EcoVadis Document Guide, 2024 V4, with 2026 updates taking precedence (Check and Submit page: orange icon = no document or no page reference; green tick = complete; questionnaire closes on submission) · EcoVadis Sustainability Rating Methodology V10.0, in force since 1 January 2026 (being replaced by V10.1 on 27 January 2027): only declarations backed by documents are credited · EcoVadis Help Center, Accredited Consulting Partners.</div>
+    <div class="pgno">12</div>
+  </section>
+
+  <!-- SLIDE 13: THE SCORE ARRIVES -->
+  <section class="slide" id="slide-13" data-kind="slide" data-n="13">
+    <div class="s-title">The score arrives</div>
+    <div class="s-sub">From submission to a published scorecard and a medal on the EcoVadis platform.</div>
+    <div class="tag ecovadis">EcoVadis process</div>
+    <div class="rule"></div>
+    <div class="tl" id="tl"><div class="tl-line"></div><div class="tl-fill" id="tl-fill"></div></div>
+    <div class="mini-fig" id="c-cons" style="left:180px;top:290px"><div class="bob"><svg width="100" height="200" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#e8742a" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#e8742a"/><circle cx="68" cy="38" r="2.6" fill="#e8742a"/><path d="M50 49 Q60 58 70 49" stroke="#e8742a" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="30" y2="128" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="90" y2="128" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="36" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/></svg></div><div class="label">Consultant</div></div>
+    <div class="mini-fig" id="c-cli" style="left:80px;top:290px"><div class="bob"><svg width="100" height="200" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#3a78c2" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#3a78c2"/><circle cx="68" cy="38" r="2.6" fill="#3a78c2"/><path d="M50 49 Q60 58 70 49" stroke="#3a78c2" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="30" y2="128" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="90" y2="128" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="36" y2="214" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/></svg></div><div class="label">Client</div></div>
+    <div class="envelope" id="env"><b>✉ Your assessment is complete</b><span style="color:var(--muted)">Preview your results. You have 2 business days to report a factual error before buyers can see them.</span></div>
+    <div class="scorecard" id="sc">
+      <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.5px"><span>SCORECARD · BOX STICKERS INCORPORATED</span></div>
+      <div style="display:flex;align-items:flex-end;gap:14px;margin-top:6px"><div class="sc-score"><span id="sc-num">0</span><small> / 100</small></div>
+        <div style="padding-bottom:6px"><span class="sc-band" id="sc-band">ADVANCED · 65 to 84</span><div class="sc-pct" id="sc-pct">87th percentile in its size group</div></div></div>
+      <div class="sc-head"><span>Theme</span><span>Weight</span><span></span><span>Score</span></div>
+      <div id="sc-bars"></div>
+      <div class="sc-notes" id="sc-notes"><div><b style="color:var(--env)">▲ Strength</b> Health and safety policy with targets, ISO 45001 on all sites</div><div><b style="color:var(--red)">▼ Improvement area</b> No supplier CSR audits or on-site assessments</div></div>
+    </div>
+    <div class="medal" id="medal">
+      <svg width="240" height="290" viewBox="0 0 240 290">
+        <path d="M78 0 L108 0 L132 118 L102 118 Z" fill="#1f6b52"/><path d="M162 0 L132 0 L108 118 L138 118 Z" fill="#2a8c9a"/>
+        <circle cx="120" cy="190" r="92" fill="#b9c3c7"/>
+        <circle cx="120" cy="190" r="82" fill="url(#mg)" stroke="#8d989c" stroke-width="3"/>
+        <circle cx="120" cy="190" r="66" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="4 6"/>
+        <defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f7f8"/><stop offset=".5" stop-color="#c9d1d4"/><stop offset="1" stop-color="#9aa6aa"/></linearGradient></defs>
+        <text x="120" y="160" text-anchor="middle" font-size="15" font-weight="800" fill="#4b5659" letter-spacing="3">SILVER</text>
+        <text x="120" y="214" text-anchor="middle" font-size="58" font-weight="900" fill="#1d2a26" id="medal-num">73</text>
+        <text x="120" y="238" text-anchor="middle" font-size="12" font-weight="700" fill="#4b5659">/ 100</text>
+        <ellipse class="shine" cx="88" cy="150" rx="18" ry="40" fill="#fff" transform="rotate(35 88 150)"/>
+      </svg>
+      <div class="medal-cap"><b>Silver</b>: top 15% of companies<br>in its size group, rated in the last 12 months</div>
+    </div>
+    <div class="after" id="after">
+      <div>📣 Scorecard visible to the buyers who requested it</div>
+      <div>🗂️ Medal published and archived on the platform · valid 12 months</div>
+      <div>🎯 Corrective action plan sets up next year</div>
+    </div>
+    <canvas id="confetti" width="1280" height="720"></canvas>
+    <div class="foot"><b>Built on:</b> EcoVadis Sustainability Rating Methodology V10.0, in force since 1 January 2026 (being replaced by V10.1 on 27 January 2027): notification, 2-day preview, overall score = weighted average of themes, weights 1 to 4 · EcoVadis Medals Methodology V2.1 (replaces V2 on 1 January 2027; medals ranked within size groups; minimum 30 per theme; published, archived, valid 12 months). Scores and medal illustrative; our own medal design.</div>
+    <div class="pgno">13</div>
+  </section>
+
+
+  <!-- APPENDIX C -->
+  <section class="slide app" id="appendix-c" data-kind="appendix" data-home="7">
+    <div class="app-inner">
+      <div class="tag addition" style="top:44px">My addition · Draft</div>
+      <h1>Appendix C · Training for new EcoVadis clients</h1>
+      <p class="lead">A short session for a first-time client team, before any document is written. About 90 minutes, then questions.</p>
+      <table><thead><tr><th style="width:44px">#</th><th style="width:260px">Topic</th><th>What the client team takes away</th><th style="width:90px">Minutes</th></tr></thead><tbody id="tC"></tbody></table>
+      <p class="builton"><b>Built on:</b> EcoVadis Sustainability Rating Methodology V10.0, in force since 1 January 2026 (being replaced by V10.1 on 27 January 2027) · EcoVadis Document Guide, 2024 V4 (2026 rule updates take precedence) · EcoVadis Medals Methodology V2.1 (replaces V2 on 1 January 2027).</p>
+      <button class="backbtn">← Back to slide 7</button>
+    </div>
+  </section>
+  <!-- APPENDIX D -->
+  <section class="slide app" id="appendix-d" data-kind="appendix" data-home="7">
+    <div class="app-inner">
+      <div class="tag addition" style="top:44px">My addition · Draft</div>
+      <h1>Appendix D · Document request list, sent at kickoff</h1>
+      <p class="lead">Sent to Box Stickers Incorporated at kickoff, so the documents come in while the gap assessment starts. Status is tracked here until every item is received or ruled out.</p>
+      <table><thead><tr><th style="width:150px">Theme</th><th style="width:340px">Document</th><th>Why EcoVadis needs it</th><th style="width:120px">Owner</th><th style="width:150px">Status</th></tr></thead><tbody id="tD"></tbody></table>
+      <p class="builton"><b>Built on:</b> EcoVadis Document Guide, 2024 V4 (2026 rule updates take precedence): validity 8 years for policies and actions, 2 years for KPIs, certificates to expiry; name or logo and issue date required · EcoVadis Sustainability Rating Methodology V10.0, in force since 1 January 2026 (being replaced by V10.1 on 27 January 2027).</p>
+      <button class="backbtn">← Back to slide 7</button>
+    </div>
+  </section>
+  <!-- APPENDIX E -->
+  <section class="slide app" id="appendix-e" data-kind="appendix" data-home="9">
+    <div class="app-inner">
+      <div class="tag addition" style="top:44px">My addition · Draft</div>
+      <h1>Appendix E · Policy pack</h1>
+      <p class="lead">Used in closing the gaps, after the gap assessment shows which policies are missing. Each policy is adapted to the company, adopted and signed, never copied or written only for EcoVadis.</p>
+      <div class="pp-grid">
+        <div class="pp-card"><h3>Template outline, every policy</h3><ol>
+          <li><b>Header:</b> company name and logo, title, version, issue date, next review date</li>
+          <li><b>Purpose and scope:</b> which entities, sites and people it covers (employees, contractors, suppliers)</li>
+          <li><b>Commitments:</b> specific to the company's own risks, not generic wording</li>
+          <li><b>Targets:</b> at least one quantitative target with baseline year, target value and target year where relevant</li>
+          <li><b>Responsibilities:</b> a named owner and who implements it</li>
+          <li><b>How it is applied:</b> procedures, training, grievance channel, monitoring</li>
+          <li><b>Approval:</b> signed by senior management, dated</li>
+          <li><b>Review cycle:</b> reviewed at least every few years; well inside the 8-year validity</li>
+        </ol></div>
+        <div class="pp-card bad"><h3>Why a policy gets no credit</h3><ul>
+          <li>Written only to satisfy the EcoVadis questionnaire</li>
+          <li>Copied or plagiarised from another company or a template without real adaptation</li>
+          <li>No company name or logo, or no issue date</li>
+          <li>Issued less than one month before submission, or older than 8 years</li>
+          <li>Sent as a weblink or buried in an embedded file instead of attached</li>
+          <li>Not related to the EcoVadis criteria it is attached to, or no page reference</li>
+          <li><i>Also weak in practice:</i> generic wording, no owner, no signature, no targets</li>
+        </ul></div>
+      </div>
+      <table><thead><tr><th style="width:200px">Policy</th><th style="width:240px">Scores under (EcoVadis criteria)</th><th>Must contain</th><th style="width:120px">Have it?</th></tr></thead><tbody id="tE"></tbody></table>
+      <p class="builton"><b>Built on:</b> EcoVadis Sustainability Rating Methodology V10.0, in force since 1 January 2026 (being replaced by V10.1 on 27 January 2027): Policies indicator covers commitments and quantitative targets (baseline, target value, target year) · EcoVadis Document Guide, 2024 V4 (2026 rule updates take precedence): formal, dated, branded, signed; plagiarised or questionnaire-only documents rejected.</p>
+      <button class="backbtn">← Back to slide 9</button>
+    </div>
+  </section>
+
+
+  <!-- SLIDE 14: LOOP -->
+  <section class="slide" id="slide-14" data-kind="slide" data-n="14">
+    <div class="s-title">The loop: corrective action plan and renewal</div>
+    <div class="s-sub">The scorecard is valid 12 months. The improvement areas become next year's plan.</div>
+    <div class="tag ecovadis">EcoVadis · My workflow</div>
+    <div class="rule"></div>
+    <div class="loopwrap"><div class="loop-ring"></div>
+      <div class="lnode" style="left:210px;top:40px">Scorecard<small>valid 12 months</small></div>
+      <div class="lnode" style="left:380px;top:210px">Corrective action plan<small>on the EcoVadis platform</small></div>
+      <div class="lnode" style="left:210px;top:380px">Improve<small>actions and documents</small></div>
+      <div class="lnode" style="left:40px;top:210px">Reassess<small>before it expires</small></div>
+    </div>
+    <div class="cap" id="cap">
+      <div class="win-bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="win-title">Corrective action plan · Box Stickers Incorporated</span><span class="draft">MOCK-UP</span></div>
+      <div class="cap-row h"><span>Improvement area</span><span>Action</span><span>Status</span></div>
+      <div class="cap-row"><span>No supplier CSR audits</span><span>Self-assessment for top 20 suppliers; audit the top 5</span><span class="status roadmap">Planned</span></div>
+      <div class="cap-row"><span>No Scope 3 data</span><span>Screen Scope 3 categories; start with purchased goods</span><span class="status roadmap">Planned</span></div>
+      <div class="cap-row"><span>No reduction target</span><span>Set baseline and near-term target; consider SBTi</span><span class="status have">In progress</span></div>
+      <div class="cap-row"><span>Ethics training coverage</span><span>Annual anti-corruption training for all staff</span><span class="status have">Done</span></div>
+    </div>
+    <div class="facts" id="cap-facts">
+      <div>• Plans and completed actions can be <b>shared with trading partners</b> from the platform.</div>
+      <div>• Documents uploaded between assessments <b>count toward the 55-document limit</b>.</div>
+      <div>• The score <b>does not change until the next assessment</b>, when the documents are attached to answers.</div>
+    </div>
+    <div class="foot"><b>Built on:</b> EcoVadis Document Guide, 2024 V4 (2026 rule updates take precedence): Corrective Action Plan in "My Performance"; shared with trading partners; uploads count toward 55 documents; score updates only at reassessment · EcoVadis Sustainability Rating Methodology V10.0, in force since 1 January 2026 (being replaced by V10.1 on 27 January 2027): 12-month validity.</div>
+    <div class="pgno">14</div>
+  </section>
+
+  <!-- SLIDE 15: DATASET -->
+  <section class="slide" id="slide-15" data-kind="slide" data-n="15">
+    <div class="s-title">One dataset, many requests</div>
+    <div class="s-sub">The same GHG and policy data answers EcoVadis, the Carbon Rating, CDP and SBTi. Build it once.</div>
+    <div class="tag workflow">My workflow · EcoVadis</div>
+    <div class="rule"></div>
+    <svg class="flow" id="d-flow"></svg>
+    <div class="hub" id="d-hub">Box Stickers data<small>GHG inventory · energy · policies<br>KPIs · supplier data</small></div>
+    <div class="sat" id="d0" style="left:70px;top:190px"><b>EcoVadis Sustainability Rating</b>GHG feeds the Energy and GHG criterion in Environment; policies feed every theme<br><span class="tg" style="color:var(--lab)">EcoVadis</span></div>
+    <div class="sat" id="d1" style="left:940px;top:190px"><b>EcoVadis Carbon Rating</b>GHG only; buyers request it; 25+ employees; commitments 25%, actions 25%, reporting 50%<br><span class="tg" style="color:var(--lab)">EcoVadis</span></div>
+    <div class="sat" id="d2" style="left:70px;top:500px"><b>CDP climate questionnaire</b>Same Scope 1, 2 and 3 figures; same targets<br><span class="tg" style="color:var(--green)">My workflow</span></div>
+    <div class="sat" id="d3" style="left:940px;top:500px"><b>SBTi</b>Baseline from the inventory; a validated target then becomes evidence back in EcoVadis<br><span class="tg" style="color:var(--green)">My workflow</span></div>
+    <div class="sat" id="d4" style="left:505px;top:520px;width:230px"><b>Customer questionnaires</b>The rest of the requests, answered from the same data<br><span class="tg" style="color:var(--green)">My workflow</span></div>
+    <div class="foot"><b>Built on:</b> EcoVadis Sustainability Rating Methodology V10.0, in force since 1 January 2026 (being replaced by V10.1 on 27 January 2027): Energy and GHG criterion; reporting must cover 95% of scope for energy and GHG · EcoVadis Carbon Rating Methodology v2.0 (applicable January 2026): GHG-only, buyer-requested, 25+ employees, commitments 25% / actions 25% / reporting on results 50%.</div>
+    <div class="pgno">15</div>
+  </section>
+
+  <!-- SLIDE 16: TOOLKIT -->
+  <section class="slide" id="slide-16" data-kind="slide" data-n="16">
+    <div class="s-title">The toolkit</div>
+    <div class="s-sub">Everything behind the slides, ready to use on a client tomorrow. Click a tile.</div>
+    <div class="tag addition">My addition</div>
+    <div class="rule"></div>
+    <div class="tiles" id="tiles">
+      <a class="tile" href="#appendix-a" data-from="16"><div class="L">A</div><b>Checklist tool</b><span>103 lines: 21 criteria by indicator, plus general and document rules. Evidence, validity, QA yes/no, reviewed by, date.</span></a>
+      <a class="tile" href="#appendix-b" data-from="16"><div class="L">B</div><b>Gap analysis checklist</b><span>What to check before anything is written or submitted.</span></a>
+      <a class="tile" href="#appendix-c" data-from="16"><div class="L">C</div><b>Training for new clients</b><span>Eight topics, about 90 minutes.</span></a>
+      <a class="tile" href="#appendix-d" data-from="16"><div class="L">D</div><b>Document request list</b><span>Sent at kickoff: what to ask for, with owners and status.</span></a>
+      <a class="tile" href="#appendix-e" data-from="16"><div class="L">E</div><b>Policy pack</b><span>Nine policies and what each must contain to be credited.</span></a>
+      <a class="tile" href="#appendix-f" data-from="16"><div class="L">F</div><b>Timeline</b><span>Week by week, client and consultant, with the approval gates.</span></a>
+      <a class="tile cb" href="#appendix-g" data-from="16"><div class="L">G</div><b>Crystal ball</b><span>The EcoVadis workflow around 2030. My view.</span></a>
+    </div>
+    <div class="foot"><b>Built on:</b> all appendices cite their EcoVadis sources at the bottom of the page. Drafts, to be validated on a real client.</div>
+    <div class="pgno">16</div>
+  </section>
+
+  <!-- APPENDIX A -->
+  <section class="slide app" id="appendix-a" data-kind="appendix" data-home="10">
+    <div class="app-inner">
+      <div class="tag addition" style="top:44px">My addition · Draft tool</div>
+      <h1>Appendix A · EcoVadis checklist tool</h1>
+      <p class="ck-note">Every requirement is shown. EcoVadis tailors each questionnaire to the company's industry, size and country, and the client only sees it in the portal after registering. Some lines below will not apply to a given client; that can only be confirmed in the portal.</p>
+      <p class="lead">Every EcoVadis criterion broken down by indicator: policy, endorsement, actions, certifications, reporting and 360° Watch, plus the general and document rules. Track each piece of evidence from request to QA sign-off. Validity is checked automatically from the issue date. Draft: the line items are practitioner expectations built on EcoVadis's criteria, indicators and GRI mapping. Validate against the client's actual questionnaire.</p>
+      <div class="ck-top">
+        <label>Client<input id="ck-client" value="Box Stickers Incorporated" style="width:240px"></label>
+                <label>Planned submission<input type="date" id="ck-sub" value="2027-03-01"></label>
+      </div>
+      <div class="ck-top">
+        <label>Show indicator<select id="ck-fi"><option value="">All</option><option>General</option><option>Policy</option><option>Endorsement</option><option>Measure</option><option>Certification</option><option>Reporting</option><option>360° Watch</option></select></label>
+        <label>Show status<select id="ck-fs"><option value="">All</option><option>Missing</option><option>Requested</option><option>Received</option><option>Linked to question</option><option>Not applicable</option><option>Checked</option><option>Issues found</option></select></label>
+        <label>Search<input id="ck-q" placeholder="e.g. GHG, ISO, supplier" style="width:220px"></label>
+        <label>&nbsp;<span id="ck-count" style="font-size:13px;color:var(--ink);padding:8px 0"></span></label>
+      </div>
+      <div class="ck-prog" id="ck-prog"></div>
+      <table class="ck"><thead><tr><th style="width:27%">Requirement and typical evidence</th><th style="width:8%">Indicator</th><th style="width:13%">Evidence file</th><th style="width:6%">Page</th><th style="width:10%">Issue date</th><th style="width:8%">Validity</th><th style="width:11%">Status</th><th style="width:5%">QA</th><th style="width:5%">By</th><th style="width:9%">QA date</th></tr></thead><tbody id="ck-body"></tbody></table>
+      <div class="ck-btns"><button id="ck-csv">Download as CSV</button><button id="ck-reset">Reset to sample</button></div>
+      <p class="builton"><b>Built on:</b> EcoVadis Sustainability Rating Methodology V10.0, in force since 1 January 2026 (being replaced by V10.1 on 27 January 2027): 21 criteria in four themes; seven management indicators; theme weights 1 to 4 · EcoVadis Document Guide, 2024 V4 (2026 rule updates take precedence): validity 8 years for policies and actions, 2 years for KPIs, certificates to expiry; issue date more than 1 month before submission; up to 55 documents · EcoVadis Help Center, Methodology Updates Q1 2026 (no in-progress certificates; Scope 2 location- and market-based; environmental risk preparedness questions). GRI references follow EcoVadis's statement that all 21 criteria map to GRI.</p>
+      <button class="backbtn">← Back to slide 10</button>
+    </div>
+  </section>
+
+  <!-- APPENDIX F -->
+  <section class="slide app" id="appendix-f" data-kind="appendix" data-home="6">
+    <div class="app-inner">
+      <div class="tag addition" style="top:44px">My addition · Draft</div>
+      <h1>Appendix F · Timeline</h1>
+      <p class="lead">A first-time client, week by week. Who does what, and where a person has to approve before the work moves on.</p>
+      <div class="gantt">
+        <div class="g-head"><span></span><div class="g-weeks"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>W7</span><span>W8</span><span>W9</span><span>W10</span><span>W11</span><span>W12</span><span>W13</span><span>W14</span><span>W15</span><span>W16</span><span>W17</span><span>W18</span></div></div>
+        <div id="g-rows"></div>
+        <div class="legend"><span><i style="background:#1f6b52"></i>Consultant</span><span><i style="background:#3a78c2"></i>Client</span><span><i style="background:#2a8c9a"></i>Both</span><span><i style="background:#6d7a75;transform:rotate(45deg);width:10px;height:10px"></i>Human approval gate</span><span><i style="background:#c9cfcc"></i>EcoVadis</span></div>
+      </div>
+      <p class="builton"><b>Built on:</b> My workflow · EcoVadis Sustainability Rating Methodology V10.0, in force since 1 January 2026 (being replaced by V10.1 on 27 January 2027): analyst review, 2-business-day preview, 12-month validity. Durations are typical, not EcoVadis requirements.</p>
+      <button class="backbtn">← Back to slide 6</button>
+    </div>
+  </section>
+
+  <!-- APPENDIX G: CRYSTAL BALL -->
+  <section class="slide" id="appendix-g" data-kind="appendix" data-home="16">
+    <h1 style="display:none">Appendix G · Crystal ball</h1>
+    <div class="cb-scene">
+      <div class="cb-cap" id="cb-cap">What does the EcoVadis workflow look like around 2030?</div>
+      <div class="cb-man" id="cb-man" style="filter:drop-shadow(0 0 6px rgba(255,255,255,.7))"><svg width="100" height="200" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#e8742a" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#e8742a"/><circle cx="68" cy="38" r="2.6" fill="#e8742a"/><path d="M50 49 Q60 58 70 49" stroke="#e8742a" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="98" y2="110" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="100" y2="96" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="36" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/></svg></div>
+      <div class="cb-ball" id="cb-ball"><svg class="cb-tiny" id="cb-tiny" viewBox="0 0 120 120"><rect x="10" y="20" width="26" height="18" rx="3" fill="#fff" opacity=".8"/><rect x="47" y="20" width="26" height="18" rx="3" fill="#fff" opacity=".8"/><rect x="84" y="20" width="26" height="18" rx="3" fill="#fff" opacity=".8"/><rect x="30" y="76" width="26" height="18" rx="3" fill="#fff" opacity=".8"/><rect x="66" y="76" width="26" height="18" rx="3" fill="#fff" opacity=".8"/><path d="M36 29 L47 29 M73 29 L84 29 M60 38 L43 76 M60 38 L79 76" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/></svg></div>
+      <div class="cb-stand"></div><div class="cb-table"></div>
+    </div>
+    <div class="cb-future" id="cb-future">
+      <div class="s-title" style="top:36px">Crystal ball: the EcoVadis workflow around 2030</div>
+      <div class="tag" style="color:#6d4fd8;top:42px">My view · around 2030</div>
+      <div class="assur" id="cb-assur"><b>Accredited assurer</b><span style="font-size:11.5px;opacity:.85">its own testing agents</span><span class="chk">Accredits agents</span><span class="chk">Evals</span><span class="chk">Integrity of scoring and evidence</span><span class="chk">Tests MCP links</span><span class="chk">Cybersecurity</span></div>
+      <div class="beam" id="cb-beam"></div>
+      <svg class="cbl" id="cb-lines"></svg>
+      <div class="fx" id="fx-client" style="left:60px;top:300px;width:200px"><b>Client · Box Stickers</b>Pushes evidence and data<br><span class="ag">AI agent</span><div class="seal">✓</div></div>
+      <div class="plat" id="fx-cons"><div style="font-size:13px;font-weight:800">Consultant platform</div>
+        <div class="layer l-dash" id="ly-dash">Front-end dashboard <span class="lane" id="cb-lane"></span><div class="chat"><div class="in" id="cb-in"></div><span class="donebtn" id="cb-done">Done ✓</span></div></div>
+        <div class="layer l-back" id="ly-back">Back end · database · documents · workflow</div>
+        <div class="layer l-agent" id="ly-agent">AI agent (LLM) · reads the request, picks the tools</div>
+        <div class="layer l-mcp" id="ly-mcp"><span class="plug" id="pl-ev">EcoVadis MCP</span><span class="plug" id="pl-ghg">GHG MCP</span><span class="plug" id="pl-sbti">SBTi MCP</span><span class="plug" id="pl-doc">Docs MCP</span></div>
+        <div class="prompt" id="cb-prompt"></div>
+        <div class="seal" id="seal-cons">✓</div>
+      </div>
+      <div class="fx" id="fx-ev" style="left:740px;top:300px;width:190px"><b>EcoVadis</b>Receives answers by API, confirms, scores<br><span class="ag">AI agent</span><div class="seal">✓</div></div>
+      <div class="fx" id="fx-buyer" style="left:1010px;top:300px;width:200px"><b>Buyer</b>Score arrives automatically. Procurement: supplier qualified ✓<br><span class="ag">AI agent</span><div class="seal">✓</div><div class="dollar" id="cb-dollar">$ contract kept</div></div>
+      <div class="fx" id="fx-ghg" style="left:60px;top:470px;width:200px"><b>GHG inventory platform</b>Calculates Scope 1, 2, 3<br><span class="ag">AI agent</span><div class="seal">✓</div></div>
+      <div class="fx" id="fx-sbti" style="left:740px;top:470px;width:190px"><b>SBTi</b>Baseline and target validated<br><span class="ag">AI agent</span><div class="seal">✓</div></div>
+      <div class="fx kb" id="fx-kb" style="left:330px;top:500px;width:340px"><b>📚 Knowledge base</b>Expert-approved answers · past evidence · lessons learned<div class="tiers2"><span class="t2">Staff: full access</span><span class="t2 paid">Client portal: <b>$</b> subscription</span></div></div>
+      <div class="live" id="cb-live"><small>LIVING SCORE</small><span id="cb-score">73</span> <span class="delta" id="cb-delta"></span></div>
+      <div class="hitlf" id="h1" style="left:688px;top:225px"><svg width="30" height="60" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#6d7a75" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#6d7a75"/><circle cx="68" cy="38" r="2.6" fill="#6d7a75"/><path d="M50 49 Q60 58 70 49" stroke="#6d7a75" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#6d7a75" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="30" y2="128" stroke="#6d7a75" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="90" y2="128" stroke="#6d7a75" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="36" y2="214" stroke="#6d7a75" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#6d7a75" stroke-width="6" stroke-linecap="round"/></svg><span class="hitl">HITL</span><span class="hand">✋</span></div>
+      <div class="hitlf" id="h2" style="left:680px;top:500px"><svg width="30" height="60" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#6d7a75" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#6d7a75"/><circle cx="68" cy="38" r="2.6" fill="#6d7a75"/><path d="M50 49 Q60 58 70 49" stroke="#6d7a75" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#6d7a75" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="30" y2="128" stroke="#6d7a75" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="90" y2="128" stroke="#6d7a75" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="36" y2="214" stroke="#6d7a75" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#6d7a75" stroke-width="6" stroke-linecap="round"/></svg><span class="hitl">HITL</span><span class="hand">✋</span></div>
+      <div class="hitlf" id="h3" style="left:953px;top:225px"><svg width="30" height="60" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#6d7a75" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#6d7a75"/><circle cx="68" cy="38" r="2.6" fill="#6d7a75"/><path d="M50 49 Q60 58 70 49" stroke="#6d7a75" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#6d7a75" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="30" y2="128" stroke="#6d7a75" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="90" y2="128" stroke="#6d7a75" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="36" y2="214" stroke="#6d7a75" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#6d7a75" stroke-width="6" stroke-linecap="round"/></svg><span class="hitl">HITL</span><span class="hand">✋</span></div>
+      <div class="cb-q" id="cb-q">🔏 Every document signed at the source. ⟳ The score updates live, not once a year.<br>The open question: once data is continuous, signed and assured, will the rating finally reward real reductions, not just good reporting?</div>
+      <div class="cb-mini" id="cb-mini"><div style="transform:scale(.45);transform-origin:top left"><svg width="100" height="200" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#e8742a" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#e8742a"/><circle cx="68" cy="38" r="2.6" fill="#e8742a"/><path d="M50 49 Q60 58 70 49" stroke="#e8742a" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="98" y2="110" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="100" y2="96" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="36" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/></svg></div><div style="position:absolute;left:40px;top:44px;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#a58cf0 40%,#3b2a66)"></div></div>
+      <div class="foot" style="right:260px"><b>Built on:</b> my view. Today, EcoVadis Sustainability Rating V10.0 (being replaced by V10.1 on 27 January 2027) rates the management system and reporting quality, not tonnes cut.</div>
+      <button class="backbtn" style="position:absolute;right:30px;bottom:14px;margin:0">← Back to slide 16</button>
+    </div>
+  </section>
+  <!-- APPENDIX B -->
+  <section class="slide app" id="appendix-b" data-kind="appendix" data-home="8">
+    <div class="app-inner">
+      <div class="tag addition" style="top:44px">My addition · Draft</div>
+      <h1>Appendix B · Gap analysis checklist</h1>
+      <p class="lead">What the consultant checks before anything is written or submitted. Each "missing" becomes a line on the roadmap. Draft, to be validated against the client's actual EcoVadis questionnaire.</p>
+      <table>
+        <thead><tr><th style="width:44px">✓</th><th style="width:150px">Area</th><th>Check</th><th style="width:300px">What counts as evidence</th></tr></thead>
+        <tbody id="gapTable"></tbody>
+      </table>
+      <p class="builton"><b>Built on:</b> EcoVadis Sustainability Rating Methodology V10.0, in force since 1 January 2026 (being replaced by V10.1 on 27 January 2027: materiality, country risk and reporting rule updates) · EcoVadis Document Guide, EcoVadis 2024 V4 EN (document validity and acceptance rules) · EcoVadis Help Center, Methodology Updates Q1 2026 (in-progress certificates no longer accepted; Scope 2 split). Draft, to be validated against the client's actual questionnaire.</p>
+      <button class="backbtn" id="backbtn">← Back to slide 8</button>
+    </div>
+  </section>
+</div>
+
+<div id="bar">
+  <button id="prev" title="Previous (←)">◀</button>
+  <span id="count">8 / 15</span>
+  <button id="next" title="Next (→)">▶</button>
+  <button id="tocbtn" title="Contents">☰ Contents</button>
+</div>
+<div id="toc"></div>
+<div id="toast"></div>
+
+<script>
+/* ---------- data ---------- */
+const CHECKS = [
+  {t:"ENV", name:"Environmental policy, signed and dated", have:true},
+  {t:"ENV", name:"GHG inventory, Scope 1 and 2 (energy included)", have:false, why:"Last GHG inventory is 3 years old. KPIs only count for 2 years.", fix:"Update the GHG inventory"},
+  {t:"ENV", name:"Waste and water figures", have:true},
+  {t:"LAB", name:"Health and safety policy", have:true},
+  {t:"LAB", name:"Grievance procedure for employees", have:true},
+  {t:"LAB", name:"Training records", have:true},
+  {t:"ETH", name:"Anti-corruption policy", have:false, why:"Only a line in the employee handbook. No standalone policy.", fix:"Write an anti-corruption policy"},
+  {t:"ETH", name:"Data protection policy", have:true},
+  {t:"SUP", name:"Supplier code of conduct", have:false, why:"No supplier code exists yet.", fix:"Draft a supplier code of conduct"},
+  {t:"SUP", name:"Supplier ESG screening", have:true},
+  {t:"ALL", name:"Documents carry company name and date", have:false, why:"Several policies have no date or logo, so EcoVadis won't credit them.", fix:"Re-issue with name, logo and date"},
+  {t:"ALL", name:"Certificates current (e.g. ISO 14001)", have:true},
+];
+const GAP_APPX = [
+  ["Scope","Who requested the rating, by when, any minimum score expected","The buyer's request email or portal invitation"],
+  ["Scope","Company profile: industry, size, countries, sites","Registration data; this sets which criteria apply"],
+  ["Prior rating","Last scorecard and corrective action plan reviewed, theme by theme","Previous EcoVadis scorecard (if any)"],
+  ["Environment","Environmental policy with quantitative targets (baseline, target, year)","Signed, dated policy"],
+  ["Environment","GHG inventory, Scope 1 and 2 (plus relevant Scope 3), under 2 years old; Scope 2 reported location- and market-based","GHG inventory report or spreadsheet"],
+  ["Environment","Waste, water, chemicals: procedures and figures","Procedures; KPI reports"],
+  ["Labor & HR","Health and safety, working conditions, discrimination and harassment policies","Signed, dated policies; employee handbook"],
+  ["Labor & HR","Grievance mechanism, risk assessments, training","Procedure; training logs; incident records"],
+  ["Ethics","Anti-corruption, anti-competitive practices, data protection policies","Standalone policies; training records"],
+  ["Ethics","Whistleblowing channel with non-retaliation","Procedure; anonymized statistics"],
+  ["Procurement","Supplier code of conduct and supplier ESG screening","Code; supplier questionnaires; audit records"],
+  ["Certifications","Valid certificates from accredited bodies (no \"in progress\")","ISO 14001, 45001, 27001 and similar"],
+  ["Document hygiene","Company name or logo and an issue date on every document; nothing written only for EcoVadis","All evidence files"],
+  ["Document hygiene","Policies and actions under 8 years old; KPIs under 2 years","All evidence files"],
+  ["Reporting","KPIs cover at least 80% of operations (95% for energy and GHG)","KPI reports"],
+  ["360° exposure","News, NGO or legal findings that EcoVadis may pick up","Public search; client briefing"],
+];
+
+/* ---------- deck navigation ---------- */
+const TOTAL = 16;
+const sections = [...document.querySelectorAll('.slide')];
+const BUILT = sections.filter(e=>e.dataset.kind==='slide').map(e=>+e.dataset.n).sort((a,b)=>a-b);
+const toast = document.getElementById('toast');
+let returnTo = null;
+const ANIM = {};
+function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(showToast.t);showToast.t=setTimeout(()=>toast.classList.remove('show'),2000)}
+function fit(){const vp=document.getElementById('viewport');const s=Math.min(vp.clientWidth/1300,vp.clientHeight/740);sections.forEach(el=>el.style.transform=`scale(${s})`)}
+function current(){return location.hash.replace('#','')||'slide-'+BUILT[0]}
+function render(){
+  const id=current(); let found=false;
+  sections.forEach(el=>{const on=el.id===id;el.classList.toggle('active',on);if(on)found=true});
+  if(!found){location.hash='slide-'+BUILT[0];return}
+  const el=document.getElementById(id);
+  const isApp=el.dataset.kind==='appendix';
+  document.getElementById('count').textContent=isApp?el.querySelector('h1').textContent.split('·')[0].trim():`${el.dataset.n} / ${TOTAL}`;
+  if(isApp){const back=returnTo||el.dataset.home;el.querySelector('.backbtn').textContent=`← Back to slide ${back}`}
+  Object.entries(ANIM).forEach(([k,a])=>k===id?a.start():a.stop());
+}
+document.querySelectorAll('a[data-from]').forEach(a=>a.addEventListener('click',()=>{returnTo=a.dataset.from}));
+document.querySelectorAll('.backbtn').forEach(b=>b.addEventListener('click',()=>{const el=b.closest('.slide');location.hash='slide-'+(returnTo||el.dataset.home);returnTo=null}));
+const APPS=['a','b','c','d','e','f','g'].map(x=>'appendix-'+x).filter(id=>document.getElementById(id));
+const ORDER=BUILT.map(n=>'slide-'+n).concat(APPS);
+function go(d){const i=ORDER.indexOf(current()),j=i+d;
+  if(j<0||j>=ORDER.length){showToast(d>0?'End of the deck':'Start of the deck');return}
+  returnTo=null;location.hash=ORDER[j]}
+document.getElementById('prev').onclick=()=>go(-1);
+document.getElementById('next').onclick=()=>go(1);
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,select,textarea'))return;if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')go(1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1);if(e.key==='Escape')toc.classList.remove('open')});
+const toc=document.getElementById('toc');
+const TOC=[["1","An EcoVadis consulting workflow"],["2","Why the request arrives"],["3","What EcoVadis rates"],["4","How the score is built"],["5","Medals, and the bar that keeps rising"],["6","The journey at a glance"],["7","Kickoff"],["8","Gap assessment"],["9","Closing the gaps"],["10","Collecting evidence and filling the checklist"],["11","QA/QC before anything is submitted"],["12","Filling the portal and submitting"],["13","The score arrives"],["14","The loop: corrective action plan and renewal"],["15","One dataset, many requests"],["16","The toolkit"]];
+toc.innerHTML=TOC.map(([n,t])=>`<a href="#slide-${n}">${n}. ${t}${BUILT.includes(+n)?'':' <span style="color:#aab">· to build</span>'}</a>`).join('')+'<div class="sep"></div>'+
+ ["A · Checklist tool","B · Gap analysis checklist","C · Training for new clients","D · Document request list","E · Policy pack","F · Timeline"].map(t=>`<a href="#appendix-${t[0].toLowerCase()}">${t}</a>`).join('');
+toc.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const id=a.getAttribute('href').slice(1);if(!document.getElementById(id)){e.preventDefault();showToast('Not built yet in this sample')}toc.classList.remove('open')});
+document.getElementById('tocbtn').onclick=()=>toc.classList.toggle('open');
+window.addEventListener('hashchange',render);window.addEventListener('resize',fit);
+
+/* ---------- appendix B table ---------- */
+document.getElementById('gapTable').innerHTML=GAP_APPX.map(r=>`<tr><td><input type="checkbox"></td><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+/* ---------- gap assessment animation ---------- */
+const Gap=(()=>{
+  const rowsEl=document.getElementById('rows'),scanner=document.getElementById('scanner'),cursor=document.getElementById('cursor');
+  const q=document.getElementById('qmark'),ok=document.getElementById('okmark'),arm=document.getElementById('parm'),speech=document.getElementById('speech');
+  const nChk=document.getElementById('nChk'),nGap=document.getElementById('nGap');document.getElementById('nTot').textContent=CHECKS.length;
+  let run=0;
+  const sleep=(ms,id)=>new Promise((res,rej)=>setTimeout(()=>id===run?res():rej('stop'),ms));
+  function build(){rowsEl.querySelectorAll('.row').forEach(r=>r.remove());
+    CHECKS.forEach((c,i)=>{const r=document.createElement('div');r.className='row';r.innerHTML=`<span class="th ${c.t==='ALL'?'ENV':c.t}" style="${c.t==='ALL'?'background:#6d7a75':''}">${c.t}</span><span>${c.name}</span><span class="status">Not checked</span>`;rowsEl.appendChild(r)});
+    nChk.textContent=0;nGap.textContent=0;q.classList.remove('show');ok.classList.remove('show');speech.classList.remove('show');arm.style.transform='';scanner.style.opacity=0;cursor.style.opacity=0}
+  function say(html){speech.innerHTML=html;speech.classList.add('show')}
+  async function loop(id){
+    for(let once=0;once<1;once++){
+      build();
+      say('<b>Consultant:</b> Let\'s go through what you already have, one criterion at a time.');
+      await sleep(1600,id);
+      arm.style.transform='rotate(-28deg)';scanner.style.opacity=1;let gaps=0;
+      const rows=[...rowsEl.querySelectorAll('.row')];
+      for(let i=0;i<rows.length;i++){
+        const r=rows[i],c=CHECKS[i];scanner.style.top=r.offsetTop+'px';r.classList.add('scan');
+        await sleep(c.have?520:700,id);
+        const st=r.querySelector('.status');
+        if(c.have){st.textContent='Have it';st.className='status have'}
+        else{
+          st.textContent='Missing';st.className='status missing';r.classList.remove('flash');void r.offsetWidth;r.classList.add('flash');
+          q.classList.add('show');gaps++;nGap.textContent=gaps;
+          say(`<b style="color:#3a78c2">Client:</b> Is that a problem?<br><span style="color:#5d6b66">${c.why}</span>`);
+          await sleep(1700,id);
+          // consultant clicks the row
+          const win=document.getElementById('win').getBoundingClientRect(),slide=document.getElementById('slide-8').getBoundingClientRect();
+          const sc=slide.width/1280;const rr=st.getBoundingClientRect();
+          cursor.style.opacity=1;cursor.style.left=((rr.left-slide.left)/sc+20)+'px';cursor.style.top=((rr.top-slide.top)/sc+8)+'px';
+          arm.style.transform='rotate(-48deg)';
+          await sleep(560,id);cursor.classList.remove('click');void cursor.offsetWidth;cursor.classList.add('click');
+          st.textContent='→ Roadmap';st.className='status roadmap';
+          q.classList.remove('show');ok.classList.add('show');
+          say(`<b>Consultant:</b> Fixable. <b>${c.fix}</b>. It goes on the roadmap.`);
+          await sleep(1500,id);ok.classList.remove('show');arm.style.transform='rotate(-28deg)';cursor.style.opacity=0;
+        }
+        r.classList.remove('scan');nChk.textContent=i+1;
+      }
+      scanner.style.opacity=0;arm.style.transform='';
+      say(`<b>Consultant:</b> ${gaps} gaps, all fixable. That's our roadmap. Next: closing the gaps.`);
+      ok.classList.add('show');
+      await sleep(4200,id);
+    }
+  }
+  return{start(){if(this.on)return;this.on=true;run++;loop(run).catch(()=>{})},stop(){this.on=false;run++}};
+})();
+
+ANIM['slide-8']=Gap;
+
+
+/* ---------- appendices C, D, E ---------- */
+const TRAIN=[["Why your customer asked","How buyers use EcoVadis in procurement; one scorecard shared with every buyer who asks",10],["What EcoVadis rates","Four themes and 21 criteria; which ones apply to your industry, size and country",15],["How the score is built","Seven indicators; policies, actions, results; theme weights 1 to 4; no document, no credit",15],["Evidence rules","Name or logo and date on every document; 8-year and 2-year validity; page references; the 55-document limit",15],["The platform","Registration, the questionnaire, the Check and Submit page; you own the account and press Submit",10],["Roles and timeline","Who sends what, by when; the document request list; the 7 to 10 week plan",10],["The scorecard and medals","Scores by theme, percentile, medals by size group from 2027; the 2-day preview",10],["After the score","Corrective action plan, 12-month validity, the yearly renewal",5]];
+document.getElementById('tC').innerHTML=TRAIN.map((r,i)=>`<tr><td>${i+1}</td><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')+`<tr><td></td><td><b>Total</b></td><td></td><td><b>${TRAIN.reduce((a,r)=>a+r[2],0)}</b></td></tr>`;
+const DREQ=[["General","Company profile: legal name, sites, headcount by site, industry","Sets the questionnaire and which criteria apply","Finance"],["General","Previous EcoVadis scorecard and corrective action plan (if any)","Starting point; shows where points were lost","Sustainability lead"],["General","Sustainability report or annual report with a sustainability section","Can support answers in several themes","Communications"],["Environment","Environmental policy","Policies indicator","Operations"],["Environment","Energy bills and fuel use, last 2 years, all sites","Energy and GHG KPIs; must cover 95% of the scope","Facilities"],["Environment","GHG inventory, Scope 1 and 2 (location- and market-based)","GHG KPIs; valid for 2 years","Sustainability lead"],["Environment","Waste and water records; ISO 14001 certificate if held","Actions, certifications and KPIs","Operations"],["Labor & HR","Health and safety policy; incident log; ISO 45001 if held","Policies, actions, injury KPIs","HR / EHS"],["Labor & HR","Employee handbook; anti-discrimination and harassment policy; grievance procedure","Policies and actions","HR"],["Labor & HR","Training records; headcount, turnover, diversity figures","Actions and KPIs","HR"],["Ethics","Code of conduct; anti-corruption policy; whistleblowing procedure","Policies and actions","Legal"],["Ethics","Data protection or information security policy; ISO 27001 if held","Policies and certifications","IT"],["Procurement","Supplier code of conduct; supplier screening or audit records","Supplier environmental and social practices","Purchasing"]];
+document.getElementById('tD').innerHTML=DREQ.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><select style="width:100%;padding:4px;border-radius:6px;border:1px solid #ddd;font:inherit;font-size:13px"><option>Requested</option><option>Received</option><option>Partly received</option><option>Not applicable</option></select></td></tr>`).join('');
+const POL=[["Environmental policy","Environment: Energy and GHG; Water; Air pollution; Materials, chemicals and waste; Biodiversity where relevant","Commitments on energy, GHG, water, waste and chemicals; scope; owner; at least one quantitative target with baseline year, target value and target year"],
+["Health and safety policy","Labor & Human Rights: Employee health and safety","Commitment to safe working conditions for employees and contractors; risk assessment; incident reporting; owner; injury reduction target"],
+["Labor and human rights policy","Labor & Human Rights: Working conditions; Social dialogue; Career management and training; Child labor, forced labor and human trafficking; Discrimination and harassment; External stakeholder human rights","Fair pay and working hours; freedom of association; development; no child or forced labor; non-discrimination and anti-harassment; covers contract workers; grievance channel"],
+["Anti-corruption policy","Ethics: Corruption","Bribery, gifts and hospitality, conflicts of interest, facilitation payments; risk assessment; training; sanctions; standalone, not one line in the handbook"],
+["Anti-competitive practices policy","Ethics: Anticompetitive practices","No price fixing, bid rigging or market sharing; rules for contact with competitors; training"],
+["Information security and data protection policy","Ethics: Responsible information management","Personal data handling; access control; breach response; customer privacy; link to ISO 27001 if held"],
+["Whistleblowing procedure","Ethics: Corruption; Labor & Human Rights: Discrimination and harassment","Confidential, anonymous option; non-retaliation; how reports are handled and followed up; open to employees and external parties"],
+["Sustainable procurement policy","Sustainable Procurement: Supplier environmental practices; Supplier social practices","How environmental and social criteria enter supplier selection, risk mapping, assessments and audits; buyer training"],
+["Supplier code of conduct","Sustainable Procurement: Supplier environmental practices; Supplier social practices","Environmental, labor, human rights and ethics expectations of suppliers; signed by suppliers or written into contracts; right to audit; corrective actions"]];
+document.getElementById('tE').innerHTML=POL.map(r=>`<tr><td><b>${r[0]}</b></td><td style="font-size:13px">${r[1]}</td><td>${r[2]}<div style="color:#6d7a75;font-size:12.5px;margin-top:3px">Plus the template outline above: name and logo, dates, scope, owner, signature, review cycle</div></td><td><select style="width:100%;padding:4px;border-radius:6px;border:1px solid #ddd;font:inherit;font-size:13px"><option>To check</option><option>Have it</option><option>Needs update</option><option>Missing</option></select></td></tr>`).join('');
+
+
+/* ---------- shared criteria data ---------- */
+const CRITERIA=[
+ ["ENV","Energy consumption and GHG emissions","GHG inventory, Scope 1 and 2 (location- and market-based); energy data","Reporting","KPI"],
+ ["ENV","Water","Water use records; water policy or procedure","Measure","Action"],
+ ["ENV","Biodiversity","Biodiversity commitment or site assessment","Policy","Policy"],
+ ["ENV","Air pollution","Emissions monitoring; permits","Measure","Action"],
+ ["ENV","Materials, chemicals and waste","Waste procedure; waste records; chemical inventory","Measure","Action"],
+ ["ENV","Product use","Product efficiency or eco-design information","Measure","Action"],
+ ["ENV","Product end-of-life","Recyclability, take-back or packaging programme","Measure","Action"],
+ ["ENV","Customer health and safety","Product safety procedure; compliance certificates","Measure","Action"],
+ ["ENV","Environmental services and advocacy","Services that help clients reduce impacts","Measure","Action"],
+ ["LAB","Employee health and safety","H&S policy; risk assessments; ISO 45001; injury rate","Policy","Policy"],
+ ["LAB","Working conditions","Handbook: hours, pay, benefits","Policy","Policy"],
+ ["LAB","Social dialogue","Employee representation or consultation records","Measure","Action"],
+ ["LAB","Career management and training","Training plan and records; training hours","Measure","Action"],
+ ["LAB","Child labor, forced labor and human trafficking","Human rights policy covering these","Policy","Policy"],
+ ["LAB","Discrimination and harassment","Anti-discrimination and harassment policy; grievance procedure","Policy","Policy"],
+ ["LAB","External stakeholder human rights","Community or land-rights commitments","Policy","Policy"],
+ ["ETH","Corruption","Anti-corruption policy; training records; whistleblowing","Policy","Policy"],
+ ["ETH","Anticompetitive practices","Fair competition policy; training","Policy","Policy"],
+ ["ETH","Responsible information management","Data protection policy; ISO 27001","Certification","Certificate"],
+ ["SUP","Supplier environmental practices","Supplier code of conduct; supplier screening","Measure","Action"],
+ ["SUP","Supplier social practices","Supplier code; supplier audits or questionnaires","Measure","Action"]];
+const OFF={mfg:[2,5,8,15],svc:[1,2,3,5,6,7,15],trn:[2,5,7,8,15],agr:[5,8],chem:[8],ret:[3,5,8,15],con:[7,8]};
+const TH={ENV:["Environment","#3d9a5f"],LAB:["Labor & Human Rights","#3a78c2"],ETH:["Ethics","#8b5cc4"],SUP:["Sustainable Procurement","#d08a2a"]};
+
+
+/* ---------- slides 1-6 ---------- */
+function mkAnim(fn){let run=0,on=false;const sleep=(ms,id)=>new Promise((r,j)=>setTimeout(()=>id===run?r():j('stop'),ms));return{start(){if(on)return;on=true;run++;const id=run;(async()=>{try{await fn(id,ms=>sleep(ms,id))}catch(e){}})()},stop(){on=false;run++}}}
+ANIM['slide-1']=mkAnim(async(id,sleep)=>{const a=document.getElementById('t-a'),b=document.getElementById('t-b'),h=document.getElementById('t-hint');
+ a.style.transition='none';b.style.transition='none';a.style.left='-140px';b.style.left='1300px';h.style.opacity=0;await sleep(60);a.style.transition='';b.style.transition='';
+ await sleep(300);a.style.left='930px';b.style.left='1040px';await sleep(1900);
+ const ab=document.getElementById('t-a-b'),bb=document.getElementById('t-b-b');const A=ab.innerHTML,B=bb.innerHTML;
+ ab.innerHTML=A.replace('x2="90" y2="128"','x2="104" y2="104"');bb.innerHTML=B.replace('x2="30" y2="128"','x2="16" y2="104"');h.style.opacity=1;
+ await sleep(1600);ab.innerHTML=A;bb.innerHTML=B;await sleep(60000)});
+
+ANIM['slide-2']=mkAnim(async(id,sleep)=>{const fl=document.getElementById('r-flow'),pts=[...document.querySelectorAll('#r-pts div')],sc=document.getElementById('r-sc');
+ const P=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1} C ${(x1+x2)/2} ${y1}, ${(x1+x2)/2} ${y2}, ${x2} ${y2}"/>`;
+ fl.innerHTML=P(190,340,520,231)+P(190,340,520,321)+P(190,340,520,411)+P(670,231,880,321)+P(960,340,230,480);
+ const ps=[...fl.querySelectorAll('path')];pts.forEach(p=>p.classList.remove('on'));['r-s0','r-s1','r-s2'].forEach(i=>{const e=document.getElementById(i);e.classList.remove('lit');e.querySelector('.risk').classList.remove('on')});sc.style.opacity=0;sc.style.left='900px';sc.style.top='290px';
+ await sleep(500);for(let i=0;i<3;i++){ps[i].classList.add('on');document.getElementById('r-s'+i).classList.add('lit');await sleep(450)}pts[0].classList.add('on');await sleep(900);
+ for(let i=0;i<3;i++){document.querySelector(`#r-s${i} .risk`).classList.add('on');await sleep(300)}pts[2].classList.add('on');await sleep(900);
+ ps[3].classList.add('on');await sleep(1000);sc.style.opacity=1;await sleep(700);ps[4].classList.add('on');sc.style.left='240px';sc.style.top='360px';await sleep(1000);sc.style.left='220px';sc.style.top='470px';pts[1].classList.add('on');await sleep(7000);ps.forEach(p=>p.classList.remove('on'))});
+
+(function(){const cols=document.getElementById('th-cols');const W={ENV:"9 criteria",LAB:"7 criteria",ETH:"3 criteria",SUP:"2 criteria"};
+ cols.innerHTML=Object.entries(TH).map(([k,v])=>`<div class="tcol"><h3 style="background:${v[1]}">${v[0]}<small>${W[k]}</small></h3><ul>${CRITERIA.filter(c=>c[0]===k).map(c=>`<li>${c[1]}</li>`).join('')}</ul></div>`).join('')})();
+ANIM['slide-3']=mkAnim(async(id,sleep)=>{const cs=[...document.querySelectorAll('#th-cols .tcol')],n=document.getElementById('th-note');cs.forEach(c=>{c.classList.remove('on');c.querySelectorAll('li').forEach(l=>l.classList.remove('on'))});n.classList.remove('on');await sleep(300);
+ for(const c of cs){c.classList.add('on');await sleep(350);for(const l of c.querySelectorAll('li')){l.classList.add('on');await sleep(110)}}n.classList.add('on');await sleep(60000)});
+
+(function(){const IND=[["Policies",20,"#1f6b52","commitments and targets"],["Endorsements",5,"#2a8c9a","public commitments to initiatives"],["Actions",40,"#3a78c2","(measures 60% + certificates 40%) × coverage"],["Reporting",14,"#8b5cc4","quality of KPI reporting"],["360° Watch",21,"#d08a2a","what NGOs, unions, media and courts say"]];
+ document.getElementById('sb-ind').innerHTML=IND.map(r=>`<div class="ind-row"><span><b>${r[0]}</b><small>${r[3]}</small></span><span class="b"><i data-w="${r[1]}" style="background:${r[2]}"></i></span><b>${r[1]}%</b></div>`).join('')})();
+ANIM['slide-4']=mkAnim(async(id,sleep)=>{const bs=[...document.querySelectorAll('#sb-ind i')],st=document.getElementById('sb-stamp'),rl=document.getElementById('sb-roll');bs.forEach(b=>b.style.width=0);st.classList.remove('on');rl.classList.remove('on');await sleep(400);
+ for(const b of bs){b.style.width=(b.dataset.w*2.2)+'%';await sleep(450)}await sleep(500);st.classList.add('on');await sleep(900);rl.classList.add('on');await sleep(60000)});
+
+(function(){const T=[["Platinum","top 1%","#d9e1e6"],["Gold","top 5%","#f0c75e"],["Silver","top 15%","#c9d1d4"],["Bronze","top 35%","#d99a63"]];
+ document.getElementById('m-tiers').innerHTML=T.map(t=>`<div class="tier"><div class="disc" style="background:${t[2]}">★</div><b>${t[0]}</b><span>${t[1]}</span></div>`).join('')})();
+const MED5=(()=>{const d=document.getElementById('m-dist');const W=540,X0=20,BASE=260,SD=13;
+ const curve=(mu)=>{let p=`M${X0} ${BASE}`;for(let x=0;x<=W;x+=6){const v=x/W*100;const y=BASE-200*Math.exp(-Math.pow((v-mu)/SD,2)/2);p+=` L${X0+x} ${y.toFixed(1)}`}return p};
+ const X=v=>X0+Math.max(0,Math.min(100,v))/100*W;
+ const TIERS=[["Bronze",0.385,"#b9773f"],["Silver",1.036,"#7b878b"],["Gold",1.645,"#c9a227"],["Platinum",2.326,"#5f7480"]];
+ function draw(mu,title,all){const cuts=all?[TIERS[1]]:TIERS;
+  d.innerHTML=`<line x1="${X0}" y1="${BASE}" x2="${X0+W}" y2="${BASE}" stroke="#d9d6cc" stroke-width="2"/><text x="${X0}" y="285" font-size="12" fill="#9aa49f">0</text><text x="${X0+W-20}" y="285" font-size="12" fill="#9aa49f">100</text><text x="${X0+W/2-15}" y="285" font-size="12" fill="#9aa49f">score</text>
+   <path d="${curve(mu)}" fill="rgba(58,120,194,.12)" stroke="#3a78c2" stroke-width="2.5"/>
+   ${cuts.map((t,i)=>{const v=mu+t[1]*SD,x=X(v);return `<line x1="${x}" y1="${48+i*0}" x2="${x}" y2="${BASE}" stroke="${t[2]}" stroke-width="3" stroke-dasharray="6 5"/><text x="${x+5}" y="${60+i*22}" font-size="12.5" font-weight="800" fill="${t[2]}" stroke="#fbfaf6" stroke-width="4" paint-order="stroke">${t[0]} ≈ ${Math.round(v)}</text>`}).join('')}
+   <text x="${X0}" y="26" font-size="14" font-weight="800" fill="#1d2a26">${title}</text>`}
+ return{draw,curve};})();
+let m5Mode='all';
+document.getElementById('m-sizes').addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;m5Mode=bt.dataset.sz;
+ document.querySelectorAll('#m-sizes button').forEach(x=>x.classList.toggle('on',x===bt));
+ const MU={XS:42,S:46,M:50,L:56},N={XS:"Extra small",S:"Small",M:"Medium",L:"Large"};
+ MED5.draw(MU[m5Mode],`${N[m5Mode]} companies · medal cutoffs within this group`,false);
+ document.getElementById('m-cap').textContent=`Illustrative spread for ${N[m5Mode].toLowerCase()} companies. Real cutoffs come from EcoVadis's last 12 months of ratings in that group.`});
+ANIM['slide-5']=mkAnim(async(id,sleep)=>{const ts=[...document.querySelectorAll('#m-tiers .tier')],rs=[...document.querySelectorAll('#m-rules div')],sz=document.getElementById('m-sizes');
+ ts.forEach(t=>t.classList.remove('on'));rs.forEach(r=>r.classList.remove('on'));sz.classList.add('on');m5Mode='all';document.querySelectorAll('#m-sizes button').forEach(x=>x.classList.remove('on'));
+ document.getElementById('m-cap').textContent='From January 2027, each size group is ranked on its own. Click a size.';
+ MED5.draw(45,'All rated companies · Year 1',true);
+ await sleep(300);for(const t of ts){t.classList.add('on');await sleep(260)}await sleep(500);
+ for(let k=1;k<=3;k++){await sleep(1000);if(m5Mode!=='all')break;MED5.draw(45+k*4,'All rated companies · Year '+(k+1),true)}
+ for(const r of rs){r.classList.add('on');await sleep(450)}await sleep(60000)});
+
+ANIM['slide-6']=mkAnim(async(id,sleep)=>{const sts=[...document.querySelectorAll('#slide-6 .st')],f=document.getElementById('j-fill'),lp=document.getElementById('j-loop'),w1=document.getElementById('j-w1'),w2=document.getElementById('j-w2');
+ sts.forEach(s=>s.classList.remove('on'));f.style.transition='none';f.style.strokeDashoffset=2000;lp.style.opacity=0;w1.style.left='70px';w1.style.top='122px';w2.style.left='105px';w2.style.top='122px';await sleep(80);f.style.transition='stroke-dashoffset 7.2s linear';
+ await sleep(300);f.style.strokeDashoffset=0;
+ for(let i=0;i<sts.length;i++){const s=sts[i];const x=parseFloat(s.style.left),y=parseFloat(s.style.top);s.classList.add('on');if(i<6){w1.style.left=(x-40)+'px';w1.style.top=(y-128)+'px';w2.style.left=(x-5)+'px';w2.style.top=(y-128)+'px'}await sleep(900)}
+ lp.style.opacity=1;await sleep(60000)});
+
+
+/* ---------- slides 14-16, appendices F, G ---------- */
+ANIM['slide-14']=mkAnim(async(id,sleep)=>{const ns=[...document.querySelectorAll('#slide-14 .lnode')],rows=[...document.querySelectorAll('#cap .cap-row:not(.h)')],fs=[...document.querySelectorAll('#cap-facts div')];
+ ns.forEach(n=>n.classList.remove('on'));rows.forEach(r=>r.classList.remove('on'));fs.forEach(f=>f.classList.remove('on'));await sleep(300);
+ ns[0].classList.add('on');await sleep(800);ns[1].classList.add('on');for(const r of rows){r.classList.add('on');await sleep(450)}ns[2].classList.add('on');await sleep(700);
+ for(const f of fs){f.classList.add('on');await sleep(450)}ns[3].classList.add('on');await sleep(1200);
+ for(let k=0;k<3;k++){for(const n of ns){ns.forEach(x=>x.classList.remove('on'));n.classList.add('on');await sleep(900)}}ns.forEach(n=>n.classList.add('on'));await sleep(60000)});
+
+ANIM['slide-15']=mkAnim(async(id,sleep)=>{const hub=document.getElementById('d-hub'),fl=document.getElementById('d-flow');const sats=[0,1,2,3,4].map(i=>document.getElementById('d'+i));
+ hub.classList.remove('on');sats.forEach(x=>x.classList.remove('on'));
+ const P=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1} C ${(x1+x2)/2} ${y1}, ${(x1+x2)/2} ${y2}, ${x2} ${y2}"/>`;
+ fl.innerHTML=P(470,360,310,240)+P(770,360,940,240)+P(470,400,310,540)+P(770,400,940,540)+P(620,450,620,520);
+ const ps=[...fl.querySelectorAll('path')];await sleep(300);hub.classList.add('on');await sleep(900);
+ for(let i=0;i<5;i++){ps[i].classList.add('on');sats[i].classList.add('on');await sleep(650)}await sleep(60000)});
+
+ANIM['slide-16']=mkAnim(async(id,sleep)=>{const ts=[...document.querySelectorAll('#tiles .tile')];ts.forEach(t=>t.classList.remove('on'));await sleep(200);for(const t of ts){t.classList.add('on');await sleep(180)}await sleep(60000)});
+
+(function(){const G=[["Kickoff and training",1,1,"b","Both"],["Document request list (sent at kickoff)",1,2,"c","Client sends"],["Gap assessment",1,2,"g","Consultant"],["Gate: roadmap agreed",2.6,0,"gate"],["Write missing policies",3,4,"g","Consultant drafts"],["Adopt and sign policies",4,3,"c","Client signs"],["Update GHG inventory",3,4,"b","Both"],["Collect evidence, fill checklist",3,5,"g","Consultant"],["QA/QC",8,1,"g","QA"],["Gate: QA sign-off",8.6,0,"gate"],["Fill the portal",8,2,"g","Consultant"],["Gate: client approves and submits",9.6,0,"gate"],["EcoVadis analyst review",10,8,"e","6 to 8 weeks"],["Preview and publication",17.5,1,"e","2 days"]];
+ const C={g:"#1f6b52",c:"#3a78c2",b:"#2a8c9a",e:"#c9cfcc"};
+ document.getElementById('g-rows').innerHTML=G.map(r=>`<div class="g-row"><span>${r[0]}</span><div class="g-track">${r[3]==='gate'?`<span class="g-gate" style="left:calc(${(r[1]-1)/18*100}% - 10px)"></span>`:`<span class="g-bar" data-w="${r[2]/18*100}" style="left:${(r[1]-1)/18*100}%;background:${C[r[3]]};${r[3]==='e'?'color:#4b5659':''}">${r[4]}</span>`}</div></div>`).join('')})();
+ANIM['appendix-f']=mkAnim(async(id,sleep)=>{const bs=[...document.querySelectorAll('#g-rows .g-bar')];bs.forEach(b=>b.style.width=0);await sleep(200);for(const b of bs){b.style.width=b.dataset.w+'%';await sleep(150)}await sleep(60000)});
+
+ANIM['appendix-g']=mkAnim(async(id,sleep)=>{
+ const $=i=>document.getElementById(i);const fut=$('cb-future'),cap=$('cb-cap'),tiny=$('cb-tiny'),man=$('cb-man'),lines=$('cb-lines'),inp=$('cb-in'),done=$('cb-done'),prm=$('cb-prompt'),live=$('cb-live'),sc=$('cb-score'),dl=$('cb-delta'),beam=$('cb-beam'),q=$('cb-q'),mini=$('cb-mini'),as=$('cb-assur');
+ const boxes=['fx-client','fx-cons','fx-ev','fx-buyer','fx-ghg','fx-sbti'].map($);
+ // reset
+ fut.style.transition='none';fut.classList.remove('open');void fut.offsetWidth;fut.style.transition='';cap.style.opacity=0;tiny.style.opacity=0;man.style.left='330px';
+ boxes.forEach(b=>{b.classList.remove('on');b.querySelectorAll('.seal').forEach(x=>x.classList.remove('on'))});$('seal-cons').classList.remove('on');$('cb-dollar').classList.remove('on');
+ ['ly-dash','ly-back','ly-agent'].forEach(i=>$(i).classList.remove('hot'));document.querySelectorAll('#fx-cons .plug').forEach(p=>p.classList.remove('hot'));
+ inp.textContent='';prm.style.opacity=0;prm.style.top='60px';$('cb-lane').classList.remove('on');$('fx-kb').classList.remove('on');live.style.opacity=0;sc.textContent='73';dl.textContent='';beam.style.opacity=0;beam.style.transition='none';beam.style.left='150px';q.classList.remove('on');mini.classList.remove('on');as.classList.remove('on');as.querySelectorAll('.chk').forEach(c=>c.classList.remove('on'));
+ ['h1','h2','h3'].forEach(h=>{$(h).classList.remove('on','wave')});document.querySelectorAll('#appendix-g .pkt').forEach(p=>p.remove());
+ const L={cc:"M260 345 L330 345",ce:"M670 340 L740 340",eb:"M930 340 L1010 340",gc:"M160 470 L160 400",cs:"M670 440 C 700 470, 715 500, 740 510",se:"M835 470 L835 385",kb:"M500 500 L500 452"};
+ const LBL={cc:["MCP",276,336],ce:["API",692,358],eb:["API",958,358],gc:["MCP",168,440],cs:["MCP",716,470],se:["API",842,432],kb:["feeds the agent",508,482]};
+ lines.innerHTML=Object.entries(L).map(([k,d])=>`<path id="ln-${k}" d="${d}"/>`).join('')+Object.entries(LBL).map(([k,v])=>`<text id="lt-${k}" x="${v[1]}" y="${v[2]}">${v[0]}</text>`).join('');
+ const host=$('appendix-g');
+ async function packet(k,emoji,ms=1100){const path=$('ln-'+k);const len=path.getTotalLength();const pk=document.createElement('div');pk.className='pkt';pk.textContent=emoji;host.appendChild(pk);pk.style.opacity=1;const t0=performance.now();
+   await new Promise(res=>{(function step(t){const f=Math.min(1,(t-t0)/ms);const pt=path.getPointAtLength(f*len);pk.style.left=pt.x+'px';pk.style.top=pt.y+'px';if(f<1&&fut.classList.contains('open'))requestAnimationFrame(step);else res()})(t0)});pk.remove()}
+ const on=(k)=>{$('ln-'+k).classList.add('on');const t=$('lt-'+k);if(t)t.classList.add('on')};
+ async function type(txt){for(const ch of txt){inp.textContent+=ch;await sleep(38)}}
+ async function bumpScore(to,label){live.style.opacity=1;const from=+sc.textContent;for(let v=from;v<=to;v++){sc.textContent=v;await sleep(70)}dl.textContent=label}
+ // scene 1
+ await sleep(400);cap.style.opacity=1;await sleep(1200);man.style.left='400px';await sleep(900);tiny.style.opacity=1;await sleep(1800);cap.style.opacity=0;
+ fut.classList.add('open');await sleep(1700);
+ // scene 2: actors
+ for(const b of [boxes[0],boxes[1],boxes[2],boxes[3]]){b.classList.add('on');await sleep(300)}mini.classList.add('on');on('cc');on('ce');on('eb');await sleep(600);
+ // evidence from client
+ await packet('cc','📄');await packet('cc','🔏');
+ // human typing
+ const lane=$('cb-lane');lane.textContent='Lane 1 · a person types';lane.classList.add('on');
+ $('ly-dash').classList.add('hot');await type("It's time. Push Box Stickers to EcoVadis.");await sleep(500);
+ $('ly-dash').classList.remove('hot');$('ly-agent').classList.add('hot');
+ $('fx-kb').classList.add('on');on('kb');await packet('kb','📚',800);
+ prm.textContent='AI agent: checks the approved answers, then picks the EcoVadis MCP action "submit_answers"';prm.style.top='130px';prm.style.opacity=1;await sleep(1400);prm.style.opacity=0;
+ $('pl-ev').classList.add('hot');await sleep(500);
+ $('h1').classList.add('on','wave');await sleep(900);$('h1').classList.remove('wave');
+ await packet('ce','📤');$('ly-agent').classList.remove('hot');$('pl-ev').classList.remove('hot');
+ await bumpScore(73,'');await sleep(300);await packet('eb','🏅');$('cb-dollar').classList.add('on');$('h3').classList.add('on','wave');await sleep(800);$('h3').classList.remove('wave');
+ // automated trigger
+ inp.textContent='';await sleep(400);done.classList.add('press');await sleep(250);done.classList.remove('press');
+ lane.textContent='Lane 2 · automatic, on Done';prm.textContent='Done clicked → workflow calls EcoVadis MCP "submit_answers" directly (no typing)';
+ prm.style.opacity=1;prm.style.top='60px';await sleep(50);$('ly-dash').classList.add('hot');await sleep(500);$('ly-dash').classList.remove('hot');$('ly-back').classList.add('hot');prm.style.top='98px';await sleep(1400);prm.style.opacity=0;$('pl-ev').classList.add('hot');await sleep(400);
+ await packet('ce','📤');$('ly-back').classList.remove('hot');$('pl-ev').classList.remove('hot');
+ // improvement loop
+ boxes[4].classList.add('on');boxes[5].classList.add('on');on('gc');on('cs');on('se');$('lines');await sleep(500);
+ $('pl-ghg').classList.add('hot');await packet('gc','📊');await packet('cc','📊');$('pl-ghg').classList.remove('hot');await packet('ce','📊');await bumpScore(77,'▲ GHG data');
+ $('pl-sbti').classList.add('hot');await packet('cs','🎯');$('h2').classList.add('on','wave');await sleep(900);$('h2').classList.remove('wave');$('pl-sbti').classList.remove('hot');await packet('se','✅');await bumpScore(81,'▲ target validated');await packet('eb','🏅');
+ // assurer
+ as.classList.add('on');await sleep(500);beam.style.opacity=1;beam.style.transition='left 3s linear, opacity .3s';beam.style.left='1150px';
+ const chks=[...as.querySelectorAll('.chk')];for(let i=0;i<chks.length;i++){chks[i].classList.add('on');await sleep(300)}
+ for(const b of boxes){const sl=b.querySelector('.seal');if(sl)sl.classList.add('on');await sleep(260)}$('seal-cons').classList.add('on');await sleep(600);beam.style.opacity=0;
+ q.classList.add('on');await sleep(60000)});
+
+/* ---------- evidence animation ---------- */
+const EV=[["ENV",0,"GHG_Inventory_2025.xlsx"],["ENV",4,"Waste_Procedure.pdf"],["LAB",9,"HS_Policy_2025.pdf"],["LAB",12,"Training_Log_2026.xlsx"],["LAB",14,"Grievance_Procedure.pdf"],["ETH",16,"AntiCorruption_Policy_2026.pdf"],["ETH",18,"ISO27001_Certificate.pdf"],["SUP",19,"Supplier_Code_2026.pdf"]];
+const Evid=(()=>{let run=0,on=false;const sleep=(ms,id)=>new Promise((r,j)=>setTimeout(()=>id===run?r():j('stop'),ms));
+ const rows=document.getElementById('e-rows'),themes=document.getElementById('e-themes'),drop=document.getElementById('e-drop'),sp=document.getElementById('e-speech'),ok=document.getElementById('e-ok'),arm=document.getElementById('e-arm'),slide=document.getElementById('slide-10');
+ const show=EV.map(e=>e[1]);
+ function say(h){sp.innerHTML=h;sp.classList.add('show')}
+ function reset(){slide.querySelectorAll('.flyfile').forEach(f=>f.remove());rows.innerHTML=show.map(i=>{const c=CRITERIA[i];return `<div class="ev-row"><span class="th ${c[0]}">${c[0]}</span><span>${c[1]}</span><span class="f">📎 </span><span class="status">Requested</span></div>`}).join('');
+  themes.innerHTML=Object.entries(TH).map(([k,v])=>`<div class="ev-th">${v[0]}<div class="b"><i style="background:${v[1]}" data-k="${k}"></i></div></div>`).join('');sp.classList.remove('show');ok.classList.remove('show');arm.style.transform='';drop.classList.remove('hot')}
+ async function loop(id){for(let once=0;once<1;once++){reset();say('<b>Consultant:</b> Send them as they come. Each one goes straight to the criterion it proves.');await sleep(1500,id);
+  const rs=[...rows.children];const cnt={ENV:0,LAB:0,ETH:0,SUP:0},tot={ENV:2,LAB:3,ETH:2,SUP:1};
+  for(let i=0;i<EV.length;i++){const [t,ci,f]=EV[i];const ff=document.createElement('div');ff.className='flyfile';ff.textContent='📄 '+f;ff.style.left='150px';ff.style.top='320px';slide.appendChild(ff);await sleep(60,id);
+   ff.style.left='700px';ff.style.top='232px';drop.classList.add('hot');await sleep(800,id);drop.classList.remove('hot');
+   const r=rs[i];const top=172+r.offsetTop+8;ff.style.left='860px';ff.style.top=top+'px';arm.style.transform='rotate(-30deg)';await sleep(700,id);ff.style.opacity=0;
+   r.classList.add('got');r.querySelector('.f').textContent='📎 '+f;const st=r.querySelector('.status');st.textContent='Received';st.className='status have';
+   cnt[t]++;themes.querySelector(`i[data-k="${t}"]`).style.width=Math.round(cnt[t]/tot[t]*100)+'%';await sleep(250,id);ff.remove()}
+  arm.style.transform='';ok.classList.add('show');say('<b>Consultant:</b> Every row has its document. Next, nothing goes in before QA.');await sleep(4500,id)}}
+ return{start(){if(on)return;on=true;run++;loop(run).catch(()=>{})},stop(){on=false;run++}}})();
+ANIM['slide-10']=Evid;
+
+/* ---------- QA animation ---------- */
+const QAD=[["GHG_Inventory_2025.xlsx",[1,1,1,1,1]],["HS_Policy_2025.pdf",[1,1,1,1,1]],["Training_Log_2026.xlsx",[0,1,1,1,1],"No company name or logo on the spreadsheet."],["AntiCorruption_Policy_2026.pdf",[1,1,1,1,1]],["ISO27001_Certificate.pdf",[1,1,1,1,0],"Not linked to an answer, no page reference."],["Supplier_Code_2026.pdf",[1,1,1,1,1]],["Waste_Procedure.pdf",[1,1,1,1,1]]];
+const QA=(()=>{let run=0,on=false;const sleep=(ms,id)=>new Promise((r,j)=>setTimeout(()=>id===run?r():j('stop'),ms));
+ const rows=document.getElementById('q-rows'),sp=document.getElementById('q-speech'),q=document.getElementById('q-q'),ok=document.getElementById('q-ok');
+ function say(h){sp.innerHTML=h;sp.classList.add('show')}
+ function reset(){rows.innerHTML=QAD.map(d=>`<div class="qa-row"><span>📄 ${d[0]}</span>${'<span class="qa-c"></span>'.repeat(5)}<span class="qa-v"></span></div>`).join('');sp.classList.remove('show');q.classList.remove('show');ok.classList.remove('show')}
+ async function verdict(v,good){v.className='qa-v '+(good?'ok':'bad');v.innerHTML=good?'YES · M.R. · 14 Feb':'NO · back';await new Promise(r=>setTimeout(r,20));v.classList.add('on')}
+ async function loop(id){for(let once=0;once<1;once++){reset();say('<b>QA reviewer:</b> Five checks per document. Name, date, still valid, in scope, linked with a page.');await sleep(1700,id);
+  const rs=[...rows.children];
+  for(let i=0;i<QAD.length;i++){const r=rs[i],d=QAD[i];r.classList.add('scan');const cs=[...r.querySelectorAll('.qa-c')];
+   for(let k=0;k<5;k++){const y=d[1][k];cs[k].className='qa-c '+(y?'y':'n');cs[k].textContent=y?'✓':'✕';await sleep(170,id)}
+   const v=r.querySelector('.qa-v');
+   if(d[2]){await verdict(v,false);q.classList.add('show');say(`<b>QA reviewer:</b> Fail. ${d[2]} Back to the consultant.`);await sleep(1900,id);
+     say('<b>Consultant:</b> Fixed and re-issued.');cs.forEach(c=>{c.className='qa-c y';c.textContent='✓'});v.classList.remove('on');await sleep(500,id);await verdict(v,true);q.classList.remove('show');await sleep(1000,id)}
+   else{await verdict(v,true);await sleep(250,id)}
+   r.classList.remove('scan')}
+  ok.classList.add('show');say('<b>QA reviewer:</b> All pass, signed and dated. Ready for the portal.');await sleep(4500,id)}}
+ return{start(){if(on)return;on=true;run++;loop(run).catch(()=>{})},stop(){on=false;run++}}})();
+ANIM['slide-11']=QA;
+
+/* ---------- checklist tool ---------- */
+const FULL=[["GEN", -1, "General", "Company profile confirmed: legal entity, scope (group, entity or site), industry, headcount, countries", "Registration data", ""], ["GEN", -1, "General", "Sites list with headcount per site (sets the scope for 80% and 95% coverage)", "Site register", ""], ["GEN", -1, "General", "Previous scorecard and corrective action plan reviewed (if rated before)", "EcoVadis scorecard, CAP", ""], ["GEN", -1, "General", "Sustainability report or annual report section (supports several themes)", "Sustainability report", "GRI 2"], ["GEN", -1, "General", "Every document shows company name or logo", "All evidence", ""], ["GEN", -1, "General", "Every document has an issue date at least 1 month before submission", "All evidence", ""], ["GEN", -1, "General", "Validity: policies and actions under 8 years; KPIs and audit reports under 2 years; certificates in date", "All evidence", ""], ["GEN", -1, "General", "No documents written only for the questionnaire; nothing copied from other companies", "All evidence", ""], ["GEN", -1, "General", "Each document linked to at least one answer, with page or tab reference", "Questionnaire", ""], ["GEN", -1, "General", "No more than 55 new documents; no weblinks or bundled files as evidence", "Document register", ""], ["GEN", -1, "General", "Coverage (1,000+ employees only): share of staff and sites covered by actions and certificates", "Coverage table", ""], ["GEN", -1, "General", "Environmental risk preparedness: risk assessment and disruption management (unscored, can create strengths)", "Risk assessment", ""], ["ENV", 0, "Policy", "Commitment to reduce energy use and GHG emissions, with owner and scope", "Environmental or climate policy", ""], ["ENV", 0, "Policy", "Quantitative GHG or energy target: baseline year, target value, target year", "Target statement", ""], ["ENV", 0, "Endorsement", "Public climate commitment (e.g. SBTi, UN Global Compact, RE100)", "Commitment letter, SBTi listing", ""], ["ENV", 0, "Measure", "Energy efficiency actions (equipment, lighting, process, HVAC)", "Project records, invoices", ""], ["ENV", 0, "Measure", "Renewable electricity: on-site generation or contracts", "PPA, certificates, green tariff", ""], ["ENV", 0, "Measure", "Fleet and travel emissions reduction", "Fleet policy, travel policy", ""], ["ENV", 0, "Certification", "ISO 14001 or ISO 50001 (energy management)", "Certificate, accredited body", ""], ["ENV", 0, "Reporting", "Energy consumption KPI, covering at least 95% of scope", "Energy data, last 2 years", "GRI 302"], ["ENV", 0, "Reporting", "Scope 1 and Scope 2 emissions; Scope 2 location-based and market-based", "GHG inventory", "GRI 305"], ["ENV", 0, "Reporting", "Relevant Scope 3 categories", "GHG inventory", "GRI 305"], ["ENV", 0, "Reporting", "External verification of GHG data (raises the score)", "Verification statement", ""], ["ENV", 1, "Policy", "Commitment on water use and wastewater, with targets where material", "Environmental policy", ""], ["ENV", 1, "Measure", "Water saving or recycling actions; wastewater treatment", "Procedures, permits", ""], ["ENV", 1, "Reporting", "Water withdrawal and consumption; wastewater figures", "Water KPIs", "GRI 303"], ["ENV", 2, "Policy", "Commitment to avoid harm to biodiversity (sites near protected areas, sourcing)", "Biodiversity policy", ""], ["ENV", 2, "Measure", "Biodiversity impact assessment of sites or sourcing; restoration actions", "Assessment report", ""], ["ENV", 2, "Reporting", "Sites in or near protected areas; area restored", "Biodiversity KPIs", "GRI 304"], ["ENV", 3, "Policy", "Commitment to reduce air emissions (VOCs, NOx, SOx, particulates)", "Environmental policy", ""], ["ENV", 3, "Measure", "Emission controls, monitoring and permits", "Permits, monitoring reports", ""], ["ENV", 3, "Reporting", "Air emissions figures", "Air emissions KPIs", "GRI 305-7"], ["ENV", 4, "Policy", "Commitment on waste reduction, hazardous substances and material efficiency", "Waste or chemicals policy", ""], ["ENV", 4, "Measure", "Waste sorting, recycling and hazardous waste handling procedure", "Waste procedure, disposal certificates", ""], ["ENV", 4, "Measure", "Chemical inventory and substitution of hazardous substances", "Chemical register, SDS", ""], ["ENV", 4, "Measure", "Recycled or certified raw materials", "Supplier certificates", ""], ["ENV", 4, "Reporting", "Total waste, hazardous waste, recycling rate; materials used", "Waste and materials KPIs", "GRI 301, 306"], ["ENV", 5, "Policy", "Commitment to reduce impacts during product use (energy, emissions)", "Product or eco-design policy", ""], ["ENV", 5, "Measure", "Eco-design or product efficiency improvements; life cycle assessment", "LCA, design records", ""], ["ENV", 5, "Certification", "Eco-labels on products", "Label certificates", ""], ["ENV", 6, "Policy", "Commitment on recyclability, take-back or packaging reduction", "Packaging or product policy", ""], ["ENV", 6, "Measure", "Take-back scheme, recyclable design, packaging reduction", "Programme records", ""], ["ENV", 6, "Reporting", "Share of recyclable products or packaging; volumes taken back", "End-of-life KPIs", "GRI 301-3"], ["ENV", 7, "Policy", "Commitment to product safety and safe chemicals in products", "Product safety policy", ""], ["ENV", 7, "Measure", "Product safety testing, compliance (e.g. REACH), recall procedure", "Test reports, compliance declarations", ""], ["ENV", 7, "Reporting", "Product safety incidents and recalls", "Incident log", "GRI 416"], ["ENV", 8, "Policy", "Commitment to help clients reduce their environmental impact (service companies)", "Policy or service charter", ""], ["ENV", 8, "Measure", "Environmental services offered; client awareness actions", "Service descriptions", ""], ["ENV", -2, "360° Watch", "No environmental controversies, fines or NGO findings in public sources", "Media and legal check", ""], ["LAB", 9, "Policy", "Health and safety policy covering all workers, including contractors", "H&S policy", ""], ["LAB", 9, "Policy", "Quantitative target (e.g. reduce lost-time injuries)", "Target statement", ""], ["LAB", 9, "Measure", "Risk assessments, safety training, PPE, incident investigation", "Risk assessments, training logs", ""], ["LAB", 9, "Certification", "ISO 45001", "Certificate, accredited body", ""], ["LAB", 9, "Reporting", "Injury frequency and severity rates; fatalities", "H&S KPIs", "GRI 403"], ["LAB", 10, "Policy", "Commitment on fair wages, working hours, benefits, work-life balance", "Employee handbook, HR policy", ""], ["LAB", 10, "Measure", "Working time monitoring; benefits; remuneration above legal minimum", "HR records", ""], ["LAB", 10, "Measure", "Employee satisfaction survey", "Survey results", ""], ["LAB", 10, "Reporting", "Turnover, absenteeism, overtime", "HR KPIs", "GRI 401"], ["LAB", 11, "Policy", "Commitment to freedom of association and employee consultation", "HR or human rights policy", ""], ["LAB", 11, "Measure", "Employee representatives, works council or collective agreement", "Meeting minutes, agreement", ""], ["LAB", 11, "Reporting", "Share of employees covered by collective agreements or representation", "HR KPIs", "GRI 402, 407"], ["LAB", 12, "Policy", "Commitment to skills development and career management", "HR policy", ""], ["LAB", 12, "Measure", "Training plan; annual performance reviews", "Training plan, review records", ""], ["LAB", 12, "Reporting", "Training hours per employee; share with annual reviews", "Training KPIs", "GRI 404"], ["LAB", 13, "Policy", "Commitment prohibiting child labour, forced labour and human trafficking", "Human rights policy", ""], ["LAB", 13, "Endorsement", "Endorsement of UN Global Compact or ILO principles", "Commitment letter", ""], ["LAB", 13, "Measure", "Age verification at hiring; no withholding of ID documents or deposits", "Hiring procedure", ""], ["LAB", 13, "Certification", "SA8000 or social audit (e.g. SMETA)", "Certificate or audit report", ""], ["LAB", 13, "Reporting", "Incidents identified and remediated", "Human rights KPIs", "GRI 408, 409"], ["LAB", 14, "Policy", "Anti-discrimination and anti-harassment policy", "Policy", ""], ["LAB", 14, "Measure", "Confidential grievance or whistleblowing channel for employees", "Grievance procedure", ""], ["LAB", 14, "Measure", "Diversity and inclusion actions; pay equity review", "D&I plan, pay review", ""], ["LAB", 14, "Reporting", "Gender and diversity figures; pay gap; discrimination incidents", "D&I KPIs", "GRI 405, 406"], ["LAB", 15, "Policy", "Commitment to respect the rights of communities and other external stakeholders", "Human rights policy", ""], ["LAB", 15, "Measure", "Human rights due diligence or impact assessment; community grievance mechanism", "Assessment report", ""], ["LAB", 15, "Reporting", "Community incidents and grievances", "Human rights KPIs", "GRI 411, 413"], ["LAB", -2, "360° Watch", "No labour or human rights controversies, fines or union findings", "Media and legal check", ""], ["ETH", 16, "Policy", "Standalone anti-corruption policy: bribery, gifts, conflicts of interest, facilitation payments", "Anti-corruption policy", ""], ["ETH", 16, "Endorsement", "UN Global Compact principle 10 or similar", "Commitment letter", ""], ["ETH", 16, "Measure", "Corruption risk assessment", "Risk assessment", ""], ["ETH", 16, "Measure", "Anti-corruption training for exposed staff", "Training records", ""], ["ETH", 16, "Measure", "Whistleblowing procedure with non-retaliation", "Procedure", ""], ["ETH", 16, "Certification", "ISO 37001 (anti-bribery)", "Certificate, accredited body", ""], ["ETH", 16, "Reporting", "Share of staff trained; whistleblowing reports; incidents", "Ethics KPIs", "GRI 205"], ["ETH", 17, "Policy", "Fair competition policy: no price fixing, market sharing or abuse of dominance", "Competition policy", ""], ["ETH", 17, "Measure", "Competition law training; rules for contacts with competitors", "Training records", ""], ["ETH", 17, "Reporting", "Anti-competitive incidents or legal actions", "Ethics KPIs", "GRI 206"], ["ETH", 18, "Policy", "Data protection and information security policy", "Policy", ""], ["ETH", 18, "Measure", "Access controls, data breach response, privacy notices", "Procedures", ""], ["ETH", 18, "Certification", "ISO 27001", "Certificate, accredited body", ""], ["ETH", 18, "Reporting", "Data breaches and customer privacy complaints", "Information KPIs", "GRI 418"], ["ETH", -2, "360° Watch", "No corruption, competition or data protection controversies", "Media and legal check", ""], ["SUP", 19, "Policy", "Sustainable procurement policy covering environmental criteria", "Procurement policy", ""], ["SUP", 19, "Measure", "Supplier code of conduct with environmental requirements, signed or in contracts", "Supplier code, contracts", ""], ["SUP", 19, "Measure", "Supplier environmental risk mapping and self-assessment questionnaires", "Risk map, questionnaires", ""], ["SUP", 19, "Measure", "Supplier audits or on-site assessments; corrective actions", "Audit reports", ""], ["SUP", 19, "Reporting", "Share of suppliers or spend screened on environmental criteria", "Procurement KPIs", "GRI 308"], ["SUP", 20, "Policy", "Sustainable procurement policy covering labour and human rights", "Procurement policy", ""], ["SUP", 20, "Measure", "Supplier code of conduct with social requirements", "Supplier code", ""], ["SUP", 20, "Measure", "Supplier social risk mapping; audits; conflict minerals check where relevant", "Risk map, audit reports", ""], ["SUP", 20, "Measure", "Training of buyers on sustainable procurement", "Training records", ""], ["SUP", 20, "Reporting", "Share of suppliers audited or screened on social criteria; corrective actions", "Procurement KPIs", "GRI 414"], ["SUP", -2, "360° Watch", "No supply chain controversies linked to the company", "Media and legal check", ""]];
+const THX=Object.assign({GEN:["General and document rules","#6d7a75"]},TH);
+const CK=(()=>{
+ const KEY='ecovadis-checklist-v3';
+ const SAMPLE=[["Company profile confirmed","Registration data","—","2027-01-08","Linked to question","Yes","M.R.","2027-02-14"],["Sites list","Site_Register.xlsx","sheet 1","2027-01-08","Received","Yes","M.R.","2027-02-14"],["Previous scorecard","","","","Not applicable","","",""],["Sustainability report","","","","Missing","","",""],["Every document shows","","","","Issues found","No","M.R.","2027-02-14"],["Every document has an issue date","","","","Checked","Yes","M.R.","2027-02-14"],["Validity:","","","","Issues found","No","M.R.","2027-02-14"],["No documents written","","","","Checked","Yes","M.R.","2027-02-14"],["Each document linked","","","","Checked","Yes","M.R.","2027-02-14"],["No more than 55","23 documents so far","","","Checked","Yes","M.R.","2027-02-14"],["Scope 1 and Scope 2","GHG_Inventory_2025.xlsx","tab: Summary","2027-01-20","Linked to question","Yes","M.R.","2027-02-14"],["Energy consumption KPI","Energy_Data_2025.xlsx","tab: Sites","2027-01-20","Linked to question","Yes","M.R.","2027-02-14"],["Commitment to reduce energy","Env_Policy_2026.pdf","p. 2","2027-01-10","Linked to question","Yes","M.R.","2027-02-14"],["Quantitative GHG","Env_Policy_2026.pdf","p. 3","2027-01-10","Linked to question","Yes","M.R.","2027-02-14"],["ISO 14001 or ISO 50001","ISO14001_Certificate.pdf","p. 1","2025-04-02","Received","","",""],["Waste sorting","Waste_Procedure.pdf","p. 2","2024-05-10","Linked to question","Yes","M.R.","2027-02-14"],["Health and safety policy covering","HS_Policy_2025.pdf","p. 1","2025-03-01","Linked to question","Yes","M.R.","2027-02-14"],["Commitment on fair wages","Employee_Handbook.pdf","p. 12–18","2018-09-01","Received","No","M.R.","2027-02-14"],["Training plan; annual","Training_Log_2026.xlsx","sheet 1","2026-12-31","Received","","",""],["Anti-discrimination and anti-harassment policy","Grievance_Procedure.pdf","p. 1","2023-06-15","Linked to question","Yes","M.R.","2027-02-14"],["Confidential grievance","Grievance_Procedure.pdf","p. 4","2023-06-15","Linked to question","Yes","M.R.","2027-02-14"],["Standalone anti-corruption policy","AntiCorruption_Policy_2026.pdf","p. 1–2","2027-01-12","Linked to question","Yes","M.R.","2027-02-14"],["Anti-corruption training","Training_Log_2026.xlsx","sheet 2","2026-12-31","Received","","",""],["ISO 27001","ISO27001_Certificate.pdf","p. 1","2025-11-03","Received","","",""],["Data protection and information security policy","Privacy_Policy.pdf","p. 3","2024-02-01","Linked to question","Yes","M.R.","2027-02-14"],["Supplier code of conduct with environmental","Supplier_Code_2026.pdf","p. 1–5","2027-01-12","Received","","",""],["Supplier code of conduct with social","Supplier_Code_2026.pdf","p. 2–4","2027-01-12","Received","","",""],["Supplier audits or on-site","","","","Missing","","",""],["Supplier social risk mapping","","","","Missing","","",""]];
+ let data;
+ function blank(){return FULL.map(r=>{const sm=SAMPLE.find(x=>r[3].startsWith(x[0]));return sm?{file:sm[1],page:sm[2],date:sm[3],status:sm[4],qa:sm[5],by:sm[6],qd:sm[7]}:{file:"",page:"",date:"",status:RULE.test(r[3])&&r[1]===-1?"Not checked":"Requested",qa:"",by:"",qd:""}})}
+ function load(){try{const s=localStorage.getItem(KEY);if(s){const d=JSON.parse(s);if(d.length===FULL.length)return d}}catch(e){}return blank()}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+ const body=document.getElementById('ck-body'),prog=document.getElementById('ck-prog'),sub=document.getElementById('ck-sub'),fi=document.getElementById('ck-fi'),fs=document.getElementById('ck-fs'),q=document.getElementById('ck-q'),cnt=document.getElementById('ck-count');
+ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const RULE=/^(Every document|Validity:|No documents written|Each document linked|No more than 55)/;
+ const isRule=i=>FULL[i][1]===-1&&RULE.test(FULL[i][3]);
+ function isOff(i){return false}
+ function validity(i){const d=data[i].date;if(!d)return['nd','No date yet'];const kind=FULL[i][2];const yrs=kind==='Reporting'?2:kind==='Certification'?3:8;const issue=new Date(d),s=new Date(sub.value||Date.now());const age=(s-issue)/(365.25*864e5);
+   if((s-issue)<30*864e5)return['ex','< 1 month'];if(age>yrs)return['ex',`Expired (${yrs}y)`];return['ok',`OK (${yrs}y)`]}
+ const opts=(arr,v)=>arr.map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('');
+ function render(){let html='',lastT='',lastC=null,shown=0;const qq=q.value.trim().toLowerCase();
+  FULL.forEach((r,i)=>{const d=data[i],off=isOff(i);
+   if(fi.value&&r[2]!==fi.value)return;if(fs.value&&d.status!==fs.value)return;if(qq&&!(r[3]+' '+r[4]+' '+d.file+' '+r[5]).toLowerCase().includes(qq))return;
+   if(r[0]!==lastT){html+=`<tr class="theme" id="ck-th-${r[0]}"><td colspan="10" style="color:${THX[r[0]][1]}">${THX[r[0]][0]}</td></tr>`;lastT=r[0];lastC=null}
+   if(r[1]!==lastC&&r[1]>=0){html+=`<tr class="crit${off?' off':''}"><td colspan="10">${CRITERIA[r[1]][1]}${off?' <span class="vtag na">not applicable to this profile</span>':''}</td></tr>`}
+   if(r[1]!==lastC&&r[1]===-2){html+=`<tr class="crit"><td colspan="10">360° Watch for this theme</td></tr>`}
+   lastC=r[1];shown++;const v=validity(i);
+   html+=`<tr class="${off?'off':''}"><td>${esc(r[3])}${r[5]?`<span class="gri">${r[5]}</span>`:''}<div style="color:#8a948f;font-size:11.5px;margin-top:2px">${esc(r[4])}</div></td><td><span class="vtag ind${r[2].replace(/[^A-Za-z]/g,'')}">${r[2]}</span></td>
+   ${isRule(i)?`<td colspan="4" style="color:#6d7a75;font-size:12px;font-style:italic">Rule checked across all evidence files${d.file?' · '+esc(d.file):''}</td>
+   <td><select data-i="${i}" data-k="status">${opts(["Not checked","Checked","Issues found"],d.status)}</select></td>`:`<td><input data-i="${i}" data-k="file" value="${esc(d.file)}" placeholder="file name"></td><td><input data-i="${i}" data-k="page" value="${esc(d.page)}" placeholder="p."></td>
+   <td><input type="date" data-i="${i}" data-k="date" value="${d.date}"></td><td><span class="vtag ${v[0]}">${v[1]}</span></td>
+   <td><select data-i="${i}" data-k="status">${opts(["Missing","Requested","Received","Linked to question","Not applicable"],d.status)}</select></td>`}
+   <td><select data-i="${i}" data-k="qa">${opts(["","Yes","No"],d.qa)}</select></td><td><input data-i="${i}" data-k="by" value="${esc(d.by)}" placeholder="init."></td><td><input type="date" data-i="${i}" data-k="qd" value="${d.qd}"></td></tr>`});
+  body.innerHTML=html||'<tr><td colspan="10" style="color:#9aa49f">No lines match these filters.</td></tr>';
+  const live=FULL.map((r,i)=>i).filter(i=>!isOff(i));cnt.textContent=`${shown} of ${live.length} lines shown · ${live.filter(i=>data[i].qa==='Yes').length} QA passed`;
+  prog.innerHTML=Object.entries(THX).map(([k,v])=>{const idx=live.filter(i=>FULL[i][0]===k);const n=idx.length;const got=idx.filter(i=>['Received','Linked to question','Checked'].includes(data[i].status)).length;const qa=idx.filter(i=>data[i].qa==='Yes').length;
+   return `<div class="ck-card" data-th="${k}"><div class="t"><span style="color:${v[1]}">${v[0]}</span><span>${qa}/${n}</span></div><div class="w">${n} lines · ${got} with evidence · ${qa} QA passed</div><div class="bb"><i style="width:${n?qa/n*100:0}%;background:${v[1]}"></i><i style="width:${n?(got-qa)/n*100:0}%;background:${v[1]};opacity:.35"></i></div><div class="lg">Click to jump to this theme</div></div>`}).join('')}
+ body.addEventListener('change',e=>{const t=e.target,i=t.dataset.i,k=t.dataset.k;if(i==null)return;data[i][k]=t.value;save();render()});
+ prog.addEventListener('click',e=>{const c=e.target.closest('.ck-card');if(!c)return;fi.value='';fs.value='';q.value='';render();const row=document.getElementById('ck-th-'+c.dataset.th);if(row)row.scrollIntoView({behavior:'smooth',block:'start'})});
+ [sub,fi,fs].forEach(el=>el.addEventListener('change',render));q.addEventListener('input',render);
+ document.getElementById('ck-reset').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}data=blank();render()};
+ document.getElementById('ck-csv').onclick=()=>{const rows=[["Theme","Criterion","Indicator","Requirement","Typical evidence","GRI","Evidence file","Page","Issue date","Validity","Status","QA","Reviewed by","QA date"]].concat(FULL.map((r,i)=>{const d=data[i];return[THX[r[0]][0],r[1]>=0?CRITERIA[r[1]][1]:(r[1]===-2?'360° Watch':'General'),r[2],r[3],r[4],r[5],d.file,d.page,d.date,validity(i)[1],d.status,d.qa,d.by,d.qd]}));
+   const csv=rows.map(r=>r.map(x=>`"${String(x||'').replace(/"/g,'""')}"`).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='ecovadis_checklist_'+document.getElementById('ck-client').value.replace(/\W+/g,'_')+'.csv';a.click()};
+ data=load();render();return{render};
+})();
+/* ---------- kickoff animation ---------- */
+const KQ=[["Who asked?","Their biggest customer, through the EcoVadis platform"],["By when?","Scorecard needed by 31 March 2027"],["Minimum score expected?","None stated. We'll ask the buyer."],["Rated before?","No. First assessment."],["Company profile","Industry, size and countries confirmed"]];
+const CRIT=[["E",1],["E",1],["E",0],["E",1],["E",1],["E",0],["E",1],["E",1],["E",0],["L",1],["L",1],["L",1],["L",1],["L",1],["L",1],["L",0],["H",1],["H",1],["H",1],["S",1],["S",1]];
+const CCOL={E:"#3d9a5f",L:"#3a78c2",H:"#8b5cc4",S:"#d08a2a"};
+const Kick=(()=>{let run=0,on=false;const sleep=(ms,id)=>new Promise((r,j)=>setTimeout(()=>id===run?r():j('stop'),ms));
+ const rows=document.getElementById('k-rows'),grid=document.getElementById('k-grid'),files=document.getElementById('k-files'),done=document.getElementById('k-done'),mail=document.getElementById('k-mail'),sp=document.getElementById('k-speech'),q=document.getElementById('k-q'),ok=document.getElementById('k-ok'),gcap=document.getElementById('k-gcap');
+ const FILES=["Handbook.pdf","HS_Policy.pdf","Env_Policy.pdf","Energy_bills_2025.xlsx","ISO14001.pdf","Code_of_conduct.pdf","Training_log.xlsx","Privacy_Policy.pdf","Waste_records.xlsx","…"];
+ function say(h){sp.innerHTML=h;sp.classList.add('show')}
+ function reset(){rows.innerHTML=KQ.map(k=>`<div class="k-row"><span class="qq">${k[0]}</span><span class="aa">${k[1]}</span></div>`).join('');grid.innerHTML=CRIT.map(()=>'<span class="cell"></span>').join('');files.innerHTML=FILES.map(f=>`<span class="file">📄 ${f}</span>`).join('');done.classList.remove('on');mail.style.opacity=0;mail.style.left='150px';mail.style.top='215px';sp.classList.remove('show');q.classList.remove('show');ok.classList.remove('show');gcap.textContent='The 21 EcoVadis criteria. The company profile decides which ones apply.'}
+ async function loop(id){for(let once=0;once<1;once++){reset();await sleep(500,id);
+  mail.style.opacity=1;await sleep(100,id);mail.style.left='160px';mail.style.top='300px';await sleep(1200,id);q.classList.add('show');mail.style.opacity=0;
+  say('<b style="color:#3a78c2">Client:</b> Our biggest customer wants an EcoVadis rating. Where do we even start?');await sleep(2200,id);
+  q.classList.remove('show');say('<b>Consultant:</b> With five questions. Then we see what you already have.');await sleep(1500,id);
+  const rs=[...rows.children];for(const r of rs){r.classList.add('on');await sleep(700,id)}
+  say('<b>Consultant:</b> Your profile decides which of the 21 criteria apply, and how much each theme weighs.');
+  const cs=[...grid.children];let n=0;for(let i=0;i<cs.length;i++){if(CRIT[i][1]){cs[i].style.background=CCOL[CRIT[i][0]];cs[i].classList.add('on');n++}else{cs[i].style.background='#f4f2ec';cs[i].style.opacity=.5}await sleep(110,id)}
+  gcap.textContent=`${n} of 21 criteria apply to this profile (illustrative). The rest are switched off.`;await sleep(1600,id);
+  say('<b>Consultant:</b> Now, everything you already have. Send it all.');const fs=[...files.children];for(const f of fs){f.classList.add('on');await sleep(180,id)}await sleep(600,id);
+  done.classList.add('on');ok.classList.add('show');say('<b>Consultant:</b> Request list is out, training is booked. Next: the gap assessment.');await sleep(4800,id)}}
+ return{start(){if(on)return;on=true;run++;loop(run).catch(()=>{})},stop(){on=false;run++}}})();
+ANIM['slide-7']=Kick;
+
+/* ---------- closing the gaps animation ---------- */
+const CARDS=[{t:"Update the GHG inventory",k:"ghg"},{t:"Write anti-corruption policy",k:"pol",title:"Anti-corruption policy",reqs:["Company name and logo","Issue date","Scope: all employees and agents","Owner: CFO","Training and sanctions","Signed by senior management"]},{t:"Draft supplier code of conduct",k:"pol",title:"Supplier code of conduct",reqs:["Company name and logo","Issue date","Environment, labor and ethics expectations","Written into supplier contracts","Owner: Head of Purchasing","Signed by senior management"]},{t:"Re-issue docs: name, logo, date",k:"stamp"}];
+const Gaps=(()=>{let run=0,on=false;const sleep=(ms,id)=>new Promise((r,j)=>setTimeout(()=>id===run?r():j('stop'),ms));
+ const board=document.getElementById('g-board'),doc=document.getElementById('g-doc'),reqs=document.getElementById('g-reqs'),ghg=document.getElementById('g-ghg'),stamps=document.getElementById('g-stamps'),pt=document.getElementById('g-ptitle'),sp=document.getElementById('g-speech'),ok=document.getElementById('g-ok'),ok2=document.getElementById('g-ok2');
+ let els=[];const pos=(c,i)=>({left:(c*(700/3)+8+0)+'px',top:(30+i*40)+'px'});
+ function say(h){sp.innerHTML=h;sp.classList.add('show')}
+ function resetDoc(){doc.style.display='none';reqs.style.display='none';ghg.style.display='none';stamps.style.display='none';doc.querySelectorAll('.ln').forEach(l=>l.style.width=0);doc.querySelector('.logo').style.opacity=0;doc.querySelector('.dt').style.opacity=0;doc.querySelector('.sig').classList.remove('on')}
+ function reset(){els.forEach(e=>e.remove());els=CARDS.map((c,i)=>{const d=document.createElement('div');d.className='card';d.textContent=c.t;Object.assign(d.style,pos(0,i));board.appendChild(d);return d});resetDoc();pt.textContent='Roadmap from the gap assessment';sp.classList.remove('show');ok.classList.remove('show');ok2.classList.remove('show')}
+ async function loop(id){for(let once=0;once<1;once++){reset();say('<b>Consultant:</b> Four gaps, four cards. One at a time.');await sleep(1700,id);
+  let doneN=0;
+  for(let i=0;i<CARDS.length;i++){const c=CARDS[i],el=els[i];Object.assign(el.style,pos(1,0));el.classList.add('active');resetDoc();
+   if(c.k==='ghg'){pt.textContent='GHG inventory · Scope 1 and 2';ghg.style.display='block';ghg.innerHTML=[["Scope 1 · fuel and refrigerants",62,"512 tCO₂e"],["Scope 2 · location-based",48,"398 tCO₂e"],["Scope 2 · market-based",40,"331 tCO₂e"],["Coverage of sites",96,"96%"]].map(g=>`<div class="gb"><span>${g[0]}</span><span class="b"><i data-w="${g[1]}"></i></span><b>${g[2]}</b></div>`).join('');
+     say('<b>Consultant:</b> Fresh inventory. Scope 2 both ways, and at least 95% of sites, or it isn\'t credited.');await sleep(300,id);ghg.querySelectorAll('i').forEach(b=>b.style.width=b.dataset.w+'%');await sleep(2600,id)}
+   else if(c.k==='pol'){pt.textContent='Drafting · '+c.title;doc.style.display='block';reqs.style.display='flex';reqs.innerHTML=c.reqs.map(r=>`<div class="req">${r}</div>`).join('');
+     say(`<b>Consultant:</b> A real ${c.title.toLowerCase()}, built for Box Stickers, not copied.`);const lns=[...doc.querySelectorAll('.ln')];const rq=[...reqs.children];
+     doc.querySelector('.logo').style.opacity=1;rq[0].classList.add('on');await sleep(350,id);doc.querySelector('.dt').style.opacity=1;rq[1].classList.add('on');
+     for(let j=0;j<lns.length;j++){lns[j].style.width=(60+Math.random()*35)+'%';if(rq[j+2]&&j<rq.length-3)rq[j+2].classList.add('on');await sleep(260,id)}
+     rq[rq.length-2].classList.add('on');await sleep(300,id);
+     say('<b style="color:#3a78c2">Client:</b> Read it. Agreed. Signing.');ok2.classList.add('show');doc.querySelector('.sig').classList.add('on');await sleep(900,id);rq[rq.length-1].classList.add('on');await sleep(900,id);ok2.classList.remove('show')}
+   else{pt.textContent='Re-issuing existing documents';stamps.style.display='flex';stamps.innerHTML=["Handbook.pdf","HS_Policy.pdf","Env_Policy.pdf","Code_of_conduct.pdf","Training_log.xlsx"].map(f=>`<div class="mini-doc">📄 ${f}<div class="st">NAME · LOGO · DATE</div></div>`).join('');
+     say('<b>Consultant:</b> Undated, unbranded documents get no credit. Fix them all.');for(const st of stamps.querySelectorAll('.st')){await sleep(330,id);st.classList.add('on')}await sleep(1000,id)}
+   el.classList.remove('active');el.classList.add('done');Object.assign(el.style,pos(2,doneN++));await sleep(700,id)}
+  resetDoc();pt.textContent='All gaps closed';ok.classList.add('show');say('<b>Consultant:</b> Board is clear. Now we collect the evidence and fill the checklist.');await sleep(4800,id)}}
+ return{start(){if(on)return;on=true;run++;loop(run).catch(()=>{})},stop(){on=false;run++}}})();
+ANIM['slide-9']=Gaps;
+
+/* ---------- portal animation ---------- */
+const QS=[["General","Company profile confirmed","Registration data","—"],["Environment","Environmental policy with targets","Env_Policy_2026.pdf","p. 2–3"],["Environment","GHG inventory, Scope 1 and 2 (location- and market-based)","GHG_Inventory_2025.xlsx","tab: Summary"],["Labor & Human Rights","Health and safety policy","HS_Policy_2025.pdf","p. 1"],["Labor & Human Rights","Grievance procedure","Grievance_Procedure.pdf","p. 4"],["Ethics","Anti-corruption policy","AntiCorruption_Policy_2026.pdf","p. 1–2"],["Ethics","Data protection policy","Privacy_Policy.pdf","p. 3"],["Sustainable Procurement","Supplier code of conduct","Supplier_Code_2026.pdf","p. 1–5"]];
+const Portal=(()=>{let run=0,on=false;const sleep=(ms,id)=>new Promise((r,j)=>setTimeout(()=>id===run?r():j('stop'),ms));
+ const rows=document.getElementById('p-rows'),bar=document.getElementById('p-bar'),pct=document.getElementById('p-pct'),sub=document.getElementById('p-submit'),lock=document.getElementById('p-lock'),sp=document.getElementById('p-speech'),tabs=[...document.querySelectorAll('#p-tabs .p-tab')],ok1=document.getElementById('p-ok1'),ok2=document.getElementById('p-ok2'),cli=document.getElementById('p-cli');
+ const cur=document.getElementById('cursor');
+ function say(h){sp.innerHTML=h;sp.classList.add('show')}
+ function reset(){rows.innerHTML=QS.map(q=>`<div class="q-row"><span class="q-ico">!</span><span>${q[1]}</span><span class="q-doc">📎 ${q[2]}</span><span class="q-ans">${q[3]==='—'?'':q[3]}</span></div>`).join('');bar.style.width='0';pct.textContent='0%';sub.className='submit';lock.classList.remove('on');sp.classList.remove('show');ok1.classList.remove('show');ok2.classList.remove('show');tabs.forEach(t=>t.classList.remove('on'));cli.style.transition='left .9s ease';cli.style.left='90px'}
+ async function loop(id){for(let once=0;once<1;once++){reset();say('<b>Consultant:</b> Every answer gets its document, and the page where the proof is.');await sleep(1500,id);
+   const rs=[...rows.children];
+   for(let i=0;i<rs.length;i++){const r=rs[i],q=QS[i];tabs.forEach(t=>t.classList.toggle('on',t.textContent.replace('&amp;','&')===q[0]));r.classList.add('typing');await sleep(380,id);r.querySelector('.q-doc').classList.add('on');await sleep(260,id);r.querySelector('.q-ans').classList.add('filled');r.querySelector('.q-ico').className='q-ico done';r.querySelector('.q-ico').textContent='✓';r.classList.remove('typing');const p=Math.round((i+1)/rs.length*100);bar.style.width=p+'%';pct.textContent=p+'%'}
+   tabs.forEach(t=>t.classList.remove('on'));ok1.classList.add('show');say('<b>Consultant:</b> All green. Nothing missing, every page referenced. Over to you.');sub.classList.add('ready');await sleep(1800,id);
+   cli.style.left='150px';await sleep(900,id);say('<b style="color:#3a78c2">Client:</b> Reviewed. Approved. Submitting.');ok2.classList.add('show');await sleep(1400,id);
+   sub.className='submit sent';sub.textContent='Submitted';lock.classList.add('on');say('<b>Consultant:</b> Done. Now EcoVadis takes it from here.');await sleep(4200,id);sub.textContent='Submit'}}
+ return{start(){if(on)return;on=true;run++;loop(run).catch(()=>{})},stop(){on=false;run++}}})();
+ANIM['slide-12']=Portal;
+
+/* ---------- celebration animation ---------- */
+const STEPS=["Submitted","Analyst review\n6 to 8 weeks","\"Assessment complete\"\nnotification","Preview\n2 business days","Published to\nrequesting buyers","Medal on the\nEcoVadis platform"];
+(function(){const tl=document.getElementById('tl');STEPS.forEach((t,i)=>{const d=document.createElement('div');d.className='tl-step';d.style.left=(20+i*(1128/(STEPS.length-1)))+'px';d.innerHTML='<div class="dotc"></div>'+t.replace(/\n/g,'<br>');tl.appendChild(d)})})();
+const THEMES=[["Environment",76,"#3d9a5f",3],["Labor & Human Rights",78,"#3a78c2",3],["Ethics",70,"#8b5cc4",2],["Sustainable Procurement",64,"#d08a2a",2]];
+const OVERALL=Math.round(THEMES.reduce((a,t)=>a+t[1]*t[3],0)/THEMES.reduce((a,t)=>a+t[3],0));
+const Celebrate=(()=>{let run=0,on=false,raf=0;const sleep=(ms,id)=>new Promise((r,j)=>setTimeout(()=>id===run?r():j('stop'),ms));
+ const steps=()=>[...document.querySelectorAll('#tl .tl-step')],fill=document.getElementById('tl-fill'),env=document.getElementById('env'),sc=document.getElementById('sc'),num=document.getElementById('sc-num'),band=document.getElementById('sc-band'),bars=document.getElementById('sc-bars'),medal=document.getElementById('medal'),after=[...document.querySelectorAll('#after div')],cv=document.getElementById('confetti'),cx=cv.getContext('2d');
+ const figs=['c-cons','c-cli'].map(i=>document.getElementById(i));
+ function reset(){steps().forEach(s=>s.classList.remove('on'));fill.style.width='0';env.classList.remove('on');sc.classList.remove('on');num.textContent='0';band.style.opacity=0;bars.innerHTML=THEMES.map(t=>`<div class="sc-bar"><span>${t[0]}</span><span class="w">${'●'.repeat(t[3])}${'<span style=color:#ddd>●</span>'.repeat(4-t[3])}</span><span class="b"><i style="background:${t[2]}"></i></span><b>${t[1]}</b></div>`).join('');document.getElementById('sc-pct').style.opacity=0;document.getElementById('sc-notes').style.opacity=0;medal.classList.remove('on');after.forEach(a=>a.classList.remove('on'));figs.forEach(f=>{f.classList.remove('jump');f.querySelector('.bob').innerHTML=f.querySelector('.bob').innerHTML.replace(/y2="52"/g,'y2="128"').replace(/x2="26"/,'x2="30"').replace(/x2="94"/,'x2="90"')});cancelAnimationFrame(raf);cx.clearRect(0,0,1280,720)}
+ function step(i){const ss=steps();ss[i].classList.add('on');fill.style.width=(i*(1128/(ss.length-1)))+'px'}
+ function armsUp(){figs.forEach(f=>{const b=f.querySelector('.bob');b.innerHTML=b.innerHTML.replace(/x2="30" y2="128"/,'x2="26" y2="52"').replace(/x2="90" y2="128"/,'x2="94" y2="52"');f.classList.remove('jump');void f.offsetWidth;f.classList.add('jump')})}
+ function confetti(){const cols=['#1f6b52','#2a8c9a','#e8a33a','#3a78c2','#8b5cc4','#d64545','#c9d1d4'];const P=Array.from({length:170},()=>({x:1060+Math.random()*60-30,y:400,vx:(Math.random()-.5)*16,vy:-Math.random()*15-5,r:Math.random()*6+3,c:cols[Math.random()*cols.length|0],a:Math.random()*6,va:(Math.random()-.5)*.3}));let t=0;
+  (function fr(){cx.clearRect(0,0,1280,720);P.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore()});if(++t<170)raf=requestAnimationFrame(fr);else cx.clearRect(0,0,1280,720)})()}
+ async function count(to,id){for(let v=0;v<=to;v+=2){num.textContent=Math.min(v,to);await sleep(22,id)}num.textContent=to}
+ async function loop(id){for(let once=0;once<1;once++){reset();await sleep(500,id);
+   step(0);await sleep(900,id);step(1);await sleep(1300,id);step(2);env.classList.add('on');await sleep(1600,id);step(3);await sleep(1100,id);
+   sc.classList.add('on');await sleep(400,id);[...bars.querySelectorAll('i')].forEach((b,i)=>b.style.width=THEMES[i][1]+'%');await count(OVERALL,id);band.style.opacity=1;document.getElementById('sc-pct').style.opacity=1;await sleep(400,id);document.getElementById('sc-notes').style.opacity=1;await sleep(500,id);
+   step(4);await sleep(700,id);step(5);medal.classList.add('on');await sleep(650,id);confetti();armsUp();await sleep(900,id);
+   for(const a of after){a.classList.add('on');await sleep(550,id)}
+   await sleep(5000,id)}}
+ return{start(){if(on)return;on=true;run++;loop(run).catch(()=>{})},stop(){on=false;run++;cancelAnimationFrame(raf)}}})();
+ANIM['slide-13']=Celebrate;
+
+Object.keys(ANIM).forEach(id=>{const sec=document.getElementById(id);if(!sec)return;const b=document.createElement('button');b.className='replay';b.textContent='↻ Replay';b.title='Play the animation again';b.onclick=()=>{ANIM[id].stop();ANIM[id].start()};(sec.querySelector('.cb-future')||sec).appendChild(b)});
+if(!location.hash)location.hash='slide-1';
+fit();render();
+</script>
+</body>
+</html>
