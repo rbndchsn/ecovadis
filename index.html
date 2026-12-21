@@ -274,6 +274,14 @@
   @keyframes dash{to{stroke-dashoffset:-26}}
   .sc-mini{position:absolute;width:120px;height:74px;background:#fff;border:2px solid var(--green);border-radius:8px;font-size:11px;font-weight:800;color:var(--green);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:all .8s cubic-bezier(.5,0,.3,1)}
   .sc-mini b{font-size:24px}
+  .rx{position:absolute;width:150px;display:flex;flex-direction:column;gap:4px}
+  .rx .chip2{font-size:11px;padding:2px 6px !important;font-weight:700;background:#fff;border:1.5px solid var(--green);color:var(--green);border-radius:7px;padding:3px 7px;opacity:0;transform:translateX(-8px);transition:all .35s}
+  .rx .chip2.on{opacity:1;transform:none}
+  .rx .chip2.no{border-color:#c0392b;color:#c0392b}
+  .rx .cap2{font-size:10.5px;font-weight:700;color:#9aa49f;text-transform:uppercase;letter-spacing:.4px;opacity:0;transition:opacity .3s}
+  .rx .cap2.on{opacity:1}
+  .nr{position:absolute;left:-10px;bottom:-12px;background:#c0392b;color:#fff;font-size:10.5px;font-weight:800;border-radius:8px;padding:2px 7px;opacity:0;transform:scale(.4);transition:all .35s cubic-bezier(.3,1.6,.5,1)}
+  .nr.on{opacity:1;transform:none}
   .pts{position:absolute;left:64px;top:560px;width:560px;display:flex;flex-direction:column;gap:7px}
   .pts div{font-size:15px;opacity:0;transform:translateY(8px);transition:all .4s}
   .pts div.on{opacity:1;transform:none}
@@ -494,21 +502,24 @@
   <!-- SLIDE 2 -->
   <section class="slide" id="slide-2" data-kind="slide" data-n="2">
     <div class="s-title">Why the request arrives</div>
-    <div class="s-sub">A buyer asks its suppliers for a rating. Each supplier is rated once and shares one scorecard.</div>
+    <div class="s-sub">A buyer asks its suppliers for a rating. Each supplier is rated once and shares its own scorecard.</div>
     <div class="tag ecovadis">EcoVadis · My workflow</div>
     <div class="rule"></div>
     <svg class="flow" id="r-flow"></svg>
-    <div class="node" style="left:90px;top:300px;width:140px"><svg width="90" height="80" viewBox="0 0 70 64"><rect x="8" y="14" width="54" height="48" rx="3" fill="#e9e6dd" stroke="#b9b4a6" stroke-width="2"/><rect x="16" y="22" width="9" height="9" fill="#fff"/><rect x="30" y="22" width="9" height="9" fill="#fff"/><rect x="44" y="22" width="9" height="9" fill="#fff"/><rect x="16" y="37" width="9" height="9" fill="#fff"/><rect x="30" y="37" width="9" height="9" fill="#fff"/><rect x="44" y="37" width="9" height="9" fill="#fff"/><rect x="29" y="50" width="12" height="12" fill="#b9b4a6"/><path d="M4 16 L35 2 L66 16" fill="none" stroke="#b9b4a6" stroke-width="3"/></svg><br>Buyer A</div>
-    <div class="node" style="left:90px;top:440px;width:140px;opacity:.75"><svg width="70" height="62" viewBox="0 0 70 64"><rect x="8" y="14" width="54" height="48" rx="3" fill="#e9e6dd" stroke="#b9b4a6" stroke-width="2"/><rect x="29" y="50" width="12" height="12" fill="#b9b4a6"/><path d="M4 16 L35 2 L66 16" fill="none" stroke="#b9b4a6" stroke-width="3"/></svg><br>Buyer B</div>
+    <div class="node" style="left:60px;top:190px;width:110px"><svg width="70" height="62" viewBox="0 0 70 64"><rect x="8" y="14" width="54" height="48" rx="3" fill="#e9e6dd" stroke="#b9b4a6" stroke-width="2"/><rect x="16" y="22" width="9" height="9" fill="#fff"/><rect x="30" y="22" width="9" height="9" fill="#fff"/><rect x="44" y="22" width="9" height="9" fill="#fff"/><rect x="16" y="37" width="9" height="9" fill="#fff"/><rect x="30" y="37" width="9" height="9" fill="#fff"/><rect x="44" y="37" width="9" height="9" fill="#fff"/><rect x="29" y="50" width="12" height="12" fill="#b9b4a6"/><path d="M4 16 L35 2 L66 16" fill="none" stroke="#b9b4a6" stroke-width="3"/></svg><br>Buyer A</div>
+    <div class="node" style="left:60px;top:390px;width:110px"><svg width="70" height="62" viewBox="0 0 70 64"><rect x="8" y="14" width="54" height="48" rx="3" fill="#e9e6dd" stroke="#b9b4a6" stroke-width="2"/><rect x="16" y="22" width="9" height="9" fill="#fff"/><rect x="30" y="22" width="9" height="9" fill="#fff"/><rect x="44" y="22" width="9" height="9" fill="#fff"/><rect x="16" y="37" width="9" height="9" fill="#fff"/><rect x="30" y="37" width="9" height="9" fill="#fff"/><rect x="44" y="37" width="9" height="9" fill="#fff"/><rect x="29" y="50" width="12" height="12" fill="#b9b4a6"/><path d="M4 16 L35 2 L66 16" fill="none" stroke="#b9b4a6" stroke-width="3"/></svg><br>Buyer B</div>
+    <div class="rx" id="r-ra" style="left:40px;top:296px"></div>
+    <div class="rx" id="r-rb" style="left:40px;top:496px"></div>
     <div class="sup" id="r-s0" style="left:520px;top:200px">Box Stickers Inc.<small>supplier</small><span class="risk">$$$ at risk</span></div>
-    <div class="sup" id="r-s1" style="left:520px;top:290px">Supplier 2<small>supplier</small><span class="risk">$ at risk</span></div>
+    <div class="sup" id="r-s1" style="left:520px;top:290px">Supplier 2<small>supplier</small><span class="risk">$ at risk</span><span class="nr">Not rated</span></div>
     <div class="sup" id="r-s2" style="left:520px;top:380px">Supplier 3<small>supplier</small><span class="risk">$$ at risk</span></div>
-    <div class="sup" id="r-ev" style="left:880px;top:290px;width:160px;border-color:var(--lab)">EcoVadis<small>analysts rate the evidence</small></div>
-    <div class="sc-mini" id="r-sc" style="left:900px;top:290px"><span>SCORECARD</span><b>73</b></div>
-    <div class="pts" id="r-pts" style="top:540px;width:1100px">
+    <div class="sup" id="r-ev" style="left:840px;top:290px;width:160px;border-color:var(--lab)">EcoVadis<small>rates each one separately</small></div>
+    <div class="sc-mini" id="r-sc0" style="left:1050px;top:215px"><span>BOX STICKERS</span><b>73</b></div>
+    <div class="sc-mini" id="r-sc1" style="left:1050px;top:345px"><span>SUPPLIER 3</span><b>58</b></div>
+    <div class="pts" id="r-pts" style="top:575px;left:300px;width:900px">
       <div>• Ratings are <b>requested by buyers</b>. The rated company consents and can refuse.</div>
-      <div>• The supplier pays, is rated once, and <b>shares one scorecard</b> with every buyer who asks.</div>
-      <div>• The consultant first maps each request against <b>the revenue it puts at risk</b>.</div>
+      <div>• Each supplier is rated once and <b>shares its own scorecard</b> with every buyer that asks.</div>
+      <div>• The consultant first maps each request against <b>the revenue it puts at risk</b> ($ = size of the contract at stake).</div>
     </div>
     <div class="foot"><b>Built on:</b> EcoVadis Sustainability Rating Methodology V10.0, in force since 1 January 2026 (being replaced by V10.1 on 27 January 2027): "always solicited and never performed without knowledge, consent and involvement of a rated company"; designed for procurement and investment decisions. Revenue-at-risk mapping: my workflow.</div>
     <div class="pgno">2</div>
@@ -1188,13 +1199,20 @@ ANIM['slide-1']=mkAnim(async(id,sleep)=>{const a=document.getElementById('t-a'),
  ab.innerHTML=A.replace('x2="90" y2="128"','x2="104" y2="104"');bb.innerHTML=B.replace('x2="30" y2="128"','x2="16" y2="104"');h.style.opacity=1;
  await sleep(1600);ab.innerHTML=A;bb.innerHTML=B;await sleep(60000)});
 
-ANIM['slide-2']=mkAnim(async(id,sleep)=>{const fl=document.getElementById('r-flow'),pts=[...document.querySelectorAll('#r-pts div')],sc=document.getElementById('r-sc');
- const P=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1} C ${(x1+x2)/2} ${y1}, ${(x1+x2)/2} ${y2}, ${x2} ${y2}"/>`;
- fl.innerHTML=P(190,340,520,231)+P(190,340,520,321)+P(190,340,520,411)+P(670,231,880,321)+P(960,340,230,480);
- const ps=[...fl.querySelectorAll('path')];pts.forEach(p=>p.classList.remove('on'));['r-s0','r-s1','r-s2'].forEach(i=>{const e=document.getElementById(i);e.classList.remove('lit');e.querySelector('.risk').classList.remove('on')});sc.style.opacity=0;sc.style.left='900px';sc.style.top='290px';
- await sleep(500);for(let i=0;i<3;i++){ps[i].classList.add('on');document.getElementById('r-s'+i).classList.add('lit');await sleep(450)}pts[0].classList.add('on');await sleep(900);
+ANIM['slide-2']=mkAnim(async(id,sleep)=>{const fl=document.getElementById('r-flow'),pts=[...document.querySelectorAll('#r-pts div')];
+ const sc=[document.getElementById('r-sc0'),document.getElementById('r-sc1')],ra=document.getElementById('r-ra'),rb=document.getElementById('r-rb'),nr=document.querySelector('#r-s1 .nr');
+ const P=(x1,y1,x2,y2,c)=>`<path d="M${x1} ${y1} C ${(x1+x2)/2} ${y1}, ${(x1+x2)/2} ${y2}, ${x2} ${y2}"${c?` style="stroke:${c}"`:''}/>`;
+ fl.innerHTML=P(152,232,520,231)+P(152,232,520,321)+P(152,232,520,411)+P(152,437,520,236,'#2a8c9a')+P(152,437,520,416,'#2a8c9a')+P(670,231,840,312)+P(670,411,840,330);
+ const ps=[...fl.querySelectorAll('path')];
+ ra.innerHTML='<span class="cap2">Receives</span><span class="chip2">Box Stickers · 73</span><span class="chip2">Supplier 3 · 58</span><span class="chip2 no">Supplier 2 · not rated</span>';
+ rb.innerHTML='<span class="cap2">Receives</span><span class="chip2">Box Stickers · 73</span><span class="chip2">Supplier 3 · 58</span>';
+ pts.forEach(p=>p.classList.remove('on'));['r-s0','r-s1','r-s2'].forEach(i=>{const e=document.getElementById(i);e.classList.remove('lit');e.querySelector('.risk').classList.remove('on')});nr.classList.remove('on');sc.forEach(x=>x.style.opacity=0);
+ await sleep(500);for(let i=0;i<3;i++){ps[i].classList.add('on');document.getElementById('r-s'+i).classList.add('lit');await sleep(400)}
+ ps[3].classList.add('on');await sleep(350);ps[4].classList.add('on');pts[0].classList.add('on');await sleep(900);
  for(let i=0;i<3;i++){document.querySelector(`#r-s${i} .risk`).classList.add('on');await sleep(300)}pts[2].classList.add('on');await sleep(900);
- ps[3].classList.add('on');await sleep(1000);sc.style.opacity=1;await sleep(700);ps[4].classList.add('on');sc.style.left='240px';sc.style.top='360px';await sleep(1000);sc.style.left='220px';sc.style.top='470px';pts[1].classList.add('on')});
+ ps[5].classList.add('on');ps[6].classList.add('on');nr.classList.add('on');await sleep(1100);
+ sc[0].style.opacity=1;await sleep(500);sc[1].style.opacity=1;await sleep(800);
+ for(const box of [ra,rb]){for(const c of box.children){c.classList.add('on');await sleep(260)}}pts[1].classList.add('on')});
 
 (function(){const cols=document.getElementById('th-cols');const W={ENV:"9 criteria",LAB:"7 criteria",ETH:"3 criteria",SUP:"2 criteria"};
  cols.innerHTML=Object.entries(TH).map(([k,v])=>`<div class="tcol"><h3 style="background:${v[1]}">${v[0]}<small>${W[k]}</small></h3><ul>${CRITERIA.filter(c=>c[0]===k).map(c=>`<li>${c[1]}</li>`).join('')}</ul></div>`).join('')})();
