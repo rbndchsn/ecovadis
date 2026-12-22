@@ -264,6 +264,12 @@
   .t-bub b{display:block;margin-top:5px;font-size:13px;color:#6b3fc0}
   .t-bub:hover b{text-decoration:underline}
   .t-bub::after{content:"";position:absolute;left:138px;bottom:-8px;width:13px;height:13px;background:#fff;border:solid #e8742a;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+  .r-lab{position:absolute;background:var(--paper);border:1.5px solid var(--green);color:var(--green);border-radius:12px;padding:2px 10px 2px 3px;font-size:12.5px;font-weight:700;opacity:0;transition:opacity .4s;z-index:3;white-space:nowrap}
+  .r-lab i{display:inline-block;width:18px;height:18px;line-height:18px;border-radius:50%;background:var(--green);color:#fff;text-align:center;font-style:normal;font-size:11px;margin-right:6px}
+  .r-lab.ret{border-color:#6b3fc0;color:#6b3fc0}.r-lab.ret i{background:#6b3fc0}
+  .r-lab.on{opacity:1}
+  .r-leg{position:absolute;left:1050px;top:446px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:700;color:#4a5551}.r-leg span{display:flex;align-items:center;gap:8px}
+  #r-flow path.ret{stroke:#6b3fc0;stroke-width:3;stroke-dasharray:none;animation:none}
   .n-start{position:absolute;left:96px;bottom:104px;display:flex;gap:12px;z-index:5}
   .n-start button{width:252px;text-align:left;background:#fff;border:1.5px solid #b9b4a6;border-radius:12px;padding:11px 14px;font:inherit;color:var(--ink);cursor:pointer}
   .n-start button:first-child{width:200px}
@@ -536,15 +542,20 @@
     <div class="sup" id="r-s0" style="left:520px;top:200px">Box Stickers Inc.<small>supplier</small><span class="risk">$$$ at risk</span></div>
     <div class="sup" id="r-s1" style="left:520px;top:290px">Supplier 2<small>supplier</small><span class="risk">$ at risk</span><span class="nr">Not rated</span></div>
     <div class="sup" id="r-s2" style="left:520px;top:380px">Supplier 3<small>supplier</small><span class="risk">$$ at risk</span></div>
-    <div class="sup" id="r-ev" style="left:840px;top:290px;width:160px;border-color:var(--lab)">EcoVadis<small>rates each one separately</small></div>
+    <div class="sup" id="r-ev" style="left:840px;top:290px;width:160px;border-color:var(--lab);text-align:center">EcoVadis<small>rates each one, keeps the scorecards on its platform</small></div>
     <div class="sc-mini" id="r-sc0" style="left:1050px;top:215px"><span>BOX STICKERS</span><b>73</b></div>
     <div class="sc-mini" id="r-sc1" style="left:1050px;top:345px"><span>SUPPLIER 3</span><b>58</b></div>
+    <div class="r-lab" style="left:262px;top:196px"><i>1</i>Request</div>
+    <div class="r-lab" style="left:686px;top:306px"><i>2</i>Evidence</div>
+    <div class="r-lab ret" style="left:700px;top:176px"><i>3</i>Supplier sees its own scorecard first</div>
+    <div class="r-lab ret" style="left:440px;top:497px"><i>4</i>Then the buyers see it, on the EcoVadis platform</div>
+    <div class="r-leg"><span><svg width="34" height="8"><path d="M0 4H34" stroke="#1f6b4f" stroke-width="2.5" stroke-dasharray="6 5"/></svg>The request</span><span><svg width="34" height="8"><path d="M0 4H34" stroke="#6b3fc0" stroke-width="3"/></svg>The response</span></div>
     <div class="pts" id="r-pts" style="top:575px;left:300px;width:900px">
       <div>• Ratings are <b>requested by buyers</b>. The rated company consents and can refuse.</div>
-      <div>• Each supplier is rated once and <b>shares its own scorecard</b> with every buyer that asks.</div>
+      <div>• Each supplier is rated once. <b>Buyers see its scorecard on the EcoVadis platform</b>, unless the supplier declines to share it.</div>
       <div>• The consultant first maps each request against <b>the revenue it puts at risk</b> ($ = size of the contract at stake).</div>
     </div>
-    <div class="foot"><b>Built on:</b> EcoVadis Sustainability Rating Methodology V10.0, in force since 1 January 2026 (being replaced by V10.1 on 27 January 2027): "always solicited and never performed without knowledge, consent and involvement of a rated company"; designed for procurement and investment decisions. Revenue-at-risk mapping: my workflow.</div>
+    <div class="foot"><b>Built on:</b> EcoVadis Sustainability Rating Methodology V10.0, in force since 1 January 2026 (being replaced by V10.1 on 27 January 2027): "always solicited and never performed without knowledge, consent and involvement of a rated company"; the rated company previews results for 2 business days before buyers. Revenue-at-risk mapping: my workflow.</div>
     <div class="pgno">2</div>
   </section>
 
@@ -1225,17 +1236,23 @@ ANIM['slide-1']=mkAnim(async(id,sleep)=>{const a=document.getElementById('t-a'),
 
 ANIM['slide-2']=mkAnim(async(id,sleep)=>{const fl=document.getElementById('r-flow'),pts=[...document.querySelectorAll('#r-pts div')];
  const sc=[document.getElementById('r-sc0'),document.getElementById('r-sc1')],ra=document.getElementById('r-ra'),rb=document.getElementById('r-rb'),nr=document.querySelector('#r-s1 .nr');
- const P=(x1,y1,x2,y2,c)=>`<path d="M${x1} ${y1} C ${(x1+x2)/2} ${y1}, ${(x1+x2)/2} ${y2}, ${x2} ${y2}"${c?` style="stroke:${c}"`:''}/>`;
- fl.innerHTML=P(152,232,520,231)+P(152,232,520,321)+P(152,232,520,411)+P(152,437,520,236,'#2a8c9a')+P(152,437,520,416,'#2a8c9a')+P(670,231,840,312)+P(670,411,840,330);
- const ps=[...fl.querySelectorAll('path')];
+ const P=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1} C ${(x1+x2)/2} ${y1}, ${(x1+x2)/2} ${y2}, ${x2} ${y2}" marker-end="url(#ah-g)"/>`;
+ const R=d=>`<path class="ret" d="${d}" marker-end="url(#ah-p)"/>`,M=(i,c)=>`<marker id="${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:${c};stroke:none;opacity:1;animation:none"/></marker>`;
+ const labs=[...document.querySelectorAll('#slide-2 .r-lab')];labs.forEach(l=>l.classList.remove('on'));
+ // 0-4 requests, 5-6 evidence, 7-8 score back to suppliers, 9-10 score back to buyers
+ fl.innerHTML='<defs>'+M('ah-g','#1f6b4f')+M('ah-p','#6b3fc0')+'</defs>'+P(152,232,517,226)+P(152,232,517,321)+P(152,232,517,405)+P(152,437,517,243)+P(152,437,517,422)+P(670,240,837,312)+P(670,402,837,330)
+  +R('M900 288 C 890 214, 780 212, 673 217')+R('M900 354 C 890 428, 780 430, 673 425')
+  +R('M940 354 L940 492 Q940 510 922 510 L236 510 Q218 510 218 492 L218 352 Q218 338 204 338 L194 338')+R('M940 354 L940 492 Q940 510 922 510 L236 510 Q218 510 218 524 Q218 532 206 532 L194 532');
+ const ps=[...fl.querySelectorAll(':scope > path')];
  ra.innerHTML='<span class="cap2">Receives</span><span class="chip2">Box Stickers · 73</span><span class="chip2">Supplier 3 · 58</span><span class="chip2 no">Supplier 2 · not rated</span>';
  rb.innerHTML='<span class="cap2">Receives</span><span class="chip2">Box Stickers · 73</span><span class="chip2">Supplier 3 · 58</span>';
  pts.forEach(p=>p.classList.remove('on'));['r-s0','r-s1','r-s2'].forEach(i=>{const e=document.getElementById(i);e.classList.remove('lit');e.querySelector('.risk').classList.remove('on')});nr.classList.remove('on');sc.forEach(x=>x.style.opacity=0);
- await sleep(500);for(let i=0;i<3;i++){ps[i].classList.add('on');document.getElementById('r-s'+i).classList.add('lit');await sleep(400)}
+ await sleep(500);labs[0].classList.add('on');for(let i=0;i<3;i++){ps[i].classList.add('on');document.getElementById('r-s'+i).classList.add('lit');await sleep(400)}
  ps[3].classList.add('on');await sleep(350);ps[4].classList.add('on');pts[0].classList.add('on');await sleep(900);
  for(let i=0;i<3;i++){document.querySelector(`#r-s${i} .risk`).classList.add('on');await sleep(300)}pts[2].classList.add('on');await sleep(900);
- ps[5].classList.add('on');ps[6].classList.add('on');nr.classList.add('on');await sleep(1100);
+ labs[1].classList.add('on');ps[5].classList.add('on');ps[6].classList.add('on');nr.classList.add('on');await sleep(1100);
  sc[0].style.opacity=1;await sleep(500);sc[1].style.opacity=1;await sleep(800);
+ labs[2].classList.add('on');ps[7].classList.add('on');ps[8].classList.add('on');await sleep(1200);labs[3].classList.add('on');ps[9].classList.add('on');ps[10].classList.add('on');await sleep(700);
  for(const box of [ra,rb]){for(const c of box.children){c.classList.add('on');await sleep(260)}}pts[1].classList.add('on')});
 
 (function(){const cols=document.getElementById('th-cols');const W={ENV:"9 criteria",LAB:"7 criteria",ETH:"3 criteria",SUP:"2 criteria"};
