@@ -1217,7 +1217,7 @@ ANIM['slide-1']=mkAnim(async(id,sleep)=>{const a=document.getElementById('t-a'),
  await sleep(300);a.style.left='930px';b.style.left='1040px';await sleep(1900);
  const ab=document.getElementById('t-a-b'),bb=document.getElementById('t-b-b');const A=ab.innerHTML,B=bb.innerHTML;
  ab.innerHTML=A.replace('x2="90" y2="128"','x2="104" y2="104"');bb.innerHTML=B.replace('x2="30" y2="128"','x2="16" y2="104"');h.style.opacity=1;
- await sleep(1600);ab.innerHTML=A;bb.innerHTML=B;document.getElementById('t-bub').classList.add('on');await sleep(60000)});
+ await sleep(1600);ab.innerHTML=A;bb.innerHTML=B;if(Narr.state().mode==='off')document.getElementById('t-bub').classList.add('on');await sleep(60000)});
 
 ANIM['slide-2']=mkAnim(async(id,sleep)=>{const fl=document.getElementById('r-flow'),pts=[...document.querySelectorAll('#r-pts div')];
  const sc=[document.getElementById('r-sc0'),document.getElementById('r-sc1')],ra=document.getElementById('r-ra'),rb=document.getElementById('r-rb'),nr=document.querySelector('#r-s1 .nr');
@@ -1551,7 +1551,7 @@ const Narr=(()=>{
     else{au.play().catch(()=>{});txt('🔊 Playing')}
   }
   function mark(m){document.querySelectorAll('#n-start button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m))}
-  function stop(){clear();mode='off';mark('');$('n-ctl').classList.remove('on')}
+  function stop(){clear();mode='off';$('t-bub').classList.add('on');mark('');$('n-ctl').classList.remove('on')}
   function start(m){clear();mode=m;mark(m);$('n-ctl').classList.toggle('on',m!=='off');
     if(m==='off'){go(1);return}
     ANIM['slide-1'].stop();ANIM['slide-1'].start();arrive()}
@@ -1559,6 +1559,8 @@ const Narr=(()=>{
   $('n-pause').onclick=e=>{e.currentTarget.blur();toggle()};
   $('n-stop').onclick=e=>{e.currentTarget.blur();stop()};
   window.addEventListener('hashchange',arrive);
+  // slide 1: the speech bubble appears when the voice says "Make sure you stick around" (23.2 s into the clip)
+  au.addEventListener('timeupdate',()=>{if(mode!=='off'&&current()==='slide-1')$('t-bub').classList.toggle('on',au.currentTime>=23.2)});
   return{au,state:()=>({mode,paused,src:au.src.split('/').pop(),playing:!au.paused,t:au.currentTime})};
 })();
 </script>
