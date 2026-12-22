@@ -1,4 +1,4 @@
-# An EcoVadis consulting workflow
+# An EcoVadis Consulting Workflow: From First Request To Yearly Renewal
 
 An animated, browser-based slide deck that walks through a consultant's workflow for a client going through an EcoVadis sustainability rating, from the first buyer request to the yearly renewal.
 

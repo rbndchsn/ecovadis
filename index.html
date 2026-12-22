@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>An EcoVadis consulting workflow</title>
+<title>An EcoVadis Consulting Workflow</title>
 <meta name="claude:search" content="An animated slide deck explaining an EcoVadis consulting workflow from first request to yearly renewal. Stick-figure client and consultant act out each step; appendices include a working checklist tool, gap analysis, policy pack, timeline and a crystal-ball view of the workflow around 2030.">
 <style>
   :root{
@@ -256,9 +256,14 @@
   /* title */
   .title-hero{position:absolute;left:96px;top:170px;width:760px}
   .title-hero .k{font-size:15px;font-weight:800;letter-spacing:2px;color:var(--green);text-transform:uppercase}
-  .title-hero h1{font-size:62px;line-height:1.05;margin:14px 0 18px;letter-spacing:-1.2px}
+  .title-hero h1{font-size:57px;line-height:1.05;margin:14px 0 18px;letter-spacing:-1.2px}
   .title-hero p{font-size:21px;color:var(--muted);line-height:1.45;margin:0}
   .t-walk{position:absolute;top:350px;transition:left 1.6s cubic-bezier(.4,0,.2,1)}
+  .t-bub{position:absolute;left:880px;top:148px;width:318px;background:#fff;border:1.5px solid #e8742a;border-radius:16px;padding:14px 18px;font-size:18px;line-height:1.4;color:var(--ink);text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.09);opacity:0;transform:translateY(10px) scale(.96);transform-origin:210px 100%;pointer-events:none;transition:opacity .5s,transform .5s;z-index:4}
+  .t-bub.on{opacity:1;transform:none;pointer-events:auto}
+  .t-bub b{display:block;margin-top:8px;font-size:15px;color:#6b3fc0}
+  .t-bub:hover b{text-decoration:underline}
+  .t-bub::after{content:"";position:absolute;left:200px;bottom:-10px;width:17px;height:17px;background:#fff;border:solid #e8742a;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
   .n-start{position:absolute;left:96px;bottom:104px;display:flex;gap:12px;z-index:5}
   .n-start button{width:252px;text-align:left;background:#fff;border:1.5px solid #b9b4a6;border-radius:12px;padding:11px 14px;font:inherit;color:var(--ink);cursor:pointer}
   .n-start button:first-child{width:200px}
@@ -499,9 +504,10 @@
   <!-- SLIDE 1 -->
   <section class="slide" id="slide-1" data-kind="slide" data-n="1">
     <div class="t-bg"></div>
-    <div class="title-hero"><div class="k">EcoVadis · consulting workflow</div><h1>An EcoVadis consulting workflow: from first request to yearly renewal</h1><p>Informed by EcoVadis's published methodology.</p><p style="margin-top:26px;font-size:18px;color:var(--ink);font-weight:700">Robin Duchesneau <span style="font-weight:500;color:var(--muted)">· December 2026</span></p></div>
+    <div class="title-hero"><div class="k">EcoVadis · consulting workflow</div><h1>An EcoVadis Consulting Workflow: From First Request To Yearly Renewal</h1><p>Informed by EcoVadis's published methodology.</p><p style="margin-top:26px;font-size:18px;color:var(--ink);font-weight:700">Robin Duchesneau <span style="font-weight:500;color:var(--muted)">· December 2026</span></p></div>
     <div class="t-walk" id="t-a" style="left:-140px"><div class="bob" id="t-a-b"><svg width="100" height="200" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#3a78c2" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#3a78c2"/><circle cx="68" cy="38" r="2.6" fill="#3a78c2"/><path d="M50 49 Q60 58 70 49" stroke="#3a78c2" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="30" y2="128" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="90" y2="128" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="36" y2="214" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/></svg></div><div class="label" style="text-align:center;font-size:13px;font-weight:600;color:var(--muted)">Client</div></div>
     <div class="t-walk" id="t-b" style="left:1300px"><div class="bob" id="t-b-b"><svg width="100" height="200" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#e8742a" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#e8742a"/><circle cx="68" cy="38" r="2.6" fill="#e8742a"/><path d="M50 49 Q60 58 70 49" stroke="#e8742a" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="30" y2="128" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="90" y2="128" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="36" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/></svg></div><div class="label" style="text-align:center;font-size:13px;font-weight:600;color:var(--muted)">Consultant</div></div>
+    <a class="t-bub" id="t-bub" href="#appendix-g" data-from="1">Come gaze into my crystal ball: it's 2030, and AI runs the workflow. What's left for us?<b>🔮 See 2030 →</b></a>
     <div class="t-hint" id="t-hint" style="display:none"></div>
     <div style="position:absolute;left:96px;bottom:82px;font-size:12px;color:#5d6b66">Narration uses an AI-generated voice.</div>
     <div class="n-start" id="n-start">
@@ -1097,7 +1103,7 @@ document.getElementById('prev').onclick=()=>go(-1);
 document.getElementById('next').onclick=()=>go(1);
 document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,select,textarea'))return;if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')go(1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1);if(e.key==='Escape')toc.classList.remove('open')});
 const toc=document.getElementById('toc');
-const TOC=[["1","An EcoVadis consulting workflow"],["2","Why the request arrives"],["3","What EcoVadis rates"],["4","How the score is built"],["5","Medals, and the bar that keeps rising"],["6","The journey at a glance"],["7","Kickoff"],["8","Gap assessment"],["9","Closing the gaps"],["10","Collecting evidence and filling the checklist"],["11","QA/QC before anything is submitted"],["12","Filling the portal and submitting"],["13","The score arrives"],["14","The loop: corrective action plan and renewal"],["15","One dataset, many requests"],["16","The toolkit"]];
+const TOC=[["1","An EcoVadis Consulting Workflow"],["2","Why the request arrives"],["3","What EcoVadis rates"],["4","How the score is built"],["5","Medals, and the bar that keeps rising"],["6","The journey at a glance"],["7","Kickoff"],["8","Gap assessment"],["9","Closing the gaps"],["10","Collecting evidence and filling the checklist"],["11","QA/QC before anything is submitted"],["12","Filling the portal and submitting"],["13","The score arrives"],["14","The loop: corrective action plan and renewal"],["15","One dataset, many requests"],["16","The toolkit"]];
 toc.innerHTML=TOC.map(([n,t])=>`<a href="#slide-${n}">${n}. ${t}${BUILT.includes(+n)?'':' <span style="color:#aab">· to build</span>'}</a>`).join('')+'<div class="sep"></div>'+
  ["A · Checklist tool","B · Gap analysis checklist","C · Training for new clients","D · Document request list","E · Policy pack","F · Timeline","G · Crystal ball"].map(t=>`<a href="#appendix-${t[0].toLowerCase()}">${t}</a>`).join('');
 toc.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const id=a.getAttribute('href').slice(1);if(!document.getElementById(id)){e.preventDefault();showToast('Not built yet in this sample')}toc.classList.remove('open')});
@@ -1207,11 +1213,11 @@ const TH={ENV:["Environment","#3d9a5f"],LAB:["Labor & Human Rights","#3a78c2"],E
 /* ---------- slides 1-6 ---------- */
 function mkAnim(fn){let run=0,on=false;const sleep=(ms,id)=>new Promise((r,j)=>setTimeout(()=>id===run?r():j('stop'),ms));return{start(){if(on)return;on=true;run++;const id=run;(async()=>{try{await fn(id,ms=>sleep(ms,id))}catch(e){}})()},stop(){on=false;run++}}}
 ANIM['slide-1']=mkAnim(async(id,sleep)=>{const a=document.getElementById('t-a'),b=document.getElementById('t-b'),h=document.getElementById('t-hint');
- a.style.transition='none';b.style.transition='none';a.style.left='-140px';b.style.left='1300px';h.style.opacity=0;await sleep(60);a.style.transition='';b.style.transition='';
+ a.style.transition='none';b.style.transition='none';a.style.left='-140px';b.style.left='1300px';h.style.opacity=0;document.getElementById('t-bub').classList.remove('on');await sleep(60);a.style.transition='';b.style.transition='';
  await sleep(300);a.style.left='930px';b.style.left='1040px';await sleep(1900);
  const ab=document.getElementById('t-a-b'),bb=document.getElementById('t-b-b');const A=ab.innerHTML,B=bb.innerHTML;
  ab.innerHTML=A.replace('x2="90" y2="128"','x2="104" y2="104"');bb.innerHTML=B.replace('x2="30" y2="128"','x2="16" y2="104"');h.style.opacity=1;
- await sleep(1600);ab.innerHTML=A;bb.innerHTML=B;await sleep(60000)});
+ await sleep(1600);ab.innerHTML=A;bb.innerHTML=B;document.getElementById('t-bub').classList.add('on');await sleep(60000)});
 
 ANIM['slide-2']=mkAnim(async(id,sleep)=>{const fl=document.getElementById('r-flow'),pts=[...document.querySelectorAll('#r-pts div')];
  const sc=[document.getElementById('r-sc0'),document.getElementById('r-sc1')],ra=document.getElementById('r-ra'),rb=document.getElementById('r-rb'),nr=document.querySelector('#r-s1 .nr');
