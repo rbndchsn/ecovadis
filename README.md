@@ -2,7 +2,17 @@
 
 An animated, browser-based slide deck that walks through a consultant's workflow for a client going through an EcoVadis sustainability rating, from the first buyer request to the yearly renewal.
 
-**Open it:** download `index.html` and double-click it, or view it on GitHub Pages once enabled for this repository. It runs offline in any modern browser; no installation or internet connection needed.
+**Open it:** https://rbndchsn.github.io/ecovadis/ (GitHub Pages), or download the repository and double-click `index.html`, keeping the `audio` folder next to it. It runs offline in any modern browser; no installation or internet connection needed.
+
+## Three ways to watch
+
+Choose one on the first slide:
+
+- **Start:** no audio; you move the slides.
+- **Start with Narration per Slide:** each slide speaks when you arrive; you move the slides.
+- **Start with Narration Full Deck:** plays from start to end by itself, about 9 and a half minutes.
+
+The narration uses an AI-generated voice.
 
 ## What's inside
 

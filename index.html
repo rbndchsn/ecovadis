@@ -259,6 +259,13 @@
   .title-hero h1{font-size:62px;line-height:1.05;margin:14px 0 18px;letter-spacing:-1.2px}
   .title-hero p{font-size:21px;color:var(--muted);line-height:1.45;margin:0}
   .t-walk{position:absolute;top:350px;transition:left 1.6s cubic-bezier(.4,0,.2,1)}
+  .n-start{position:absolute;left:96px;bottom:104px;display:flex;gap:12px;z-index:5}
+  .n-start button{width:252px;text-align:left;background:#fff;border:1.5px solid #b9b4a6;border-radius:12px;padding:11px 14px;font:inherit;color:var(--ink);cursor:pointer}
+  .n-start button:first-child{width:200px}
+  .n-start b{display:block;font-size:14.5px}.n-start span{display:block;font-size:12.5px;color:#5d6b66;margin-top:3px}
+  .n-start button:hover,.n-start button.on{border-color:var(--green);background:#e9f3ee}
+  #n-ctl{display:none;align-items:center;gap:10px}#n-ctl.on{display:inline-flex}
+  #n-txt{min-width:150px}
   .t-hint{position:absolute;left:96px;bottom:110px;font-size:14px;color:#9aa49f;opacity:0;transition:opacity .6s}
   .t-bg{position:absolute;right:-120px;top:-120px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#e3f1ea,rgba(227,241,234,0) 70%)}
   /* request flow */
@@ -495,7 +502,13 @@
     <div class="title-hero"><div class="k">EcoVadis · consulting workflow</div><h1>An EcoVadis consulting workflow: from first request to yearly renewal</h1><p>Informed by EcoVadis's published methodology.</p><p style="margin-top:26px;font-size:18px;color:var(--ink);font-weight:700">Robin Duchesneau <span style="font-weight:500;color:var(--muted)">· December 2026</span></p></div>
     <div class="t-walk" id="t-a" style="left:-140px"><div class="bob" id="t-a-b"><svg width="100" height="200" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#3a78c2" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#3a78c2"/><circle cx="68" cy="38" r="2.6" fill="#3a78c2"/><path d="M50 49 Q60 58 70 49" stroke="#3a78c2" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="30" y2="128" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="90" y2="128" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="36" y2="214" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/></svg></div><div class="label" style="text-align:center;font-size:13px;font-weight:600;color:var(--muted)">Client</div></div>
     <div class="t-walk" id="t-b" style="left:1300px"><div class="bob" id="t-b-b"><svg width="100" height="200" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#e8742a" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#e8742a"/><circle cx="68" cy="38" r="2.6" fill="#e8742a"/><path d="M50 49 Q60 58 70 49" stroke="#e8742a" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="30" y2="128" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="90" y2="128" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="36" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/></svg></div><div class="label" style="text-align:center;font-size:13px;font-weight:600;color:var(--muted)">Consultant</div></div>
-    <div class="t-hint" id="t-hint">Press → or click ▶ to begin</div>
+    <div class="t-hint" id="t-hint" style="display:none"></div>
+    <div style="position:absolute;left:96px;bottom:82px;font-size:12px;color:#5d6b66">Narration uses an AI-generated voice.</div>
+    <div class="n-start" id="n-start">
+      <button data-mode="off"><b>Start</b><span>No audio. You move the slides.</span></button>
+      <button data-mode="slide"><b>🔊 Start with Narration per Slide</b><span>Each slide speaks. You move the slides.</span></button>
+      <button data-mode="full"><b>▶ Start with Narration Full Deck</b><span>Sit back. It plays from start to end.</span></button>
+    </div>
     <div class="foot"><b>Built on:</b> EcoVadis Sustainability Rating Methodology V10.0, in force since 1 January 2026 (being replaced by V10.1 on 27 January 2027) · EcoVadis Medals Methodology V2.1 (replaces V2 on 1 January 2027) · EcoVadis Carbon Rating Methodology v2.0 (January 2026) · EcoVadis Document Guide, 2024 V4 (2026 rule updates take precedence). Independent reading; not affiliated with EcoVadis.</div>
   </section>
 
@@ -576,7 +589,7 @@
     <div class="tag workflow">My workflow</div>
     <div class="rule"></div>
     <svg class="jpath" viewBox="0 0 1280 720"><path id="j-line" d="M150 272 L1050 272 C 1190 272, 1190 492, 1050 492 L690 492" fill="none" stroke="#e3e0d6" stroke-width="6" stroke-linecap="round"/><path id="j-fill" d="M150 272 L1050 272 C 1190 272, 1190 492, 1050 492 L690 492" fill="none" stroke="#1f6b52" stroke-width="6" stroke-linecap="round" stroke-dasharray="2000" stroke-dashoffset="2000" style="transition:stroke-dashoffset 7s linear"/><path d="M666 492 C 215 492, 215 272, 304 272" fill="none" stroke="#2a8c9a" stroke-width="3" stroke-dasharray="8 8" id="j-loop" style="opacity:0;transition:opacity .6s"/></svg>
-    <a class="st" href="#slide-7" style="left:150px;top:250px"><div class="c">🚀</div>Kickoff<small>week 1</small></a><a class="st" href="#slide-8" style="left:330px;top:250px"><div class="c">🔍</div>Gap assessment<small>weeks 1–2</small></a><a class="st" href="#slide-9" style="left:510px;top:250px"><div class="c">🛠️</div>Closing the gaps<small>weeks 3–6</small></a><a class="st" href="#slide-10" style="left:690px;top:250px"><div class="c">📎</div>Evidence and checklist<small>weeks 3–7</small></a><a class="st" href="#slide-11" style="left:870px;top:250px"><div class="c">✅</div>QA/QC<small>week 8</small></a><a class="st" href="#slide-12" style="left:1050px;top:250px"><div class="c">📤</div>Portal and submit<small>weeks 8–9</small></a><a class="st" href="#slide-13" style="left:1050px;top:470px"><div class="c">🏅</div>Score<small>+ 6 to 8 weeks</small></a><a class="st" href="#slide-14" style="left:690px;top:470px"><div class="c">🔁</div>The loop<small>12 months</small></a>
+    <a class="st" href="#slide-7" style="left:150px;top:250px"><div class="c">🚀</div>Kickoff<small>week 1</small></a><a class="st" href="#slide-8" style="left:330px;top:250px"><div class="c">🔍</div>Gap assessment<small>weeks 1–2</small></a><a class="st" href="#slide-9" style="left:510px;top:250px"><div class="c">🛠️</div>Closing the gaps<small>weeks 3–4</small></a><a class="st" href="#slide-10" style="left:690px;top:250px"><div class="c">📎</div>Evidence and checklist<small>weeks 3–7</small></a><a class="st" href="#slide-11" style="left:870px;top:250px"><div class="c">✅</div>QA/QC<small>week 8</small></a><a class="st" href="#slide-12" style="left:1050px;top:250px"><div class="c">📤</div>Portal and submit<small>weeks 8–9</small></a><a class="st" href="#slide-13" style="left:1050px;top:470px"><div class="c">🏅</div>Score<small>+ 6 to 8 weeks</small></a><a class="st" href="#slide-14" style="left:690px;top:470px"><div class="c">🔁</div>The loop<small>12 months</small></a>
     <div class="walker" id="j-w1" style="left:110px;top:400px;transform:scale(.6);transform-origin:top left"><div class="bob"><svg width="100" height="200" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#3a78c2" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#3a78c2"/><circle cx="68" cy="38" r="2.6" fill="#3a78c2"/><path d="M50 49 Q60 58 70 49" stroke="#3a78c2" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="30" y2="128" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="90" y2="128" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="36" y2="214" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#3a78c2" stroke-width="6" stroke-linecap="round"/></svg></div></div>
     <div class="walker" id="j-w2" style="left:150px;top:400px;transform:scale(.6);transform-origin:top left"><div class="bob"><svg width="100" height="200" viewBox="0 0 120 230"><circle cx="60" cy="40" r="24" fill="#fff" stroke="#e8742a" stroke-width="5"/><circle cx="52" cy="38" r="2.6" fill="#e8742a"/><circle cx="68" cy="38" r="2.6" fill="#e8742a"/><path d="M50 49 Q60 58 70 49" stroke="#e8742a" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="60" y1="64" x2="60" y2="150" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="30" y2="128" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="88" x2="90" y2="128" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="36" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="150" x2="84" y2="214" stroke="#e8742a" stroke-width="6" stroke-linecap="round"/></svg></div></div>
     <div class="pts" style="top:600px;left:64px;width:560px"><div class="on" style="font-size:14px;color:var(--muted)">About 7 to 10 weeks of consultant work, then 6 to 8 weeks of EcoVadis analyst review. Each step has its own slide.</div></div>
@@ -1013,6 +1026,7 @@
   <span id="count">8 / 15</span>
   <button id="next" title="Next (→)">▶</button>
   <button id="tocbtn" title="Contents">☰ Contents</button>
+  <span id="n-ctl"><button id="n-pause">⏸ Pause</button><button id="n-stop">✕ Stop narration</button><span id="n-txt"></span></span>
 </div>
 <div id="toc"></div>
 <div id="toast"></div>
@@ -1085,7 +1099,7 @@ document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('i
 const toc=document.getElementById('toc');
 const TOC=[["1","An EcoVadis consulting workflow"],["2","Why the request arrives"],["3","What EcoVadis rates"],["4","How the score is built"],["5","Medals, and the bar that keeps rising"],["6","The journey at a glance"],["7","Kickoff"],["8","Gap assessment"],["9","Closing the gaps"],["10","Collecting evidence and filling the checklist"],["11","QA/QC before anything is submitted"],["12","Filling the portal and submitting"],["13","The score arrives"],["14","The loop: corrective action plan and renewal"],["15","One dataset, many requests"],["16","The toolkit"]];
 toc.innerHTML=TOC.map(([n,t])=>`<a href="#slide-${n}">${n}. ${t}${BUILT.includes(+n)?'':' <span style="color:#aab">· to build</span>'}</a>`).join('')+'<div class="sep"></div>'+
- ["A · Checklist tool","B · Gap analysis checklist","C · Training for new clients","D · Document request list","E · Policy pack","F · Timeline"].map(t=>`<a href="#appendix-${t[0].toLowerCase()}">${t}</a>`).join('');
+ ["A · Checklist tool","B · Gap analysis checklist","C · Training for new clients","D · Document request list","E · Policy pack","F · Timeline","G · Crystal ball"].map(t=>`<a href="#appendix-${t[0].toLowerCase()}">${t}</a>`).join('');
 toc.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const id=a.getAttribute('href').slice(1);if(!document.getElementById(id)){e.preventDefault();showToast('Not built yet in this sample')}toc.classList.remove('open')});
 document.getElementById('tocbtn').onclick=()=>toc.classList.toggle('open');
 window.addEventListener('hashchange',render);window.addEventListener('resize',fit);
@@ -1273,7 +1287,7 @@ ANIM['slide-15']=mkAnim(async(id,sleep)=>{const hub=document.getElementById('d-h
 
 ANIM['slide-16']=mkAnim(async(id,sleep)=>{const ts=[...document.querySelectorAll('#tiles .tile')];ts.forEach(t=>t.classList.remove('on'));await sleep(200);for(const t of ts){t.classList.add('on');await sleep(180)}await sleep(60000)});
 
-(function(){const G=[["Kickoff and training",1,1,"b","Both"],["Document request list (sent at kickoff)",1,2,"c","Client sends"],["Gap assessment",1,2,"g","Consultant"],["Gate: roadmap agreed",2.6,0,"gate"],["Write missing policies",3,4,"g","Consultant drafts"],["Adopt and sign policies",4,3,"c","Client signs"],["Update GHG inventory",3,4,"b","Both"],["Collect evidence, fill checklist",3,5,"g","Consultant"],["QA/QC",8,1,"g","QA"],["Gate: QA sign-off",8.6,0,"gate"],["Fill the portal",8,2,"g","Consultant"],["Gate: client approves and submits",9.6,0,"gate"],["EcoVadis analyst review",10,8,"e","6 to 8 weeks"],["Preview and publication",17.5,1,"e","2 days"]];
+(function(){const G=[["Kickoff and training",1,1,"b","Both"],["Document request list (sent at kickoff)",1,2,"c","Client sends"],["Gap assessment",1,2,"g","Consultant"],["Gate: roadmap agreed",2.6,0,"gate"],["Write missing policies",3,2,"g","Consultant drafts"],["Adopt and sign policies",4,1,"c","Signs"],["Update GHG inventory",3,2,"b","Both"],["Collect evidence, fill checklist",3,5,"g","Consultant"],["QA/QC",8,1,"g","QA"],["Gate: QA sign-off",8.6,0,"gate"],["Fill the portal",8,2,"g","Consultant"],["Gate: client approves and submits",9.6,0,"gate"],["EcoVadis analyst review",10,8,"e","6 to 8 weeks"],["Preview and publication",17.5,1,"e","2 days"]];
  const C={g:"#1f6b52",c:"#3a78c2",b:"#2a8c9a",e:"#c9cfcc"};
  document.getElementById('g-rows').innerHTML=G.map(r=>`<div class="g-row"><span>${r[0]}</span><div class="g-track">${r[3]==='gate'?`<span class="g-gate" style="left:calc(${(r[1]-1)/18*100}% - 10px)"></span>`:`<span class="g-bar" data-w="${r[2]/18*100}" style="left:${(r[1]-1)/18*100}%;background:${C[r[3]]};${r[3]==='e'?'color:#4b5659':''}">${r[4]}</span>`}</div></div>`).join('')})();
 ANIM['appendix-f']=mkAnim(async(id,sleep)=>{const bs=[...document.querySelectorAll('#g-rows .g-bar')];bs.forEach(b=>b.style.width=0);await sleep(200);for(const b of bs){b.style.width=b.dataset.w+'%';await sleep(150)}await sleep(60000)});
@@ -1411,7 +1425,7 @@ const CK=(()=>{
  data=load();render();return{render};
 })();
 /* ---------- kickoff animation ---------- */
-const KQ=[["Who asked?","Their biggest customer, through the EcoVadis platform"],["By when?","Scorecard needed by 31 March 2027"],["Minimum score expected?","None stated. We'll ask the buyer."],["Rated before?","No. First assessment."],["Company profile","Industry, size and countries confirmed"]];
+const KQ=[["Who asked?","Their biggest customer, through the EcoVadis platform"],["By when?","Scorecard needed by 31 May 2027"],["Minimum score expected?","None stated. We'll ask the buyer."],["Rated before?","No. First assessment."],["Company profile","Industry, size and countries confirmed"]];
 const CRIT=[["E",1],["E",1],["E",0],["E",1],["E",1],["E",0],["E",1],["E",1],["E",0],["L",1],["L",1],["L",1],["L",1],["L",1],["L",1],["L",0],["H",1],["H",1],["H",1],["S",1],["S",1]];
 const CCOL={E:"#3d9a5f",L:"#3a78c2",H:"#8b5cc4",S:"#d08a2a"};
 const Kick=(()=>{let run=0,on=false;const sleep=(ms,id)=>new Promise((r,j)=>setTimeout(()=>id===run?r():j('stop'),ms));
@@ -1500,6 +1514,47 @@ ANIM['slide-13']=Celebrate;
 Object.keys(ANIM).forEach(id=>{const sec=document.getElementById(id);if(!sec)return;const b=document.createElement('button');b.className='replay';b.textContent='↻ Replay';b.title='Play the animation again';b.onclick=()=>{ANIM[id].stop();ANIM[id].start()};(sec.querySelector('.cb-future')||sec).appendChild(b)});
 if(!location.hash)location.hash='slide-1';
 fit();render();
+
+/* ---------- narration ----------
+   Clips live in audio/: slide1_audio.mp3 ... slide16_audio.mp3, appendix_a_audio.mp3 ... appendix_g_audio.mp3
+   Modes: off = silent; slide = clip plays on arrival, viewer moves on; full = 2 s, clip, 2 s, next slide. */
+const Narr=(()=>{
+  const GAP=2000,NO_CLIP=8000;
+  const $=i=>document.getElementById(i),au=new Audio(),pre=new Audio();
+  let mode='off',timer=0,after=null,paused=false;
+  const src=id=>'audio/'+id.replace('slide-','slide').replace('appendix-','appendix_')+'_audio.mp3';
+  const txt=t=>{$('n-txt').textContent=t};
+  function clear(){clearTimeout(timer);after=null;au.onended=au.onerror=null;au.pause()}
+  function wait(ms,fn){after=[ms,fn];timer=setTimeout(()=>{after=null;fn()},ms)}
+  function next(){const i=ORDER.indexOf(current());if(i>=ORDER.length-1){stop();showToast('End of the deck');return}go(1)}
+  function clip(id){
+    au.onended=()=>{au.onended=null;if(mode==='full'){txt('Next slide…');wait(GAP,next)}else txt('Press → for the next slide')};
+    au.onerror=()=>{au.onerror=null;txt('No clip for this page yet');if(mode==='full')wait(NO_CLIP,next)};
+    au.src=src(id);txt('🔊 Playing');
+    au.play().catch(e=>{if(e.name==='NotAllowedError'){setPaused(true);txt('Press Play to hear it')}});
+    const n=ORDER[ORDER.indexOf(id)+1];if(n){pre.preload='auto';pre.src=src(n)}
+  }
+  function setPaused(p){paused=p;$('n-pause').textContent=p?'▶ Play':'⏸ Pause'}
+  function arrive(){clear();if(mode==='off')return;setPaused(false);const id=current();
+    if(mode==='full'){txt('Starting…');wait(GAP,()=>clip(id))}else clip(id)}
+  function toggle(){
+    if(!paused){setPaused(true);clearTimeout(timer);au.pause();txt('Paused');return}
+    setPaused(false);
+    if(after){wait(...after);txt('Resuming…')}
+    else if(au.ended||!au.src)arrive();
+    else{au.play().catch(()=>{});txt('🔊 Playing')}
+  }
+  function mark(m){document.querySelectorAll('#n-start button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m))}
+  function stop(){clear();mode='off';mark('');$('n-ctl').classList.remove('on')}
+  function start(m){clear();mode=m;mark(m);$('n-ctl').classList.toggle('on',m!=='off');
+    if(m==='off'){go(1);return}
+    ANIM['slide-1'].stop();ANIM['slide-1'].start();arrive()}
+  document.querySelectorAll('#n-start button').forEach(b=>b.onclick=()=>{b.blur();start(b.dataset.mode)});
+  $('n-pause').onclick=e=>{e.currentTarget.blur();toggle()};
+  $('n-stop').onclick=e=>{e.currentTarget.blur();stop()};
+  window.addEventListener('hashchange',arrive);
+  return{au,state:()=>({mode,paused,src:au.src.split('/').pop(),playing:!au.paused,t:au.currentTime})};
+})();
 </script>
 </body>
 </html>
